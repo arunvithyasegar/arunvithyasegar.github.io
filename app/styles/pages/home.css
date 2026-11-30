@@ -704,13 +704,6 @@
   }
 }
 
-.premium-home + .site-footer-new .footer-avatar {
-  display: none;
-}
-.premium-home + .site-footer-new {
-  padding-block: 1.75rem;
-}
-
 .premium-home .p-workflow::after {
   content: '';
   position: absolute;

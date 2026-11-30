@@ -1,147 +1,164 @@
-/* ========================================
-   FOOTER LAYOUT
-   Identity on the left rail, routes and profiles on the right
-   ======================================== */
-
-/* A hairline closes the page without competing with the content. */
+/* Dark editorial footer. Artwork lives below text, never behind reading content. */
 .site-footer-new {
-  border-top: var(--rule) solid var(--color-border);
-  padding: 2.5rem 0;
+  --color-focus-ring: var(--color-on-hero);
   margin-top: auto;
+  background: var(--color-hero);
+  color: var(--color-on-hero);
+  padding-top: clamp(3rem, 6vw, 5rem);
+  overflow: clip;
 }
-
 .footer-content {
   box-sizing: border-box;
   width: 100%;
   max-width: var(--measure-page);
   padding-inline: 2rem;
   margin: 0 auto;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-bottom: 3rem;
+}
+.footer-identity {
+  min-width: 0;
+}
+.site-footer-new a {
+  color: var(--color-on-hero);
+}
+.site-footer-new a:hover {
+  color: var(--color-on-hero-hover);
+}
+.site-footer-new a:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 5px;
+}
+.footer-name {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.footer-description {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  max-width: 34ch;
+  margin-block: 1.25rem;
+}
+.footer-role {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  max-width: 40ch;
+  margin-bottom: 1.5rem;
+}
+.site-footer-new .icons {
+  justify-content: flex-start;
+  margin: 0 0 0 -0.75rem;
+}
+.site-footer-new .icons a {
+  color: var(--color-on-hero);
+}
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.footer-links h2 {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+  color: inherit;
+}
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-links li + li {
+  margin-top: 0.6rem;
+}
+.footer-links a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-bottom {
+  border-top: 1px solid var(--color-on-hero);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 2rem 3rem;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem;
 }
-
-.footer-identity {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-/* A quiet square portrait closes the page. */
-.footer-avatar {
-  width: 48px;
-  height: 48px;
-  border: var(--rule) solid var(--color-border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  flex-shrink: 0;
-  transition: border-color var(--duration-fast) var(--ease-out);
-}
-
-.footer-avatar:hover {
-  border-color: var(--color-fg-bold);
-}
-
-.site-footer-new .footer-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.footer-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.footer-name {
+.footer-bottom p {
   font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--tracking-tight);
-}
-
-.footer-role {
-  font-size: var(--text-sm);
-  color: var(--color-fg-light);
+  font-size: 0.8125rem;
+  line-height: 1.7;
   margin: 0;
 }
-
-.footer-copyright {
-  font-family: var(--font-display);
-  font-size: var(--text-ui);
-  color: var(--color-fg-light);
-  margin: 0.5rem 0 0;
+.footer-art {
+  height: clamp(15rem, 32vw, 30rem);
+  position: relative;
+  pointer-events: none;
 }
-
-.footer-copyright a {
-  color: inherit;
-  transition: color var(--duration-fast) var(--ease-out);
+.footer-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 70%;
+  mask-image: linear-gradient(transparent, black 18%);
 }
-
-.footer-copyright a:hover {
-  color: var(--color-fg-bold);
+@media (max-width: 899px) {
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .footer-description {
+    max-width: 46ch;
+  }
 }
-
-/* Routes, then profiles, both set right on the rail. */
-.footer-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 1rem;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.5rem 1.25rem;
-}
-
-.footer-links a {
-  font-family: var(--font-display);
-  font-size: var(--text-ui);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-fg-light);
-  text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.footer-links a:hover {
-  color: var(--color-fg-bold);
-}
-
-/* The last mark's ink, not its target, sits on the rail. */
-.site-footer-new .icons {
-  justify-content: flex-end;
-  margin-right: -0.75rem;
-}
-
-@media screen and (max-width: 735px) {
+@media (max-width: 735px) {
   .footer-content {
     padding-inline: 1.5rem;
   }
 }
-
-/* One column on the left rail, like every page above it, once identity and
-   routes no longer fit side by side. */
-@media screen and (max-width: 899px) {
-  .footer-content {
-    flex-direction: column;
+@media (max-width: 420px) {
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
   }
-
-  .footer-right {
-    align-items: flex-start;
+  .footer-links > div:last-child {
+    grid-column: 1 / -1;
   }
-
-  .footer-links,
-  .site-footer-new .icons {
-    justify-content: flex-start;
+  .footer-art {
+    height: 14rem;
   }
-
-  .site-footer-new .icons {
-    margin: 0 0 0 -0.75rem;
+}
+@media (forced-colors: active) {
+  .site-footer-new {
+    --color-focus-ring: Highlight;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .site-footer-new a,
+  .site-footer-new .icons a {
+    color: LinkText;
+  }
+  .footer-bottom {
+    border-color: CanvasText;
+  }
+  .footer-art {
+    display: none;
   }
 }

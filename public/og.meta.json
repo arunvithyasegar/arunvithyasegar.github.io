@@ -53,15 +53,15 @@
     "currentCity": "Chennai, India"
   },
   "colors": {
-    "ink": "#172422",
-    "paper": "#f8faf8",
-    "body": "#172422",
-    "graphite": "#52665e",
-    "accent": "#236947",
-    "hairline": "rgba(35, 39, 46, 0.14)"
+    "ink": "#14304a",
+    "paper": "#edf6ff",
+    "body": "#14304a",
+    "graphite": "#405e77",
+    "accent": "#15629d",
+    "hairline": "rgba(20, 48, 74, 0.14)"
   },
   "generatorDigest": "20d34d902a750cda514d269ae621bdcbe8c0e8280faffd696d8de5fc7e920f71",
-  "imageDigest": "647f0ef51ea366134d5ddaeb9c641798ed957563ad3fe9b3c6c25eb1e722055b",
+  "imageDigest": "08edc0dbe3434b521029bc4830e4ebfa20669efeb67a720233865910cf3d73b3",
   "posts": [
     {
       "slug": "a-board-ready-arr-and-kpi-dashboard",
@@ -84,7 +84,7 @@
           "value": "3 min"
         }
       ],
-      "imageDigest": "09436927b32ca3e63a995557391aeecce84fdaf738fdf1de710739f602b1b5b6"
+      "imageDigest": "010281eaa4736466dd9ab332d177c09eccabb931455aade045ae5a20dac5fe3b"
     },
     {
       "slug": "investment-and-impact-assessment-framework",
@@ -107,7 +107,7 @@
           "value": "3 min"
         }
       ],
-      "imageDigest": "ba188888172871734238cda76f26a601e7c8239ae20f2549bd0c15c452e4d3e0"
+      "imageDigest": "98760a6f0b6595bb3cfe65fb70accd9af5ee35cd7544bae2103139a4a0ba1d32"
     },
     {
       "slug": "a-pitch-deck-is-a-chain-of-evidence",
@@ -130,7 +130,7 @@
           "value": "1 min"
         }
       ],
-      "imageDigest": "9da661b1ff8564014cbf989604d6ef9f0de2769672aca65810d74309a62e837d"
+      "imageDigest": "23e513aaa2eed7312f90e0d7976ef1018a528bdc477353299bf3637d224eb8e6"
     },
     {
       "slug": "retention-starts-with-a-clear-customer-action",
@@ -153,7 +153,7 @@
           "value": "1 min"
         }
       ],
-      "imageDigest": "0502eb875a53937a91d71b73cf1b9bb12c4fcec78aeb45a892ba105472961d11"
+      "imageDigest": "bc9166d06fa962ee987bac2f9e456ab92759784fb0484c2f0182b012aed28f50"
     }
   ]
 }

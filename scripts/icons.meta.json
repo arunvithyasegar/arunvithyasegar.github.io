@@ -1,8 +1,8 @@
 {
   "inputs": {
-    "accent": "#236947",
+    "accent": "#15629d",
     "onAccent": "#ffffff",
-    "backgroundLight": "#f8faf8",
+    "backgroundLight": "#edf6ff",
     "monogram": "AV",
     "name": "Arun Vithyasegar",
     "font": {
@@ -31,14 +31,14 @@
       }
     ]
   },
-  "generatorDigest": "e7b2f582c4b2d3de306c917d354aeb49e6cd106c753c4e066eec50cd6087e077",
+  "generatorDigest": "16494e452824a78e34da252b6d772e26a4b5237158c857fd1327e50c988452f2",
   "files": {
-    "app/favicon.ico": "3665d3c9aba2d71ccaa38ec478ebdabce2ed61087fc3663a7e438ef471b261d3",
-    "app/icon.png": "2ef2908602de7620f9837bc3439f911fd8dfa845917f3323a6212250e6c60ec6",
-    "app/apple-icon.png": "31dd17c51e064547e6ebcd7e02aa8662766edf9dbb6e5c3dd269ab7ee80765dc",
-    "public/images/icons/icon-192.png": "9d1fd5905aec89b2de88c8ff65dace89ff06714792f7cfddc9acdad4a57b75b0",
-    "public/images/icons/icon-512.png": "29f29d3ee255d537a55eb9cbefdaa6877508f98ea6417332b02015a2d7f38b2a",
-    "public/images/icons/icon-maskable-512.png": "9ffc46f3c2f4bbec0f5cf947f7e0b2aca0766b13a8946785da779d1474e870d9",
-    "app/manifest.json": "23118b07767f0261cd7439b7da5b55767751b8826f3e489b934f28856c15d9b5"
+    "app/favicon.ico": "055712b6686eaf21cde0ec1030f183b3d33e18d80b04e5c8aaaed45dc36b0351",
+    "app/icon.png": "6b891476c960cbb112f5a160fddbfa3e1b23dcd3b9a40be71e4f715bf51f4bf1",
+    "app/apple-icon.png": "343b206916c87139cafd6b5133d9fdcab55bddde58f88aee7c9e107b568c1770",
+    "public/images/icons/icon-192.png": "c243e71d893f4c7f5ceb3c9d29bd23d1ca72a0c7ed4c4c9833b3ae9d58d3b74b",
+    "public/images/icons/icon-512.png": "2e30728856e4d53381c2fd4fabf13f5ba487f789857425e4c6e9911844e2101a",
+    "public/images/icons/icon-maskable-512.png": "505040ad68248a3bf28224fec0645c15912204d790b015de57bc56539db740aa",
+    "app/manifest.json": "6b8cf2e74dd95e204b8cd2a4b88085a687903fbe6fcffaa7e649265b630c4488"
   }
 }

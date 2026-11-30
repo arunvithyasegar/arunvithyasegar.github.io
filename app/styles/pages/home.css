@@ -928,3 +928,8 @@
 .premium-home .career-copy > p + p {
   margin-top: 1rem;
 }
+
+/* A hidden rail must stay hidden even when the wide-screen grid applies. */
+.premium-home .p-section-rail[hidden] {
+  display: none;
+}

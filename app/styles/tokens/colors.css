@@ -1,6 +1,6 @@
 /* ========================================
    COLOR TOKENS
-   Clean paper, neutral ink, and a restrained green accent.
+   Sky-blue surfaces, navy ink, and clear blue accents in light mode.
    Amber remains reserved for live or in-progress values.
    ======================================== */
 
@@ -10,18 +10,18 @@
      --color-bg     = raised surface (cards, header)
      --color-bg-alt = page background
      =================== */
-  --color-bg: #ffffff;
-  --color-bg-alt: #f8faf8;
-  --color-fg: #172422;
-  --color-fg-bold: #172422;
-  --color-fg-light: #52665e;
+  --color-bg: #f9fcff;
+  --color-bg-alt: #edf6ff;
+  --color-fg: #14304a;
+  --color-fg-bold: #14304a;
+  --color-fg-light: #405e77;
 
   /* ===================
-     ACCENT — refined green
+     ACCENT — sky blue
      Structure, links, active state.
      =================== */
-  --color-accent: #236947;
-  --color-accent-hover: #185337;
+  --color-accent: #15629d;
+  --color-accent-hover: #104e80;
 
   /* The poster stays deep blue in both themes; page links lighten at night.
      Keep this surface and its text separate from the control palette. */
@@ -67,20 +67,20 @@
      Hairlines do the structural work here, so they are
      tinted with the ink rather than pure black.
      =================== */
-  --color-border: rgba(35, 39, 46, 0.14);
-  --color-border-bg: rgba(35, 39, 46, 0.08);
+  --color-border: rgba(20, 48, 74, 0.14);
+  --color-border-bg: rgba(20, 48, 74, 0.08);
 
   /* Quiet structural hairlines cannot be a control's only visible edge.
      Interactive boundaries use a tested 3:1 floor on both page surfaces. */
-  --color-control-border: #74747c;
-  --color-border-alt: rgba(35, 39, 46, 0.24);
+  --color-control-border: #687f94;
+  --color-border-alt: rgba(20, 48, 74, 0.24);
 
   /* ===================
      SURFACE TOKENS
      =================== */
-  --color-surface-subtle: rgba(35, 39, 46, 0.035);
-  --color-surface-hover: rgba(35, 39, 46, 0.06);
-  --color-fg-muted: rgba(35, 39, 46, 0.55);
+  --color-surface-subtle: rgba(20, 48, 74, 0.035);
+  --color-surface-hover: rgba(20, 48, 74, 0.06);
+  --color-fg-muted: rgba(20, 48, 74, 0.55);
 
   /* ===================
      SEMANTIC COLORS

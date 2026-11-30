@@ -1,9 +1,8 @@
-/* Blue-sky landscape footer; the reading area stays on an opaque surface. */
+/* Ivory editorial footer with a blue waterfront; reading uses page tokens. */
 .site-footer-new {
-  --color-focus-ring: var(--color-on-hero);
   margin-top: auto;
-  background: var(--color-footer-sky);
-  color: var(--color-on-hero);
+  background: var(--color-bg-alt);
+  color: var(--color-fg-bold);
   padding-top: clamp(2.5rem, 4vw, 4rem);
   overflow: clip;
 }
@@ -24,10 +23,10 @@
   min-width: 0;
 }
 .site-footer-new a {
-  color: var(--color-on-hero);
+  color: var(--color-fg-bold);
 }
 .site-footer-new a:hover {
-  color: var(--color-on-hero-hover);
+  color: var(--color-fg-light);
 }
 .site-footer-new a:focus-visible {
   outline: 2px solid var(--color-focus-ring);
@@ -58,7 +57,7 @@
   margin: 0 0 0 -0.75rem;
 }
 .site-footer-new .icons a {
-  color: var(--color-on-hero);
+  color: var(--color-fg-bold);
 }
 .footer-links {
   display: grid;
@@ -93,7 +92,7 @@
   text-underline-offset: 4px;
 }
 .footer-bottom {
-  border-top: 1px solid color-mix(in srgb, var(--color-on-hero) 20%, transparent);
+  border-top: 1px solid var(--color-border);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -107,7 +106,7 @@
   margin: 0;
 }
 .footer-art {
-  height: clamp(20rem, 42vw, 48rem);
+  height: clamp(16rem, 32vw, 34rem);
   overflow: hidden;
   position: relative;
   pointer-events: none;
@@ -174,5 +173,5 @@
 }
 
 .site-footer-new :is(.footer-description, .footer-role, .footer-bottom p) {
-  color: var(--color-on-hero-hover);
+  color: var(--color-fg-light);
 }

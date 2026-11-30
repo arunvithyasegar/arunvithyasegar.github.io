@@ -76,9 +76,9 @@ export default function Footer() {
       <div className="footer-art" aria-hidden="true">
         {/* biome-ignore lint/performance/noImgElement: Decorative lazy-loaded WebP avoids adding image runtime to a static footer. */}
         <img
-          src="/images/footer/knowledge-tree.webp"
+          src="/images/footer/cloud-meadow.webp"
           width={1536}
-          height={768}
+          height={1024}
           alt=""
           loading="lazy"
           decoding="async"

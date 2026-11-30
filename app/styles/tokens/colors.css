@@ -25,6 +25,7 @@
 
   /* The poster stays deep blue in both themes; page links lighten at night.
      Keep this surface and its text separate from the control palette. */
+  --color-footer-sky: #245c87;
   --color-hero: #0e1418;
   --color-on-hero: #f1f5f3;
   --color-on-hero-hover: #dceae3;

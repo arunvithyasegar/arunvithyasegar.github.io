@@ -1,10 +1,10 @@
-/* Dark editorial footer. Artwork lives below text, never behind reading content. */
+/* Blue-sky landscape footer; the reading area stays on an opaque surface. */
 .site-footer-new {
   --color-focus-ring: var(--color-on-hero);
   margin-top: auto;
-  background: var(--color-hero);
+  background: var(--color-footer-sky);
   color: var(--color-on-hero);
-  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(2.5rem, 4vw, 4rem);
   overflow: clip;
 }
 .footer-content {
@@ -18,7 +18,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   gap: clamp(2rem, 5vw, 5rem);
-  padding-bottom: 3rem;
+  padding-bottom: 2rem;
 }
 .footer-identity {
   min-width: 0;
@@ -107,7 +107,7 @@
   margin: 0;
 }
 .footer-art {
-  height: clamp(16rem, 36vw, 36rem);
+  height: clamp(20rem, 42vw, 48rem);
   overflow: hidden;
   position: relative;
   pointer-events: none;
@@ -117,7 +117,7 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: min(100%, 90rem);
+  width: 100%;
   max-width: none;
   height: auto;
   display: block;
@@ -149,7 +149,7 @@
     grid-column: 1 / -1;
   }
   .footer-art {
-    height: 15rem;
+    height: 19rem;
   }
   .footer-art img {
     width: 175%;

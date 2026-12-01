@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { RESUME_PDF_PATH } from '@/data/conversion';
 import profile from '@/data/profile.json';
+import ParticleField from './ParticleField';
 import ThemePortrait from './ThemePortrait';
 
 export default function Hero() {
   return (
     <section id="intro" className="p-hero" aria-labelledby="home-headline">
       <div className="p-hero-grid" aria-hidden="true" />
+      <ParticleField />
       <div>
         <p className="p-overline p-entrance">
           {profile.name} · Incubation operations

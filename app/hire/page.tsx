@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PageWrapper from '@/components/Template/PageWrapper';
+import { featuredCaseStudies } from '@/data/caseStudies';
 import { RESUME_PDF_PATH } from '@/data/conversion';
 import {
   careerInterests,
@@ -22,12 +23,42 @@ export default function Page() {
       <div className="consulting-page">
         <h1 className="page-title">For employers</h1>
         <p className="page-subtitle">
-          Business Analysis | Startup Ecosystems | Market Intelligence
+          Incubation Operations | Startup Analytics | Digital Process Design
         </p>
         <p>{professionalSummary}</p>
         <p>
           Currently serving as a {profile.role} at {profile.employer}, Chennai.
         </p>
+        <div className="expertise-actions">
+          <Link
+            className="button"
+            href={RESUME_PDF_PATH}
+            download
+            prefetch={false}
+          >
+            Download resume (PDF)
+          </Link>
+          <Link className="button button-secondary" href="/contact/">
+            Get in touch
+          </Link>
+        </div>
+        <section className="consulting-section">
+          <h2>Selected evidence</h2>
+          <div className="service-grid">
+            {featuredCaseStudies.map((study) => (
+              <Link
+                key={study.slug}
+                className="service-card"
+                href={`/case-studies/${study.slug}/`}
+              >
+                <span className="eyebrow">{study.scope}</span>
+                <h3>{study.title}</h3>
+                <p>{study.summary}</p>
+                <span>{study.status}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
         <section className="consulting-section">
           <h2>What I bring</h2>
           {contributions.map((item) => (
@@ -54,14 +85,7 @@ export default function Page() {
             enterprise development organisations such as Guidance Tamil Nadu.
           </p>
         </section>
-        <Link
-          className="button"
-          href={RESUME_PDF_PATH}
-          download
-          prefetch={false}
-        >
-          Download resume (PDF)
-        </Link>
+
         <p>
           <Link href="/resume/">View experience online</Link> ·{' '}
           <Link href="/contact/">Get in touch</Link>

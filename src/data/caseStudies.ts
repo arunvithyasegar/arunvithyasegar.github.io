@@ -1,27 +1,122 @@
-export const caseStudies = [
+/** Owner-confirmed scope; workflows below are explanatory, not internal artefacts. */
+export interface CaseStudyRecord {
+  slug: string;
+  title: string;
+  label: string;
+  status: string;
+  summary: string;
+  scope: string;
+  role: string;
+  problem: string;
+  approach: string;
+  tools: string;
+  result: string;
+  next: string;
+  skills: string[];
+  workflow: string[];
+  record: string;
+}
+export const caseStudies: CaseStudyRecord[] = [
   {
     slug: 'startup-kpi-dashboard',
-    title: 'Startup programme reporting and KPI workflows',
+    title: 'Making the incubation pipeline review-ready',
+    label: 'Workflow & dashboard',
+    status: 'Developed · ongoing operations',
+    summary:
+      'Enquiries, applications and follow-ups in one structured reporting workflow.',
+    scope: '30-day SLA monitoring',
+    role: 'Improved Excel trackers and developed monthly dashboards; supported evaluation notes and review preparation.',
     problem:
-      'Startup enquiries, applications, evaluations and onboarding need structured tracking and clear management reporting.',
+      'Enquiries, applications, deck references and follow-ups needed consistent records so staff could see the next action and prepare for reviews.',
     approach:
-      'Ongoing role responsibilities include application tracking, founder coordination, evaluation documentation and programme reporting. This write-up describes the workflow at a general level.',
+      'Organised venture stages, receipt dates, owners, evaluation notes, SharePoint references and next follow-ups. Added application deadline calculations and monthly status summaries.',
     tools:
-      'Internal tools, founder records and committee materials are not published. Public analytical examples are linked separately.',
-    result: 'Ongoing. No quantified outcome is claimed in this write-up.',
-    next: 'Develop a non-confidential example of the reporting structure using blank or explicitly synthetic data, subject to review.',
+      'Excel trackers, deadline formulas and monthly dashboards. Internal founder records, decks and committee materials are not public.',
+    result:
+      'A structured tracking and reporting workflow with a defined 30-day application SLA and pending/overdue indicators. Adoption, conversion uplift and time savings have not been measured here.',
+    next: 'Validate field completeness and controlled values before any database migration. The database and portal remain roadmap work.',
+    skills: ['Excel', 'Pipeline reporting', 'Process design'],
+    workflow: [
+      'Enquiry record',
+      'Application received',
+      'Screening & review',
+      'Owner & follow-up',
+    ],
+    record: '/resume/#experience',
+  },
+  {
+    slug: 'mca-startup-intelligence',
+    title: 'Turning company records into a research pipeline',
+    label: 'Research workflow',
+    status: 'Developed · enrichment in development',
+    summary:
+      'A Python/Colab workflow for company discovery, sector segmentation and CRM-ready preparation.',
+    scope: '309 sector folders',
+    role: 'Developed the MCA-data workflow, structured company and lead fields, and prepared sector-level outreach drafts.',
+    problem:
+      'Company records needed a repeatable structure for sector research and incubation outreach planning, with clear visibility into missing contacts.',
+    approach:
+      'Organised CIN, company name, location, incorporation date and sector. Defined lead identifiers, scores, priorities and programme-fit fields, alongside owners, outreach status and follow-up dates.',
+    tools:
+      'Python, Colab and CRM-style tabular outputs. Source records, contact information, scoring weights and internal files are not published.',
+    result:
+      'Records organised across 309 sector folders, with lead-prioritisation fields and outreach drafts prepared. Contact coverage for newer company cohorts remained incomplete; no campaigns or acquired leads are claimed.',
+    next: 'Confirm contact-source coverage, usage permissions and validation rules before enrichment or outreach. Test prioritisation against reviewed company records.',
+    skills: ['Python', 'Company research', 'Data preparation'],
+    workflow: [
+      'Company records',
+      'Sector & geography',
+      'Priority & programme fit',
+      'CRM-ready fields',
+    ],
+    record: '/resume/#experience',
+  },
+  {
+    slug: 'programme-impact-reporting',
+    title: 'From event feedback to a useful follow-up record',
+    label: 'Impact report & data collection',
+    status: 'Report prepared · collection structured',
+    summary:
+      'ETM 2026 reporting and NIRF collection that distinguish evidence, potential opportunities and missing information.',
+    scope: 'ETM 2026 & NIRF',
+    role: 'Prepared the ETM impact report and structured NIRF startup information collection, including conditional FDI questions.',
+    problem:
+      'Event interactions and institutional reporting requests needed consistent categories, source references and a distinction between confirmed developments and potential opportunities.',
+    approach:
+      'Consolidated startup feedback and industry interactions for ETM reporting. Organised NIRF identity, incorporation, financial, funding, employment and supporting-document fields, with routing to skip FDI detail when no FDI was reported.',
+    tools:
+      'Excel, Microsoft Forms-based event feedback and structured institutional forms. Individual responses and reports containing private information are not published.',
+    result:
+      'ETM 2026 impact report prepared and NIRF collection structured across the requested reporting categories. Potential pilot discussions were recorded as potential, not completed pilots or commercial outcomes.',
+    next: 'Validate reporting periods, supporting evidence and follow-up status before updating any outcome claim.',
+    skills: ['Impact reporting', 'Form design', 'Evidence review'],
+    workflow: [
+      'Feedback & records',
+      'Evidence categories',
+      'Report & validation',
+      'Follow-up opportunities',
+    ],
+    record: '/resume/#experience',
   },
   {
     slug: 'agri-commodity-intelligence',
     title: 'Agri-commodity market intelligence',
+    label: 'Research',
+    status: 'In development',
+    summary: 'Research planning for commodity-price analysis.',
+    scope: 'Research in development',
+    role: 'Exploring source coverage and analytical methods.',
     problem:
-      'Ongoing research project: examine commodity-price movements and the source coverage needed to interpret them.',
+      'Examine commodity-price movements and the source coverage needed to interpret them.',
     approach:
-      'In development: document source coverage, examine seasonal patterns and compare analytical methods against a simple baseline.',
+      'Document source coverage, examine seasonal patterns and compare methods against a simple baseline.',
     tools:
-      'Sources, licences and the reproducible analysis will be documented before findings are published.',
-    result:
-      'Ongoing. Findings and evaluation results have not yet been published.',
-    next: 'Confirm the commodity, geography, source licence and validation method before publishing an analysis.',
+      'Sources, licences and reproducible analysis will be documented before findings are published.',
+    result: 'Findings and evaluation results have not yet been published.',
+    next: 'Confirm commodity, geography, source licence and validation method.',
+    skills: ['Market research'],
+    workflow: [],
+    record: '/projects/',
   },
 ];
+export const featuredCaseStudies = caseStudies.slice(0, 3);

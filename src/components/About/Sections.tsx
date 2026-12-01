@@ -102,6 +102,7 @@ interface ParsedAboutSection {
  */
 const sectionVariants: Record<string, string> = {
   'Some history': LOG_VARIANT,
+  'Public work and writing': 'about-section--compact',
   'How I work': 'about-section--compact',
   'Selected work': 'about-section--compact',
   'Career interests': 'about-section--compact',

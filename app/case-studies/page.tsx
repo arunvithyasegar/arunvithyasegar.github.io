@@ -6,7 +6,7 @@ import { createPageMetadata } from '@/lib/metadata';
 export const metadata = createPageMetadata({
   title: 'Case studies',
   description:
-    'Analytics case-study templates and public projects, with business context and explicit evidence gaps.',
+    'Ongoing professional write-ups and public analytics projects covering programme reporting, market research and data analysis.',
   path: '/case-studies/',
 });
 export default function Page() {
@@ -17,17 +17,18 @@ export default function Page() {
         <p className="page-subtitle">
           The decision, the method and the evidence.
         </p>
-        <h2>In development</h2>
+        <h2>Professional work summaries</h2>
         <p>
-          These two stubs make missing evidence explicit. Results will be added
-          only after verification.
+          Non-confidential summaries of my contribution, the output and its
+          limits. Internal records and founder information are not published.
         </p>
         {caseStudies.map((study) => (
           <section className="consulting-section" key={study.slug}>
             <h3>
               <Link href={`/case-studies/${study.slug}/`}>{study.title} →</Link>
             </h3>
-            <p>TODO: complete scope, method and quantified results.</p>
+            <p>{study.status}</p>
+            <p>{study.summary}</p>
           </section>
         ))}
         <h2>Public project examples</h2>

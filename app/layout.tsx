@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { SiteSchema } from '@/components/Schema';
+import ContentInteractionGuard from '@/components/Template/ContentInteractionGuard';
 import Navigation from '@/components/Template/Navigation';
 import { MAIN_CONTENT_ID } from '@/components/Template/PageWrapper';
 import ScrollToTop from '@/components/Template/ScrollToTop';
@@ -79,27 +80,20 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     AUTHOR_NAME,
-    'health insurance analytics',
-    'agri-tech analytics',
-    'SQL',
-    'Python Pandas',
+    'Arun V.',
+    'business analysis',
+    'market intelligence',
+    'sector research',
     'Power BI',
-    'Tableau',
-    'investor readiness',
-    'market research',
-    'go-to-market strategy',
-    'retention analysis',
-    'pitch deck',
-    'fundraising strategy',
-    'data analysis',
-    'machine learning',
-    'Anna Incubator',
-    'ARR and growth metrics',
-    'board reporting',
-    'KPI frameworks',
-    'corporate structure',
-    'investment analysis',
-    'impact assessment',
+    'SQL',
+    'Python',
+    'startup ecosystems',
+    'startup evaluation',
+    'programme operations',
+    'project monitoring',
+    'investment facilitation',
+    'enterprise development',
+    'Tamil Nadu',
   ],
   authors: [{ name: AUTHOR_NAME }],
   creator: AUTHOR_NAME,
@@ -174,6 +168,7 @@ export default function RootLayout({
         <a href={`#${MAIN_CONTENT_ID}`} className="skip-link">
           Skip to content
         </a>
+        <ContentInteractionGuard />
         <ScrollToTop />
         <Navigation />
         {children}

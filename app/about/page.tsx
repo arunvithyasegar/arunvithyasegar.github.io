@@ -9,10 +9,10 @@ import { createPageMetadata } from '@/lib/metadata';
 import { profilePageNode, sectionPageNodes } from '@/lib/schema';
 import { AUTHOR_NAME } from '@/lib/utils';
 
-const ABOUT_DESCRIPTION = `Learn about ${AUTHOR_NAME} - ${profile.role} at ${profile.employer} and builder across strategy, growth, and analytics.`;
+const ABOUT_DESCRIPTION = `Learn about ${AUTHOR_NAME} - ${profile.role} at ${profile.employer} in Chennai, working on startup pipeline analytics, evaluation workflows, impact reporting and digital process design.`;
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'About | Senior Associate at Anna Incubator',
+  title: 'About | Incubation Operations & Startup Analytics',
   description: ABOUT_DESCRIPTION,
   path: '/about/',
 });

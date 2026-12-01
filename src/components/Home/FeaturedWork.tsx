@@ -3,8 +3,8 @@ import { shipped } from '@/data/projects';
 import ProjectPreview from './ProjectPreview';
 
 const titles = [
-  'Can news sentiment reveal changing market narratives?',
-  'What do India’s electrical-machinery exports reveal about concentration and volatility?',
+  'A sentiment dashboard for exploring media coverage',
+  'Trade intelligence for comparing export concentration and volatility',
 ];
 const meanings = [
   'Make patterns in coverage easier to question—not a substitute for interpreting the source.',
@@ -13,14 +13,14 @@ const meanings = [
 export default function FeaturedWork() {
   return (
     <section
-      id="selected-work"
+      id="public-projects"
       className="p-section"
-      aria-labelledby="home-work"
+      aria-labelledby="public-work"
     >
       <div className="p-section-head">
         <div>
           <p className="p-section-num">01 / Work</p>
-          <h2 id="home-work">Selected work</h2>
+          <h2 id="public-work">Public data projects</h2>
         </div>
         <p>
           Real questions. Open methods.
@@ -40,7 +40,20 @@ export default function FeaturedWork() {
               </span>
               <h3>{titles[index]}</h3>
               <p>{project.approach}</p>
-              <p className="p-why">Why it matters: {meanings[index]}</p>
+              <p className="p-why">
+                <strong>Decision supported:</strong> {meanings[index]}
+              </p>
+              <p className="p-why">
+                <strong>Limitations:</strong>{' '}
+                {index === 0
+                  ? 'Automated sentiment is a screening signal, not evidence of customer intent.'
+                  : 'Trade totals alone do not establish demand or investment returns.'}
+              </p>
+              <p>
+                <Link href={`/projects/${project.slug}/`}>
+                  Method, observations and limitations
+                </Link>
+              </p>
               <ul className="p-tools" aria-label="Tools used">
                 {project.tech?.slice(0, 3).map((tool) => (
                   <li key={tool}>{tool}</li>

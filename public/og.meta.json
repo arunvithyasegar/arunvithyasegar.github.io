@@ -48,20 +48,20 @@
   ],
   "profile": {
     "name": "Arun Vithyasegar",
-    "employer": "Anna Incubator",
-    "focus": "Strategy, growth & analytics",
+    "employer": "AIC–Anna University Incubation Foundation",
+    "focus": "Incubation operations · Startup analytics · Digital process design",
     "currentCity": "Chennai, India"
   },
   "colors": {
-    "ink": "#172422",
-    "paper": "#f8faf8",
-    "body": "#172422",
-    "graphite": "#52665e",
-    "accent": "#236947",
-    "hairline": "rgba(35, 39, 46, 0.14)"
+    "ink": "#24231f",
+    "paper": "#fcf7ed",
+    "body": "#24231f",
+    "graphite": "#625c52",
+    "accent": "#175bc1",
+    "hairline": "rgba(36, 35, 31, 0.14)"
   },
-  "generatorDigest": "3f86f1a2f1893ee96801abd0921f61a0fd1aebfa35dd8c6733b20e1573004a5c",
-  "imageDigest": "68bb99c6828d13b60f6794a34cf7aff2569b7cd265bf0323bba2f9ee22eb7530",
+  "generatorDigest": "20d34d902a750cda514d269ae621bdcbe8c0e8280faffd696d8de5fc7e920f71",
+  "imageDigest": "5fd23683014d557a9f7f80bbd64aade5039fa8cccda2bb50a3f77053046810ad",
   "posts": [
     {
       "slug": "a-board-ready-arr-and-kpi-dashboard",
@@ -84,7 +84,7 @@
           "value": "3 min"
         }
       ],
-      "imageDigest": "09436927b32ca3e63a995557391aeecce84fdaf738fdf1de710739f602b1b5b6"
+      "imageDigest": "200c2ae6ec5e2fe4c8c9ce3913f038ad6314a938099d3256404b713d593ccfd1"
     },
     {
       "slug": "investment-and-impact-assessment-framework",
@@ -107,7 +107,7 @@
           "value": "3 min"
         }
       ],
-      "imageDigest": "ba188888172871734238cda76f26a601e7c8239ae20f2549bd0c15c452e4d3e0"
+      "imageDigest": "721e5b1d89dca335c39dd630463c607a384f6c2926b41a325b1d44003f7b564d"
     },
     {
       "slug": "a-pitch-deck-is-a-chain-of-evidence",
@@ -130,7 +130,7 @@
           "value": "1 min"
         }
       ],
-      "imageDigest": "9da661b1ff8564014cbf989604d6ef9f0de2769672aca65810d74309a62e837d"
+      "imageDigest": "5531814025bd1c4c3262073b42258f2ca31ef572d1cef428ddea0e47cc11c034"
     },
     {
       "slug": "retention-starts-with-a-clear-customer-action",
@@ -153,7 +153,7 @@
           "value": "1 min"
         }
       ],
-      "imageDigest": "0502eb875a53937a91d71b73cf1b9bb12c4fcec78aeb45a892ba105472961d11"
+      "imageDigest": "47e09485bfe6f05c6a3f4baa05852c0ded2d8a3891d3986ab27282a187173fc4"
     }
   ]
 }

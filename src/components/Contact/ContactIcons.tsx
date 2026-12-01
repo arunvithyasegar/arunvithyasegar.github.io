@@ -1,4 +1,4 @@
-import data from '@/data/contact';
+import data, { DISCORD_HANDLE } from '@/data/contact';
 
 interface ContactIconsProps {
   includeEmail?: boolean;
@@ -18,13 +18,19 @@ export default function ContactIcons({
           // A mailto: hands off to a mail client, so it neither opens a tab nor
           // needs the warning.
           const isMailto = s.link.startsWith('mailto:');
+          const showLabel = labelled || s.id === 'discord';
+          const label =
+            s.id === 'discord' ? `Discord · ${DISCORD_HANDLE}` : s.label;
 
           return (
-            <li key={s.label}>
+            <li
+              key={s.label}
+              className={s.id === 'discord' ? 'icons-profile' : undefined}
+            >
               <a
                 href={s.link}
                 aria-label={
-                  labelled
+                  showLabel
                     ? undefined
                     : isMailto
                       ? s.label
@@ -36,16 +42,19 @@ export default function ContactIcons({
               >
                 <svg
                   viewBox={s.icon.viewBox}
-                  fill="currentColor"
+                  fill={s.icon.stroke ? 'none' : 'currentColor'}
+                  stroke={s.icon.stroke ? 'currentColor' : undefined}
+                  strokeWidth={s.icon.stroke ? 1.8 : undefined}
+                  strokeLinecap={s.icon.stroke ? 'round' : undefined}
                   aria-hidden="true"
                   focusable="false"
                   className="size-5"
                 >
                   <path d={s.icon.path} />
                 </svg>
-                {labelled && (
+                {showLabel && (
                   <>
-                    {s.label}
+                    {label}
                     {!isMailto && (
                       <span className="sr-only"> (opens in new tab)</span>
                     )}

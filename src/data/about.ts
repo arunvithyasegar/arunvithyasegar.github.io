@@ -1,51 +1,61 @@
 export const aboutMarkdown = `# Intro
 
-I'm Arun Vithyasegar. I work across business strategy and data: understanding the problem, making the choices explicit, and building the analysis needed to act.
+I connect startup ecosystem operations with the data and workflows that support everyday decisions. My agriculture education grounds that work in sector realities; my business analysis experience spans supply chains, health technology and incubation.
 
-I joined [Anna Incubator](https://annaincubator.org/) as a Senior Associate on 5 October 2026. This site brings together my projects, writing, and what I’m learning across strategy and data. I’m happy to exchange ideas and help where I can.
+At [Anna Incubator](https://annaincubator.org/), I have improved enquiry and application trackers, developed monthly dashboards and supported startup screening and the 11th Incubation Committee Meeting. My October–November 2026 work also includes preparing the ETM impact report, structuring NIRF startup data collection and developing a Python/Colab MCA company-discovery workflow.
 
-My background is in agriculture. Working across agricultural markets, startup policy, and digital health taught me to start with the people using a system, then work back to the process and the data. SQL, Python, and Power BI are tools I use to make that work concrete.
+I designed a phased roadmap for incubation data management, including persistent identifiers, validation, audit trails and access controls. This remains architecture and planning work; I do not describe the database or portal as deployed.
 
-I share more about my [Anna Incubator connection and startup ecosystem interests](/startup-ecosystem/), starting with Tamil Nadu and the questions I’m exploring beyond it.
-
-I use the handle **arunvithyasegar** online. You can find my public code on [GitHub](https://github.com/arunvithyasegar) and my publication on [Substack](https://arunvithyasegar.substack.com). This website is my personal portfolio.
+With a B.Sc. (Hons.) Agriculture from Tamil Nadu Agricultural University and hands-on experience in Power BI, SQL, Python and Excel, I bring both sector understanding and analytical skills to my work.
 
 # Some history
 
-- In 2022, I began a Business Analyst internship at StartupTN, working on startup research, policy briefs, and ecosystem dashboards.
-- In 2023, I graduated in Agricultural Science from Tamil Nadu Agricultural University.
-- In 2024, I worked as a Data Analyst Intern at Rubus Digitals and as a Business Analyst at payAgri, across pricing, supply chains, reporting, and market readiness.
-- In 2025, I began a contractual Business Data Analyst engagement at Agathium, working across process design, economic analysis, and insurance ecosystem documentation.
-- In 2026, I joined Anna Incubator as Senior Associate on 5 October.
+- In 2022, I began a Business Analyst internship at StartupTN.
+- In 2023, I graduated with a B.Sc. (Hons.) Agriculture from Tamil Nadu Agricultural University.
+- In 2024, I worked as a Data Analyst Intern at Rubus Digitals and as a Business Analyst at payAgri.
+- In 2025, I began a contractual Business Data Analyst engagement at Agathium.
+- In 2026, I joined AIC–Anna University Incubation Foundation as Senior Associate – Incubation on 5 October.
+
+# Public work and writing
+
+My current focus is startup pipeline analytics, evaluation workflows and impact reporting in Chennai, Tamil Nadu. I share selected workflows, public data projects and working notes from that practice.
+
+- [Incubation pipeline and SLA reporting](/case-studies/startup-kpi-dashboard/): structured application tracking and monthly dashboards.
+- [MCA company-discovery workflow](/case-studies/mca-startup-intelligence/): company segmentation and lead preparation across 309 sector folders.
+- [Event impact and institutional reporting](/case-studies/programme-impact-reporting/): ETM 2026 and NIRF information structures.
+- [ARR and KPI reporting](/writing/a-board-ready-arr-and-kpi-dashboard/): a public working note on recurring revenue and board decisions.
 
 # How I work
 
-- Start with the decision: what needs to change, for whom, and why now?
-- Separate evidence from assumptions before recommending a direction.
-- Connect positioning and growth plans to customer behaviour and unit economics.
-- Make the handover usable: a brief, a model, an experiment backlog, or a dashboard with clear definitions.
-- Keep the scope small enough to learn, then build on what the evidence supports.
+- Translate operational needs into requirements, workflows and acceptance criteria.
+- Validate data and document definitions before preparing reports.
+- Structure pipelines, track milestones and follow-ups, and prepare management reports.
+- Separate evidence from assumptions when researching a company or sector.
 
-# Work I bring to a project
+# Selected work
 
-My portfolio includes news sentiment analysis, international trade research, agricultural price forecasting, and farm profitability reporting. Earlier work spans market-price data, agricultural supply chains, and health and insurance workflows.
+<span id="work-i-bring-to-a-project"></span>
 
-These are examples of how I approach a problem. Where there is public code or a dashboard, it is linked on the [projects page](/projects/). I discuss private work in terms of the problem and approach, without sharing confidential material.
+- Startup pipeline and operational dashboards — developed · ongoing operations: Improved Excel enquiry and application trackers, monthly dashboards and deadline calculations for 30-day SLA monitoring, with evaluation notes, deck references, owners and follow-ups.
+- Startup evaluation and committee coordination — supported · october–november 2026: Prepared venture summaries and assessment notes; supported the 11th Incubation Committee Meeting through pipeline consolidation, scheduling, SharePoint deck organisation and review documentation.
+- ETM impact and NIRF reporting — report prepared · data collection structured: Prepared the ETM 2026 impact report using startup feedback and industry interactions, distinguishing potential opportunities from confirmed outcomes. Structured NIRF information collection, supporting documents and conditional FDI questions.
+- MCA company discovery and lead preparation — workflow developed · enrichment in development: Developed a Python/Colab company-discovery workflow with company segmentation, lead prioritisation and CRM-ready fields across 309 sector folders. Prepared sector-level email drafts; campaign delivery and complete contact coverage are not claimed.
+- Incubation data architecture — roadmap designed · not deployed: Designed persistent founder and venture IDs, entity relationships, validation, SLA tracking, audit trails and role-based access requirements, with phased migration and acceptance criteria. The database and portal remain a design roadmap.
+- Founder support and operational continuity — supported · assessed and explored: Supported incubation-term documentation, resource mapping and funding research. Consolidated event leads and assessed server, VM access, automation and Microsoft 365 archival requirements; implementation is not claimed.
 
-# What I can help with
+Only non-confidential descriptions and public data projects are shared on this site. Internal records, founder details and committee materials are not published.
 
-I’m exploring the connections between [growth and revenue metrics](/services/growth-revenue-metrics/), [board reporting and KPI frameworks](/services/board-reporting-kpi/), [corporate and fundraising strategy](/services/corporate-fundraising-strategy/), and [investment and impact assessment](/services/investment-impact-assessment/). These notes sit alongside my project portfolio and reflect the questions I’m interested in working through.
+# Career interests
 
-- Brand positioning: audience, differentiation, value proposition, and messaging.
-- Go-to-market: customer segments, routes to market, launch priorities, and experiments.
-- Retention: activation, cohorts, repeat behaviour, lifecycle touchpoints, and churn hypotheses.
-- Fundraising preparation: pitch narrative, market sizing, financial assumptions, and investor Q&A.
-- Data analysis: SQL, Python, Power BI, reporting, and decision support.
-- ML models: feasibility, baselines, forecasting, classification, and evaluation.
+<span id="what-i-can-help-with"></span>
 
-You can [browse my working notes](/services/) or [say hello](/contact/). I’m always glad to compare ideas or lend a hand where I can.
+I am interested in opportunities in business intelligence, market and sector research, investment facilitation, project monitoring and startup ecosystem development.
 
-# Outside the brief
+I am particularly interested in work that connects evidence, industry needs and enterprise growth in Tamil Nadu.
 
-I'm interested in agriculture, supply chains, public digital infrastructure, and tools that make everyday work easier. I like practical questions: what does this number mean, who can act on it, and what happens next?
+# Professional links
+
+<span id="outside-the-brief"></span>
+
+[View my work](/projects/) · [Read my resume](/resume/) · [Get in touch](/contact/)
 `;

@@ -704,13 +704,6 @@
   }
 }
 
-.premium-home + .site-footer-new .footer-avatar {
-  display: none;
-}
-.premium-home + .site-footer-new {
-  padding-block: 1.75rem;
-}
-
 .premium-home .p-workflow::after {
   content: '';
   position: absolute;
@@ -929,5 +922,96 @@
   .p-section-rail,
   .premium-home .p-hero-grid {
     display: none;
+  }
+}
+
+.premium-home .career-copy > p + p {
+  margin-top: 1rem;
+}
+
+/* A hidden rail must stay hidden even when the wide-screen grid applies. */
+.premium-home .p-section-rail[hidden] {
+  display: none;
+}
+
+/* Concise evidence hierarchy for first-time visitors. */
+.premium-home .p-hero h1 {
+  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+  max-width: 23ch;
+}
+.premium-home .p-hero .p-intro {
+  font-size: 1rem;
+  max-width: 49ch;
+}
+.premium-home .p-proof-links {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.premium-home .p-proof-links a {
+  display: block;
+  padding-block: 0.5rem;
+}
+.premium-home .p-proof-links strong {
+  display: block;
+  font-size: 1.3rem;
+  color: var(--p-accent);
+}
+.premium-home .p-proof-links span {
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-top: 0.5rem;
+}
+.p-story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.p-story {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--p-border);
+  border-radius: 8px;
+  background: var(--p-panel);
+}
+.premium-home .p-story h3 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+.premium-home .p-story > p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.premium-home .p-story .p-story-scope {
+  color: var(--p-accent);
+  font-weight: 500;
+}
+.premium-home .p-story .p-story-status {
+  color: var(--p-muted);
+  font-size: 0.8125rem;
+}
+.p-story-link {
+  margin-top: auto;
+  padding-block: 0.5rem;
+  font-size: 0.875rem;
+}
+.premium-home .p-help p {
+  font-size: 1rem;
+}
+.premium-home .p-help .p-tag {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+}
+@media (max-width: 850px) {
+  .p-story-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .premium-home .p-proof-links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
   }
 }

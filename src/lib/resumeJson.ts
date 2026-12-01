@@ -11,9 +11,8 @@
  * `interests`, `projects`, `references`) are omitted rather than stubbed.
  */
 
-import contact from '@/data/contact';
+import contact, { DISCORD_HANDLE } from '@/data/contact';
 import profile from '@/data/profile.json';
-import certifications from '@/data/resume/certifications';
 import courses from '@/data/resume/courses';
 import degrees from '@/data/resume/degrees';
 import {
@@ -98,7 +97,6 @@ interface JsonResume {
   work: ResumeWork[];
   education: ResumeEducation[];
   skills: ResumeSkill[];
-  certificates: { name: string; url: string }[];
   meta: {
     canonical: string;
   };
@@ -163,7 +161,8 @@ function buildBasics(): ResumeBasics {
       .filter((item) => !item.link.startsWith('mailto:'))
       .map((item) => ({
         network: item.label,
-        username: usernameFrom(item.link),
+        username:
+          item.id === 'discord' ? DISCORD_HANDLE : usernameFrom(item.link),
         url: item.link,
       })),
   };
@@ -251,7 +250,6 @@ export function buildJsonResume(): JsonResume {
     work: buildWork(),
     education: buildEducation(),
     skills: buildSkills(),
-    certificates: certifications.map((c) => ({ name: c.title, url: c.url })),
     meta: {
       canonical: RESUME_JSON_URL,
     },

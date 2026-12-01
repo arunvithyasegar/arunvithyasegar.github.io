@@ -6,7 +6,7 @@
   "fonts": [
     {
       "name": "Display",
-      "family": "Inter",
+      "family": "DejaVu Sans",
       "weight": 500,
       "style": "normal",
       "file": "scripts/fonts/DejaVuSans.ttf",
@@ -47,21 +47,113 @@
     }
   ],
   "profile": {
-    "name": "Arun V",
-    "employer": "Agathium",
-    "focus": "Data, people, and processes",
-    "role": "Business & Data Analyst",
-    "currentCity": "Vellore, India"
+    "name": "Arun Vithyasegar",
+    "employer": "AIC–Anna University Incubation Foundation",
+    "focus": "Incubation operations · Startup analytics · Digital process design",
+    "currentCity": "Chennai, India"
   },
   "colors": {
-    "ink": "#292a2e",
-    "paper": "#f6f3ed",
-    "body": "#292a2e",
-    "graphite": "#646269",
-    "accent": "#36559a",
-    "hairline": "rgba(35, 39, 46, 0.14)"
+    "ink": "#24231f",
+    "paper": "#fcf7ed",
+    "body": "#24231f",
+    "graphite": "#625c52",
+    "accent": "#175bc1",
+    "hairline": "rgba(36, 35, 31, 0.14)"
   },
-  "generatorDigest": "e54d8993c47a8786663c74b17348780907f630fa494c96682138499268dfff08",
-  "imageDigest": "f79bb07d837ac47b22ad045695de7c8b93ebf9cb227204fbac0a8160d1a92e3d",
-  "posts": []
+  "generatorDigest": "20d34d902a750cda514d269ae621bdcbe8c0e8280faffd696d8de5fc7e920f71",
+  "imageDigest": "5fd23683014d557a9f7f80bbd64aade5039fa8cccda2bb50a3f77053046810ad",
+  "posts": [
+    {
+      "slug": "a-board-ready-arr-and-kpi-dashboard",
+      "path": "/og/writing/a-board-ready-arr-and-kpi-dashboard.png",
+      "title": "ARR and KPI dashboards for board reporting",
+      "description": "Define recurring revenue, retention, and cash metrics, then connect the numbers to board decisions.",
+      "date": "2026-11-13",
+      "dateLabel": "November 13, 2026",
+      "readout": [
+        {
+          "label": "Words",
+          "value": "622"
+        },
+        {
+          "label": "Unique external links",
+          "value": "0"
+        },
+        {
+          "label": "Reading time",
+          "value": "3 min"
+        }
+      ],
+      "imageDigest": "200c2ae6ec5e2fe4c8c9ce3913f038ad6314a938099d3256404b713d593ccfd1"
+    },
+    {
+      "slug": "investment-and-impact-assessment-framework",
+      "path": "/og/writing/investment-and-impact-assessment-framework.png",
+      "title": "Investment and impact assessment: a practical framework",
+      "description": "Build an investment committee brief with a commercial thesis, structuring scenarios, risks, and impact evidence.",
+      "date": "2026-11-13",
+      "dateLabel": "November 13, 2026",
+      "readout": [
+        {
+          "label": "Words",
+          "value": "595"
+        },
+        {
+          "label": "Unique external links",
+          "value": "1"
+        },
+        {
+          "label": "Reading time",
+          "value": "3 min"
+        }
+      ],
+      "imageDigest": "721e5b1d89dca335c39dd630463c607a384f6c2926b41a325b1d44003f7b564d"
+    },
+    {
+      "slug": "a-pitch-deck-is-a-chain-of-evidence",
+      "path": "/og/writing/a-pitch-deck-is-a-chain-of-evidence.png",
+      "title": "A pitch deck is a chain of evidence",
+      "description": "How to connect the customer problem, market, traction, and funding ask into a credible investor narrative.",
+      "date": "2026-11-12",
+      "dateLabel": "November 12, 2026",
+      "readout": [
+        {
+          "label": "Words",
+          "value": "305"
+        },
+        {
+          "label": "Unique external links",
+          "value": "0"
+        },
+        {
+          "label": "Reading time",
+          "value": "1 min"
+        }
+      ],
+      "imageDigest": "5531814025bd1c4c3262073b42258f2ca31ef572d1cef428ddea0e47cc11c034"
+    },
+    {
+      "slug": "retention-starts-with-a-clear-customer-action",
+      "path": "/og/writing/retention-starts-with-a-clear-customer-action.png",
+      "title": "Retention starts with a clear customer action",
+      "description": "A practical framework for defining activation, reading cohorts, and choosing your next retention experiment.",
+      "date": "2026-11-12",
+      "dateLabel": "November 12, 2026",
+      "readout": [
+        {
+          "label": "Words",
+          "value": "297"
+        },
+        {
+          "label": "Unique external links",
+          "value": "0"
+        },
+        {
+          "label": "Reading time",
+          "value": "1 min"
+        }
+      ],
+      "imageDigest": "47e09485bfe6f05c6a3f4baa05852c0ded2d8a3891d3986ab27282a187173fc4"
+    }
+  ]
 }

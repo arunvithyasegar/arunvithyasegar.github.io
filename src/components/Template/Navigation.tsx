@@ -22,7 +22,7 @@ export default function Navigation() {
           className="site-logo"
           aria-label={`${AUTHOR_NAME} — home`}
         >
-          <span className="logo-text">a</span>
+          <span className="logo-text">av</span>
           <span className="logo-name">{smartQuotes(AUTHOR_NAME)}</span>
         </Link>
       </div>
@@ -46,6 +46,21 @@ export default function Navigation() {
           })}
       </nav>
 
+      <nav className="mobile-quick-links" aria-label="Quick links">
+        {routes
+          .filter((route) => ['/projects', '/contact'].includes(route.path))
+          .map((route) => (
+            <Link
+              key={route.path}
+              href={route.path}
+              aria-current={
+                isActiveRoute(pathname, route.path) ? 'page' : undefined
+              }
+            >
+              {route.label}
+            </Link>
+          ))}
+      </nav>
       <div className="nav-actions">
         <ThemeToggle />
         <Hamburger />

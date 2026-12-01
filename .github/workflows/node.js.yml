@@ -15,7 +15,7 @@ env:
   # Pages-configure gate and the artifact-upload gate cannot drift apart —
   # they are a pair, and a mismatch produces a green CI run with nothing to
   # deploy. Must stay in step with .nvmrc; the build job asserts that.
-  DEPLOY_NODE: '24.x'
+  DEPLOY_NODE: '26.x'
 
 # Supersede stale PR runs, but never cancel a main run that may already be
 # deploying. The Pages job below serializes main deployments.
@@ -144,7 +144,7 @@ jobs:
         # The oldest major package.json engines allows (at its newest release,
         # not the declared floor), and the version .nvmrc pins for development
         # and the rest of CI.
-        node-version: [22.x, 24.x]
+        node-version: [22.x, 26.x]
         os: [ubuntu-latest, windows-latest, macos-latest]
         exclude:
           # Reduce matrix size for faster CI. Non-Linux runners only need to
@@ -196,12 +196,16 @@ jobs:
           static_site_generator: next
           enablement: false
 
-      # Stats use the public API anonymously, falling back to last-known floors
+      # Stats use the public API anonymously, reporting unavailable counts
       # on rate limits. Do not expose a job token to application/dependency code.
       - name: Build
         run: npm run build
         env:
-          NEXT_PUBLIC_GA_TRACKING_ID: ${{ vars.NEXT_PUBLIC_GA_TRACKING_ID }}
+          NEXT_PUBLIC_NEWSLETTER_ACTION_URL: ${{ vars.NEXT_PUBLIC_NEWSLETTER_ACTION_URL }}
+          NEXT_PUBLIC_NEWSLETTER_EMAIL_FIELD: ${{ vars.NEXT_PUBLIC_NEWSLETTER_EMAIL_FIELD }}
+          NEXT_PUBLIC_SUBSTACK_URL: ${{ vars.NEXT_PUBLIC_SUBSTACK_URL }}
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
+          NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
 
       # Checks generated HTML/XML itself: leaked drafts, robots, duplicate ids,
       # fragment and route targets, canonical/share metadata, local images, and
@@ -215,6 +219,16 @@ jobs:
       # deliberate increase is `--update-budget` plus a note in the pull request.
       - name: Measure export against size budget
         run: npm run measure-export
+
+      # Validate the same static-asset deployment used by Workers Builds.
+      # Dry-run only: this job has no Cloudflare credentials or deploy access.
+      - name: Validate Cloudflare static deployment
+        if: >-
+          matrix.os == 'ubuntu-latest' &&
+          matrix.node-version == env.DEPLOY_NODE
+        run: npm run check:cloudflare
+        env:
+          WRANGLER_SEND_METRICS: 'false'
 
       - name: Upload build artifacts
         if: >-
@@ -256,6 +270,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     concurrency:
@@ -264,6 +279,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Download validated build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -275,7 +292,51 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: out
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
+
+      - name: Wait for Pages artifact discovery
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const name = process.env.PAGES_ARTIFACT_NAME;
+            for (let attempt = 0; attempt < 20; attempt++) {
+              const artifacts = await github.paginate(
+                github.rest.actions.listWorkflowRunArtifacts,
+                { ...context.repo, run_id: context.runId, per_page: 100 },
+              );
+              const matches = artifacts.filter(a => a.name === name && !a.expired);
+              if (matches.length === 1) {
+                core.info(`Pages artifact ${matches[0].id} is discoverable.`);
+                return;
+              }
+              if (matches.length > 1) {
+                throw new Error(`Expected one Pages artifact, found ${matches.length}.`);
+              }
+              await new Promise(resolve => setTimeout(resolve, 3000));
+            }
+            throw new Error('Pages artifact was not discoverable within 60 seconds.');
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
+
+  verify-live:
+    name: Verify live production site
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout deployed source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: '.nvmrc'
+      - name: Check live routes, metadata, downloads and 404 behavior
+        run: node scripts/verify-live.mjs

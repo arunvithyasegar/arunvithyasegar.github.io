@@ -1,10 +1,12 @@
-# Arun V — Personal Site
+# Arun Vithyasegar
 
-Portfolio for Arun V, Business & Data Analyst, based on [mldangelo/personal-site](https://github.com/mldangelo/personal-site) (MIT). The Next.js, React, TypeScript, Tailwind, responsive layout, theme controls, and print résumé come from that project; biography, experience, projects, certifications, and contacts come from Arun's existing portfolio.
+Personal portfolio at <https://arunvithyasegar.in>.
+
+Senior Associate at Anna Incubator. Sharing projects and notes across strategy, startup growth, organisational performance, investment, impact, and data. Happy to exchange ideas and help where I can.
 
 ## Development
 
-Use Node 24 (see `.nvmrc`).
+Use a supported Node version from `.nvmrc` / `package.json`.
 
 ```sh
 npm ci
@@ -16,12 +18,18 @@ npm run build
 npm run verify-export
 ```
 
-Edit `src/data/` for portfolio content. Certifications are in `src/data/resume/certifications.ts`. No upstream articles, talks, employment, or personal statistics are presented as Arun's. The writing route is kept as an empty archive for future posts.
+Content lives in `src/data/`, with articles in `content/writing/`. Services are in `src/data/services.ts`. Update profile, contact details, résumé, and structured data together; see [content and hosting notes](docs/content-and-hosting.md).
 
-## Deployment
+The GitHub Actions workflow deploys the static export to GitHub Pages. `public/CNAME`, `package.json` homepage, and `src/lib/utils.ts` must agree on the production domain. Google Tag Manager container `GTM-K8J34B3G` loads site-wide. Manage GA4 tags inside that container; see `docs/analytics-and-substack.md`.
 
-GitHub Actions validates and publishes `out/` on main. In repository Settings → Pages, select GitHub Actions. The canonical domain remains `arunvithyasegar.com`. DNS and Pages settings must already point at this repository. Local changes do not deploy until pushed and merged. Old `.html` routes and `/home/` redirect to their corresponding new pages.
+## Attribution
 
-## Migration
+Built from [Michael D’Angelo’s personal-site](https://github.com/mldangelo/personal-site), used under the MIT license. See [LICENSE](LICENSE). Template credit is separate from Arun's professional biography.
 
-The prior static implementation is replaced by one Next.js application. Project dates with only a source year use January 1 internally and display as years. Contact identities are preserved from the existing site. No new personal claims were invented.
+### Cloudflare Workers
+
+Cloudflare can serve the same static `out/` export. The tracked `wrangler.jsonc`
+prevents Next.js/OpenNext auto-migration. In Workers Builds use `npm run build`
+as the build command and `npm run deploy:cloudflare` as the deploy command.
+Wrangler is pinned in the lockfile. See [Cloudflare deployment](docs/cloudflare-deployment.md)
+for setup, local verification, and troubleshooting.

@@ -78,7 +78,6 @@ function ogProfileSnapshot(profile) {
     name: profile.name,
     employer: profile.employer,
     focus: profile.focus,
-    role: profile.role,
     currentCity: profile.currentCity,
   };
 }

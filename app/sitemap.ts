@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
-
+import { advisoryAreas } from '@/data/advisory';
+import { caseStudies } from '@/data/caseStudies';
+import { datasets } from '@/data/datasets';
 import routes from '@/data/routes';
 import { getAllPosts } from '@/lib/posts';
 import { canonicalPostUrl, SITE_URL } from '@/lib/utils';
@@ -35,5 +37,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...pages, ...posts];
+  const advisory: MetadataRoute.Sitemap = advisoryAreas.map((area) => ({
+    url: `${SITE_URL}/services/${area.slug}/`,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+  const detailPages = [
+    ...caseStudies.map(({ slug }) => `/case-studies/${slug}/`),
+    ...datasets.map(({ slug }) => `/projects/${slug}/`),
+  ].map((path) => ({ url: `${SITE_URL}${path}` }));
+  return [...pages, ...advisory, ...posts, ...detailPages];
 }

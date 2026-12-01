@@ -54,7 +54,7 @@ describe('generated icon set', () => {
   it('pins the exact supported font bytes used by the generator', () => {
     expect(meta.inputs.font).toMatchObject({
       name: 'Display',
-      family: 'Inter',
+      family: 'DejaVu Sans',
       weight: 500,
       style: 'normal',
     });

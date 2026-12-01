@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import contact from '@/data/contact';
 import profile from '@/data/profile.json';
+import courses from '@/data/resume/courses';
 import degrees from '@/data/resume/degrees';
 import { categories, skills } from '@/data/resume/skills';
 import work from '@/data/resume/work';
@@ -48,7 +49,7 @@ describe('json resume document', () => {
       label: profile.role,
       email: profile.email,
       // The display city, without asserting a country.
-      location: { city: 'Vellore', region: 'India' },
+      location: { city: 'Chennai', region: 'India' },
     });
   });
 
@@ -58,8 +59,8 @@ describe('json resume document', () => {
     );
     expect(resume.basics.profiles).toContainEqual({
       network: 'GitHub',
-      username: 'arunv8055',
-      url: 'https://github.com/arunv8055',
+      username: 'arunvithyasegar',
+      url: 'https://github.com/arunvithyasegar',
     });
   });
 
@@ -70,16 +71,13 @@ describe('json resume document', () => {
     expect(resume.work[0]).not.toHaveProperty('endDate');
   });
 
-  // Summaries are Markdown with inline anchors, so this reads the real prose.
-  it('keeps the anchor text of the real prose', () => {
-    const prose = resume.work.flatMap((position) => [
-      position.summary ?? '',
-      ...(position.highlights ?? []),
-    ]);
-
-    expect(prose.join(' ')).toContain(
-      'Redesigned enterprise-level business processes using ARIS',
-    );
+  it('preserves the current role summary from shared experience', () => {
+    const current = work.find((position) => position.name === profile.employer);
+    expect(current?.summary).toBeTruthy();
+    expect(
+      resume.work.find((position) => position.name === profile.employer)
+        ?.summary,
+    ).toBe(toPlainText(current?.summary ?? ''));
   });
 
   it('uses schema-valid dates throughout', () => {
@@ -96,14 +94,49 @@ describe('json resume document', () => {
     expect(resume.education).toHaveLength(degrees.length);
     expect(resume.education[0]).toMatchObject({
       institution: 'Tamil Nadu Agricultural University',
-      area: 'Bachelor’s Degree in Agricultural Science',
+      area: degrees[0].degree,
       endDate: '2023',
     });
   });
 
-  it('publishes all credentials without claiming degree coursework', () => {
-    expect(resume.certificates).toHaveLength(8);
+  // Cardinality across the whole document: per-entry assertions never look at a
+  // duplicate. A school whose name contains another's is the case the real data
+  // cannot express, and joining by containment would double every course.
+  it('files each course under exactly one degree', async () => {
+    expect(
+      resume.education.flatMap((entry) => entry.courses ?? []),
+    ).toHaveLength(courses.length);
+    // A school with no courses carries none, rather than an empty array.
     expect(resume.education[0]).not.toHaveProperty('courses');
+
+    vi.resetModules();
+    vi.doMock('@/data/resume/degrees', () => ({
+      default: [
+        ...degrees,
+        {
+          school: 'Stanford University Graduate School of Business',
+          degree: 'M.B.A.',
+          link: 'https://gsb.stanford.edu',
+          year: 2018,
+        },
+      ],
+    }));
+
+    try {
+      const { buildJsonResume: buildWithSecondSchool } = await import(
+        '@/lib/resumeJson'
+      );
+      const { education } = buildWithSecondSchool();
+
+      expect(education).toHaveLength(degrees.length + 1);
+      expect(education.flatMap((entry) => entry.courses ?? [])).toHaveLength(
+        courses.length,
+      );
+      expect(education.at(-1)).not.toHaveProperty('courses');
+    } finally {
+      vi.doUnmock('@/data/resume/degrees');
+      vi.resetModules();
+    }
   });
 
   it('groups skills by category with keywords ordered by competency', () => {

@@ -3,29 +3,29 @@
    Supports both system preference and manual toggle
    ======================================== */
 
-/* Neutral charcoal surrounds the same deep-blue poster after dark. */
+/* Deep navy surfaces and pale blue accents carry the waterfront palette after dark. */
 [data-theme='dark'] {
   /* Core colors */
-  --color-bg: #2b2c33;
-  --color-bg-alt: #222329;
-  --color-fg: #ece9e3;
-  --color-fg-bold: #f4f0e9;
-  --color-fg-light: #bebac0;
+  --color-bg: #111f2b;
+  --color-bg-alt: #091117;
+  --color-fg: #edf4fb;
+  --color-fg-bold: #edf4fb;
+  --color-fg-light: #b2c1ce;
 
   /* Overlay colors for dark mode */
   --color-overlay-darker: rgba(0, 0, 0, 0.6);
 
   /* Links and filled controls keep separate, contrast-tested color pairs. */
-  --color-accent: #b8c9ee;
-  --color-accent-hover: #d0dcf6;
+  --color-accent: #9acbff;
+  --color-accent-hover: #bddfff;
 
-  --color-hero: #304b83;
-  --color-on-hero: #f3eee5;
-  --color-on-hero-hover: #e2dccf;
+  --color-hero: #091117;
+  --color-on-hero: #edf4fb;
+  --color-on-hero-hover: #d4e8fb;
 
-  --color-accent-fill: #b8c9ee;
-  --color-accent-fill-hover: #d0dcf6;
-  --color-on-accent: #1b2a52;
+  --color-accent-fill: #9acbff;
+  --color-accent-fill-hover: #bddfff;
+  --color-on-accent: #0b2036;
   --color-accent-light: color-mix(in srgb, var(--color-accent) 18%, transparent);
   --color-accent-underline: color-mix(in srgb, var(--color-accent) 50%, transparent);
 

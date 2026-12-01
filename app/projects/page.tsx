@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
-
+import Link from 'next/link';
+import ProfessionalWork from '@/components/Home/ProfessionalWork';
 import Entry from '@/components/Projects/Entry';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
+import { datasets } from '@/data/datasets';
 import { archive, shipped } from '@/data/projects';
 import { createPageMetadata } from '@/lib/metadata';
 import { collectionPageNode, sectionPageNodes } from '@/lib/schema';
@@ -45,15 +47,17 @@ export default function ProjectsPage() {
         <header className="projects-header">
           <h1 className="page-title">{PAGE_TITLE}</h1>
           <p className="page-subtitle">
-            Work I have built, led, and contributed to, plus analytics
-            experiments.
+            Professional experience and public data projects. Work in
+            development is marked ongoing. Only non-confidential summaries and
+            public examples are shared.
           </p>
         </header>
 
+        <ProfessionalWork />
         <section className="projects-group" aria-labelledby="projects-selected">
           <div className="section-header">
             <h2 id="projects-selected" className="section-heading">
-              Selected work
+              Public data projects
             </h2>
             {/* Counted, never typed. */}
             <p className="section-header-meta">
@@ -64,22 +68,28 @@ export default function ProjectsPage() {
             {shipped.map((project) => (
               <li key={project.title}>
                 <Entry data={project} />
-                {project.dashboard && (
-                  <a
-                    className="project-entry-role"
-                    href={project.dashboard}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open live dashboard ↗
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                )}
               </li>
             ))}
           </ol>
         </section>
 
+        <section className="projects-group" aria-labelledby="monthly-datasets">
+          <h2 id="monthly-datasets" className="section-heading">
+            Monthly dataset
+          </h2>
+          <p>
+            One documented dataset per month: question, source, method, findings
+            and reproducible links. Refresh dates and findings are pending
+            verification.
+          </p>
+          <ul>
+            {datasets.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/projects/${item.slug}/`}>{item.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
         {/* The same list and the same row as the work above: the archive is
             a quieter part of one register, not a second kind of page. */}
         <section className="projects-group" aria-labelledby="projects-archive">
@@ -98,17 +108,6 @@ export default function ProjectsPage() {
             {archive.map((project) => (
               <li key={project.title}>
                 <Entry data={project} />
-                {project.dashboard && (
-                  <a
-                    className="project-entry-role"
-                    href={project.dashboard}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open live dashboard ↗
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                )}
               </li>
             ))}
           </ol>

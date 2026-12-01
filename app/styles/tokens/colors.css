@@ -1,6 +1,6 @@
 /* ========================================
    COLOR TOKENS
-   Porcelain paper, neutral ink, and a single ink-blue poster field.
+   Warm ivory surfaces, charcoal ink and cobalt-blue accents in light mode.
    Amber remains reserved for live or in-progress values.
    ======================================== */
 
@@ -10,24 +10,24 @@
      --color-bg     = raised surface (cards, header)
      --color-bg-alt = page background
      =================== */
-  --color-bg: #faf7f1;
-  --color-bg-alt: #f6f3ed;
-  --color-fg: #292a2e;
-  --color-fg-bold: #292a2e;
-  --color-fg-light: #646269;
+  --color-bg: #fffdf8;
+  --color-bg-alt: #fcf7ed;
+  --color-fg: #24231f;
+  --color-fg-bold: #24231f;
+  --color-fg-light: #625c52;
 
   /* ===================
-     ACCENT — ink blue
+     ACCENT — cobalt blue
      Structure, links, active state.
      =================== */
-  --color-accent: #36559a;
-  --color-accent-hover: #29447f;
+  --color-accent: #175bc1;
+  --color-accent-hover: #104697;
 
   /* The poster stays deep blue in both themes; page links lighten at night.
      Keep this surface and its text separate from the control palette. */
-  --color-hero: #36559a;
-  --color-on-hero: #faf7ef;
-  --color-on-hero-hover: #ebe6da;
+  --color-hero: #0e1418;
+  --color-on-hero: #f1f5f3;
+  --color-on-hero-hover: #dceae3;
 
   /* Filled controls need their own pair. A link accent is tuned for contrast
      against the page; reusing it as a button background put white text on it,
@@ -66,20 +66,20 @@
      Hairlines do the structural work here, so they are
      tinted with the ink rather than pure black.
      =================== */
-  --color-border: rgba(35, 39, 46, 0.14);
-  --color-border-bg: rgba(35, 39, 46, 0.08);
+  --color-border: rgba(36, 35, 31, 0.14);
+  --color-border-bg: rgba(36, 35, 31, 0.08);
 
   /* Quiet structural hairlines cannot be a control's only visible edge.
      Interactive boundaries use a tested 3:1 floor on both page surfaces. */
-  --color-control-border: #74747c;
-  --color-border-alt: rgba(35, 39, 46, 0.24);
+  --color-control-border: #81796c;
+  --color-border-alt: rgba(36, 35, 31, 0.24);
 
   /* ===================
      SURFACE TOKENS
      =================== */
-  --color-surface-subtle: rgba(35, 39, 46, 0.035);
-  --color-surface-hover: rgba(35, 39, 46, 0.06);
-  --color-fg-muted: rgba(35, 39, 46, 0.55);
+  --color-surface-subtle: rgba(36, 35, 31, 0.035);
+  --color-surface-hover: rgba(36, 35, 31, 0.06);
+  --color-fg-muted: rgba(36, 35, 31, 0.55);
 
   /* ===================
      SEMANTIC COLORS

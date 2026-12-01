@@ -1,13 +1,13 @@
 {
   "inputs": {
-    "accent": "#36559a",
+    "accent": "#175bc1",
     "onAccent": "#ffffff",
-    "backgroundLight": "#f6f3ed",
+    "backgroundLight": "#fcf7ed",
     "monogram": "AV",
-    "name": "Arun V",
+    "name": "Arun Vithyasegar",
     "font": {
       "name": "Display",
-      "family": "Inter",
+      "family": "DejaVu Sans",
       "weight": 500,
       "style": "normal",
       "file": "scripts/fonts/DejaVuSans.ttf",
@@ -31,14 +31,14 @@
       }
     ]
   },
-  "generatorDigest": "550b5b387eb3becae7b0764b43c9cc5677110b6a099596a31052410fbf13d9d4",
+  "generatorDigest": "703189b6b7c9a1646d8647692eecd43c95d01fb3405dc75d46d0218afbc40170",
   "files": {
-    "app/favicon.ico": "f58e8b1e3476b3c8997fb96bc268eeb958d2a24b351ce99d1771dc9e166afe53",
-    "app/icon.png": "36621ef19e6fa3c14d17cdda1ce881e44e0dd0c8b8873083e18cbcdd258791f9",
-    "app/apple-icon.png": "1c3d7184260596cd624351d63438682155254aa57007e8167617f28fad5f1bae",
-    "public/images/icons/icon-192.png": "aba14b279185119c14409a8e3e3b6ffc85fbea7827f214646f723beeecd26202",
-    "public/images/icons/icon-512.png": "545e1101182769f55db4d8033ef4536be269123fe3513ba8eb0027526af2987c",
-    "public/images/icons/icon-maskable-512.png": "98d5a6fa6718c101316764501614f721202642a990820a5de722dc2b20b6e7a7",
-    "app/manifest.json": "ffceb27e8a71654e69ab80798b97abd3775513f592498d5f9aac3b168204b3e4"
+    "app/favicon.ico": "99c4e430a3c367baf66a2bc5f30fc66d378b1eef3a01c3c9a757a2713bcb5684",
+    "app/icon.png": "77a6fa8380b53bcc778d32f8c522b101fcb852a6cd2e4a83b10b0b27e48c7a9f",
+    "app/apple-icon.png": "b4f025a9329b6dfc76ffe3b629356493c91769e80dc5c5647ecc86e7ec31fe4f",
+    "public/images/icons/icon-192.png": "5701ca9a5ecc51a9e45ac05dd08021def9803c27d0e081bcc05bac4689b7e12d",
+    "public/images/icons/icon-512.png": "2f082681a2b40b2c01034d51c882cfa2acba5dd429b0f3dc94f5b75bf42f84d4",
+    "public/images/icons/icon-maskable-512.png": "5ca2a1ccac025b41cd1de796d758c57873d83841eae92e3cdcb7937efc670373",
+    "app/manifest.json": "87025bc65cb9f5b3dd720e8d96a0a875a3fc385f5dc4ae1ec93097b3e4750aa4"
   }
 }

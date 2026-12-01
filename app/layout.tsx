@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 
 import { SiteSchema } from '@/components/Schema';
-import GoogleAnalytics from '@/components/Template/GoogleAnalytics';
+import ContentInteractionGuard from '@/components/Template/ContentInteractionGuard';
 import Navigation from '@/components/Template/Navigation';
 import { MAIN_CONTENT_ID } from '@/components/Template/PageWrapper';
 import ScrollToTop from '@/components/Template/ScrollToTop';
+import SiteAnalytics from '@/components/Template/SiteAnalytics';
 import { sharedOpenGraph, sharedTwitter } from '@/lib/metadata';
 import {
   THEME_COLOR_TOKEN,
@@ -12,7 +13,12 @@ import {
   themeInitScript,
 } from '@/lib/theme';
 import { readColorToken } from '@/lib/tokens';
-import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/utils';
+import {
+  AUTHOR_NAME,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+} from '@/lib/utils';
 import { inter, jetbrainsMono, newsreader } from './fonts';
 import './tailwind.css';
 
@@ -68,22 +74,35 @@ const NO_SCRIPT_THEME_COLOR = `<meta name="theme-color" content="${CHROME_COLORS
  */
 export const metadata: Metadata = {
   title: {
-    default: AUTHOR_NAME,
+    default: SITE_TITLE,
     template: `%s | ${AUTHOR_NAME}`,
   },
   description: SITE_DESCRIPTION,
   keywords: [
     AUTHOR_NAME,
-    'Business analyst',
-    'Data analyst',
-    'Python',
-    'SQL',
+    'Arun V.',
+    'business analysis',
+    'market intelligence',
+    'sector research',
     'Power BI',
-    'Agriculture',
-    'Health technology',
+    'SQL',
+    'Python',
+    'startup ecosystems',
+    'startup evaluation',
+    'programme operations',
+    'project monitoring',
+    'investment facilitation',
+    'enterprise development',
+    'Tamil Nadu',
   ],
   authors: [{ name: AUTHOR_NAME }],
   creator: AUTHOR_NAME,
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   metadataBase: new URL(SITE_URL),
   // The root is the origin of the share metadata, so it uses the same shared
   // blocks as every other page rather than hand-writing a copy that can drift.
@@ -91,12 +110,12 @@ export const metadata: Metadata = {
     ...sharedOpenGraph,
     type: 'website',
     url: `${SITE_URL}/`,
-    title: AUTHOR_NAME,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
   twitter: {
     ...sharedTwitter,
-    title: AUTHOR_NAME,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
   // Only the snippet/preview hints are declared globally. `index, follow` is
@@ -149,10 +168,11 @@ export default function RootLayout({
         <a href={`#${MAIN_CONTENT_ID}`} className="skip-link">
           Skip to content
         </a>
+        <ContentInteractionGuard />
         <ScrollToTop />
         <Navigation />
         {children}
-        <GoogleAnalytics />
+        <SiteAnalytics />
       </body>
     </html>
   );

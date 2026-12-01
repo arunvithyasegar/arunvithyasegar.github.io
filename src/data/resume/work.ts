@@ -5,6 +5,8 @@ export interface Position {
   url: string;
   startDate: string;
   endDate?: string;
+  /** The source establishes a start, but not whether this role is still active. */
+  currentStatusUnknown?: boolean;
   /**
    * Marks an open-ended role that ran alongside the primary career. Omitted
    * means full-time; `sortPositions` uses this to keep an enduring side role
@@ -17,12 +19,34 @@ export interface Position {
 
 const work: Position[] = [
   {
+    name: 'AIC–Anna University Incubation Foundation',
+    position: 'Senior Associate – Incubation',
+    url: 'https://annaincubator.org/',
+    startDate: '2026-10-05',
+    summary:
+      'Incubation operations and startup analytics: startup evaluation, application pipelines, committee coordination, impact reporting and digital process design. Selected responsibilities and deliverables from October–November 2026.',
+    highlights: [
+      'Improved startup enquiry and application management through structured Excel trackers covering founder profiles, venture stages, evaluation records, pitch decks, ownership and follow-up actions.',
+      'Developed monthly operational dashboards and application deadline calculations to support pipeline reporting and 30-day SLA monitoring.',
+      'Supported startup screening through pitch-deck reviews, venture summaries and assessor-style evaluation notes documenting product readiness, founder requirements and next steps.',
+      'Supported preparation for the 11th Incubation Committee Meeting, including pipeline consolidation, presentation scheduling, SharePoint deck organisation and review documentation.',
+      'Prepared the ETM 2026 impact report, consolidating startup feedback, industry interactions, potential pilot opportunities and follow-up developments; distinguished potential opportunities from confirmed outcomes.',
+      'Structured NIRF startup data collection across incorporation, financials, funding, employment and FDI, including supporting-document requirements and conditional form routing.',
+      'Developed a Python/Colab-based MCA startup intelligence workflow for company segmentation, lead prioritisation and CRM-ready outputs, with records organised across 309 sector folders. Contact enrichment and outreach remained in development.',
+      'Consolidated industry-event contacts from photographs and business cards into structured lead records for incubation follow-up.',
+      'Designed a phased data architecture roadmap covering persistent identifiers, database relationships, validation, SLA tracking, audit trails, access controls and migration from Excel; database and portal deployment were not claimed.',
+      'Supported founder onboarding and portfolio development through incubation-term documentation, institutional resource mapping and research into seed funding and startup support programmes.',
+      'Assessed server, VM access, automation and Microsoft 365 archival requirements to support infrastructure planning and operational continuity.',
+    ],
+  },
+  {
     name: 'Agathium',
+    currentStatusUnknown: true,
     position: 'Business Data Analyst (Contractual)',
     url: 'https://agathium.com',
     startDate: '2025-01-01',
     highlights: [
-      'Redesigned enterprise-level business processes using ARIS,\n                    achieving a 25% improvement in operational efficiency.',
+      'Redesigned enterprise-level business processes using ARIS,\n                    to improve operational visibility.',
       'Developed investment facilitation models and policy\n                    documentation for a unified insurance ecosystem aligned with\n                    government initiatives.',
       'Analyzed foreign investment trends, FDI inflows, and\n                    employment data; prepared strategic briefs for global\n                    delegation engagements and investment positioning.',
       'Built interactive Power BI dashboards integrated with SQL to\n                    visualize economic indicators and monitor sectoral growth\n                    across regions.',
@@ -37,7 +61,7 @@ const work: Position[] = [
     url: 'https://payagri.com',
     startDate: '2024-03-01',
     highlights: [
-      'Streamlined cross-functional agri-supply workflows using\n                    BPMN, reducing process bottlenecks by 20% and improving\n                    trade readiness.',
+      'Streamlined cross-functional agri-supply workflows using\n                    BPMN, identifying process bottlenecks and improving\n                    trade readiness.',
       'Spearheaded market-readiness interventions aligned with Ease\n                    of Doing Business reforms, increasing rural agri-enterprise\n                    participation.',
       'Conducted risk assessments and implemented data quality\n                    governance frameworks, ensuring compliance with export\n                    regulations.',
       'Drafted policy briefs and developed ROI-focused business\n                    cases for government-supported initiatives and grant funding\n                    proposals.',
@@ -54,7 +78,7 @@ const work: Position[] = [
     startDate: '2024-01-01',
     highlights: [
       'Conducted exploratory data analysis (EDA) and financial\n                    modeling to inform pricing and market strategies for B2B\n                    partners in digital commerce.',
-      'Optimized SQL queries and managed PostgreSQL databases,\n                    improving data pipeline efficiency by 25%.',
+      'Optimized SQL queries and managed PostgreSQL databases,\n                    supporting more efficient data pipelines.',
       'Integrated MQTT-based real-time data streaming for supply\n                    chain monitoring and event-driven analytics.',
       'Designed Power BI dashboards to visualize product metrics,\n                    enabling real-time tracking and strategic forecasting.',
     ],

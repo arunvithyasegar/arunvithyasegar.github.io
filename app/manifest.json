@@ -1,11 +1,11 @@
 {
-  "name": "Arun V",
+  "name": "Arun Vithyasegar",
   "short_name": "AV",
   "start_url": ".",
   "scope": ".",
   "display": "minimal-ui",
-  "background_color": "#f6f3ed",
-  "theme_color": "#f6f3ed",
+  "background_color": "#fcf7ed",
+  "theme_color": "#fcf7ed",
   "icons": [
     {
       "src": "images/icons/icon-192.png",

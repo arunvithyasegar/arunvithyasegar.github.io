@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
+import PublicationLink from '@/components/Writing/PublicationLink';
 import { createPageMetadata } from '@/lib/metadata';
 import {
   blogNode,
@@ -129,12 +130,6 @@ export default function WritingPage() {
           </a>
         </header>
 
-        {allItems.length === 0 && (
-          <p className="page-prose">
-            No articles published yet. Explore my{' '}
-            <Link href="/projects">projects</Link> for current work.
-          </p>
-        )}
         {sections
           .filter(({ items }) => items.length > 0)
           .map(({ id, label, items }) => (
@@ -153,6 +148,7 @@ export default function WritingPage() {
               </ol>
             </section>
           ))}
+        <PublicationLink />
       </article>
     </PageWrapper>
   );

@@ -20,7 +20,7 @@ import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
 
 const resumeMetadata = createPageMetadata({
   title: 'Resume',
-  description: `${AUTHOR_NAME}'s experience, education, skills, and certifications in business and data analysis.`,
+  description: `${AUTHOR_NAME}'s experience in business analysis, startup ecosystems, and analytics. Senior Associate at AIC–Anna University Incubation Foundation.`,
   path: '/resume/',
 });
 
@@ -91,10 +91,11 @@ export default function ResumePage() {
             </div>
           </div>
           <p className="resume-summary">
-            Business &amp; Data Analyst connecting data, people, and processes.
-            My work spans agricultural markets, digital healthcare, policy
-            research, and business process improvement, using SQL, Python, and
-            Power BI.
+            Incubation operations and startup analytics professional with a
+            background in business analysis. Senior Associate – Incubation at
+            AIC–Anna University Incubation Foundation, Chennai. My work spans
+            startup pipelines, operational dashboards, evaluation support,
+            committee coordination, impact reporting and digital process design.
           </p>
           {/* Print-only, but real markup rather than CSS `content`, so it is
               selectable and linkable. Destinations come from shared contact

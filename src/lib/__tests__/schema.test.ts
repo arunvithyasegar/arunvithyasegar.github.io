@@ -109,7 +109,7 @@ describe('schema nodes', () => {
     expect(SITE_IMAGE_DIMENSIONS).toEqual({ width, height });
     expect(personNode()).toMatchObject({
       givenName: 'Arun',
-      familyName: 'V',
+      familyName: 'Vithyasegar',
       image: { url: `${SITE_URL}${SITE_IMAGE_PATH}`, ...SITE_IMAGE_DIMENSIONS },
     });
   });

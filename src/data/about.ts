@@ -1,2 +1,61 @@
-export const aboutMarkdown =
-  "# Intro\n\nHey, I'm Arun. I'm a Business & Data Analyst, founder,\n              researcher, and builder of digital infrastructure for things that\n              matter — like health, agri-tech, insurance, and street vendor\n              empowerment.\n\nI'm currently leading backend architecture for a health-insurtech\n              platform integrating with ABHA and NHCX. I'm also sourcing\n              coconuts, building a VR training module for turmeric farmers, and\n              managing pricing APIs for India's rural markets.\n\nBefore this, I worked at PayAgri, Agathium, and StartupTN,\n              crafting dashboards, raising funding, and bridging the gap between\n              data and decision-making.\n\nI believe systems thinking can change lives, code can democratize\n              access, and that every farmer deserves a dashboard.\n\n# Some History\n\n- At 6, I built sandcastles with coconut shells.\n- At 16, I was managing procurement data on Excel for my uncle's\n                  business.\n- At 20, I graduated with a degree in Agriculture. Then I\n                  pivoted to Python.\n- Built a cardiovascular disease prediction model in college\n                  using public datasets.\n- Tracked mandi (market) prices using government APIs before it\n                  was cool.\n- Used Power BI + SQL to optimize decision-making for agri\n                  start-ups.\n- Interned at StartupTN, where I mapped the Tamil Nadu startup\n                  ecosystem and pitched process improvements to the government.\n- Developed health insurance onboarding flows linked with ABHA,\n                  DPDP Act, and IRDAI guidelines.\n- Created a loyalty streak algorithm for roadside vendors —\n                  because Grandma Rani deserves that 10% off.\n\n# Things I've Built (and am proud of)\n\n- HealthTech Insurance Platform: With ABHA\n                  integration, digital lockers, HIP-HIU data flow, claim\n                  lifecycle, and compliance under DPDP and NHCX.\n- Agri Seller App: Local vendors track\n                  inventory, profits, footfall, loyalty streaks, and pricing\n                  forecasts.\n- Market Price API Engine: TN Agmark +\n                  agmarknet.gov.in + OpenCV to validate photographed quantities.\n                  Because the best verification system is your phone camera.\n- VR Training for Turmeric Cultivation: Immersive modules for rural farmers — because video is great,\n                  but VR is unforgettable.\n- Coconut Supply Chain Analysis: From Pollachi\n                  to Bangalore with toll, weight, and fuel cost models. No truck\n                  left behind.\n- Health Portfolio App: Built for smooth\n                  onboarding, Aadhaar integration, medical history\n                  categorization, and real-time insurance validity badges.\n\n# I Like\n\n- Solving inefficiencies\n- Impacting real people\n- Planet Money\n- Swades\n- Data Storytelling\n- Quick Simulations\n- Supply Chains\n- Filter Coffee\n\n# Fun Facts\n\n- I once mapped entire mandi trends using just\n                  latitude-longitude coordinates and a farmer's voice\n                  note.\n- I sketch startup ideas on napkins, receipts, or in Notion at\n                  2 AM.\n- I dream in dashboards and keep a list of 100+ data business\n                  ideas.\n- I have a secret Excel sheet where I rank coconut quality\n                  across districts.\n\n# I Dream Of\n\n- Empowering farmers to be price-setters, not\n                  price-takers\n- Building India's most intuitive insurance interface\n- Contributing to India's decentralized agri-data future\n- Telling better stories through data — in Tamil, English, or\n                  Python\n\n# Places I Work Best In\n\n- Vellore, India — my base, my lab\n- Chennai — for momentum\n- Bangalore — for markets and mentors\n- Delhi — for policy\n- A quiet field or farm — for clarity\n\n# People & Projects That Inspire Me\n\n- Nandan Nilekani — for the ABHA/UPI scale mindset\n- Rohan Pavuluri — for building with heart\n- Rohini Nilekani — for listening to the grassroots\n- Karthik Muralidharan — for thinking with data and\n                  dignity\n- MLDangelo — for writing this kind of About Me\n\n";
+export const aboutMarkdown = `# Intro
+
+I connect startup ecosystem operations with the data and workflows that support everyday decisions. My agriculture education grounds that work in sector realities; my business analysis experience spans supply chains, health technology and incubation.
+
+At [Anna Incubator](https://annaincubator.org/), I have improved enquiry and application trackers, developed monthly dashboards and supported startup screening and the 11th Incubation Committee Meeting. My October–November 2026 work also includes preparing the ETM impact report, structuring NIRF startup data collection and developing a Python/Colab MCA company-discovery workflow.
+
+I designed a phased roadmap for incubation data management, including persistent identifiers, validation, audit trails and access controls. This remains architecture and planning work; I do not describe the database or portal as deployed.
+
+With a B.Sc. (Hons.) Agriculture from Tamil Nadu Agricultural University and hands-on experience in Power BI, SQL, Python and Excel, I bring both sector understanding and analytical skills to my work.
+
+# Some history
+
+- In 2022, I began a Business Analyst internship at StartupTN.
+- In 2023, I graduated with a B.Sc. (Hons.) Agriculture from Tamil Nadu Agricultural University.
+- In 2024, I worked as a Data Analyst Intern at Rubus Digitals and as a Business Analyst at payAgri.
+- In 2025, I began a contractual Business Data Analyst engagement at Agathium.
+- In 2026, I joined AIC–Anna University Incubation Foundation as Senior Associate – Incubation on 5 October.
+
+# Public work and writing
+
+My current focus is startup pipeline analytics, evaluation workflows and impact reporting in Chennai, Tamil Nadu. I share selected workflows, public data projects and working notes from that practice.
+
+- [Incubation pipeline and SLA reporting](/case-studies/startup-kpi-dashboard/): structured application tracking and monthly dashboards.
+- [MCA company-discovery workflow](/case-studies/mca-startup-intelligence/): company segmentation and lead preparation across 309 sector folders.
+- [Event impact and institutional reporting](/case-studies/programme-impact-reporting/): ETM 2026 and NIRF information structures.
+- [ARR and KPI reporting](/writing/a-board-ready-arr-and-kpi-dashboard/): a public working note on recurring revenue and board decisions.
+
+# How I work
+
+- Translate operational needs into requirements, workflows and acceptance criteria.
+- Validate data and document definitions before preparing reports.
+- Structure pipelines, track milestones and follow-ups, and prepare management reports.
+- Separate evidence from assumptions when researching a company or sector.
+
+# Selected work
+
+<span id="work-i-bring-to-a-project"></span>
+
+- Startup pipeline and operational dashboards — developed · ongoing operations: Improved Excel enquiry and application trackers, monthly dashboards and deadline calculations for 30-day SLA monitoring, with evaluation notes, deck references, owners and follow-ups.
+- Startup evaluation and committee coordination — supported · october–november 2026: Prepared venture summaries and assessment notes; supported the 11th Incubation Committee Meeting through pipeline consolidation, scheduling, SharePoint deck organisation and review documentation.
+- ETM impact and NIRF reporting — report prepared · data collection structured: Prepared the ETM 2026 impact report using startup feedback and industry interactions, distinguishing potential opportunities from confirmed outcomes. Structured NIRF information collection, supporting documents and conditional FDI questions.
+- MCA company discovery and lead preparation — workflow developed · enrichment in development: Developed a Python/Colab company-discovery workflow with company segmentation, lead prioritisation and CRM-ready fields across 309 sector folders. Prepared sector-level email drafts; campaign delivery and complete contact coverage are not claimed.
+- Incubation data architecture — roadmap designed · not deployed: Designed persistent founder and venture IDs, entity relationships, validation, SLA tracking, audit trails and role-based access requirements, with phased migration and acceptance criteria. The database and portal remain a design roadmap.
+- Founder support and operational continuity — supported · assessed and explored: Supported incubation-term documentation, resource mapping and funding research. Consolidated event leads and assessed server, VM access, automation and Microsoft 365 archival requirements; implementation is not claimed.
+
+Only non-confidential descriptions and public data projects are shared on this site. Internal records, founder details and committee materials are not published.
+
+# Career interests
+
+<span id="what-i-can-help-with"></span>
+
+I am interested in opportunities in business intelligence, market and sector research, investment facilitation, project monitoring and startup ecosystem development.
+
+I am particularly interested in work that connects evidence, industry needs and enterprise growth in Tamil Nadu.
+
+# Professional links
+
+<span id="outside-the-brief"></span>
+
+[View my work](/projects/) · [Read my resume](/resume/) · [Get in touch](/contact/)
+`;

@@ -4,6 +4,7 @@ import work from '@/data/resume/work';
 import { currentPosition } from '@/lib/career';
 import type { Post } from '@/lib/posts';
 import {
+  AUTHOR_HANDLE,
   AUTHOR_NAME,
   canonicalPostUrl,
   SHARE_IMAGE_DIMENSIONS,
@@ -34,7 +35,7 @@ export const HOME_URL = `${SITE_URL}/`;
 
 // Shared so the /writing metadata and the Blog node stay in sync.
 export const WRITING_DESCRIPTION =
-  'Notes on data analysis, agriculture, health technology, and business systems.';
+  'Practical guides to ARR, growth metrics, KPI frameworks, board reporting, fundraising strategy, and investment and impact assessment.';
 
 type SchemaNode = Record<string, unknown>;
 
@@ -86,6 +87,7 @@ export function personNode(): SchemaNode {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: AUTHOR_NAME,
+    alternateName: AUTHOR_HANDLE,
     givenName,
     familyName,
     url: HOME_URL,
@@ -94,6 +96,20 @@ export function personNode(): SchemaNode {
     ...(currentJob && { jobTitle: currentJob.position }),
     ...(email && { email }),
     sameAs: socialLinks,
+    knowsAbout: [
+      'Startup pipeline analytics',
+      'Incubation operations',
+      'Impact reporting',
+      'Digital process design',
+      'Business analysis',
+      'Business intelligence',
+      'Market intelligence',
+      'Sector research',
+      'Startup evaluation',
+      'Programme operations',
+      'Project monitoring',
+      'Tamil Nadu startup ecosystem',
+    ],
     ...(currentJob && {
       worksFor: {
         '@type': 'Organization',
@@ -119,7 +135,7 @@ export function websiteNode(): SchemaNode {
     '@id': WEBSITE_ID,
     url: HOME_URL,
     name: AUTHOR_NAME,
-    alternateName: ['arunvithyasegar.com', 'Arun Vithyasegar'],
+    alternateName: [AUTHOR_HANDLE, `${AUTHOR_HANDLE}.in`],
     description: SITE_DESCRIPTION,
     inLanguage: SITE_LANGUAGE,
     publisher: PERSON_REF,

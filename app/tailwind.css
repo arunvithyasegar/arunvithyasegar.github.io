@@ -23,6 +23,7 @@
 @import './styles/components/tags.css';
 @import './styles/components/icons.css';
 @import './styles/components/section-header.css';
+@import './styles/components/conversion.css';
 
 /* Layout */
 @import './styles/layout/header.css';
@@ -38,6 +39,7 @@
 @import './styles/pages/contact.css';
 @import './styles/pages/stats.css';
 @import './styles/pages/not-found.css';
+@import './styles/pages/consulting.css';
 
 /* Theme Overrides */
 @import './styles/dark-mode.css';

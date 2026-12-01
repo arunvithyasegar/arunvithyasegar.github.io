@@ -9,8 +9,8 @@ export const SITE_URL = 'https://arunvithyasegar.in';
 export const AUTHOR_NAME = profile.name;
 export const AUTHOR_HANDLE = 'arunvithyasegar';
 export const SITE_TITLE =
-  'Arun V. | Business Analysis, Market Intelligence & Startup Ecosystems';
-export const TWITTER_HANDLE = undefined;
+  'Arun Vithyasegar | Startup Analytics & Incubation Operations';
+export const TWITTER_HANDLE = '@arunvith';
 /**
  * The portrait. Used for JSON-LD `image`, where the value should be a picture
  * of the person, not a designed card.
@@ -37,7 +37,7 @@ export const SHARE_IMAGE_DIMENSIONS = {
 
 // Canonical one-line bio, shared across page metadata, OpenGraph, and JSON-LD.
 export const SITE_DESCRIPTION =
-  'Arun V.’s portfolio in incubation operations, startup analytics, evaluation support, impact reporting and digital process design in Tamil Nadu.';
+  'Arun Vithyasegar — incubation operations and startup analytics in Chennai, Tamil Nadu. Public work on pipeline dashboards, evaluation and impact reporting.';
 
 // Skill competency
 export const MAX_COMPETENCY = 5;

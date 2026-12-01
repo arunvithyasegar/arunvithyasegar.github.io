@@ -4,6 +4,20 @@ import { describe, expect, it } from 'vitest';
 import ContactIcons from '../Contact/ContactIcons';
 
 describe('ContactIcons', () => {
+  it('links the owner-supplied social handles', () => {
+    render(<ContactIcons labelled />);
+    for (const [name, href] of [
+      ['X', 'https://x.com/arunvith'],
+      ['Instagram', 'https://www.instagram.com/thearunvith/'],
+      ['Bluesky', 'https://bsky.app/profile/arunvithyasegar.bsky.social'],
+    ]) {
+      expect(
+        screen.getByRole('link', {
+          name: new RegExp(`^${name}\\s*\\(opens in new tab\\)$`),
+        }),
+      ).toHaveAttribute('href', href);
+    }
+  });
   it('renders contact icons', () => {
     render(<ContactIcons />);
 

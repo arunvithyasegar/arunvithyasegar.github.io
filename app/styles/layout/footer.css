@@ -185,3 +185,19 @@
 [data-theme='dark'] .footer-art .footer-art-night {
   display: block;
 }
+
+.footer-discord {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  color: var(--color-fg-light);
+  margin-top: 0.75rem;
+}
+.site-footer-new .icons {
+  flex-wrap: wrap;
+}
+[data-theme='dark'] .footer-art .footer-art-night {
+  mask-image:
+    linear-gradient(transparent, black 28%),
+    linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  mask-composite: intersect;
+}

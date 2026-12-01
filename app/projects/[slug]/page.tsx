@@ -1,7 +1,10 @@
 import { notFound } from 'next/navigation';
+import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import { datasets } from '@/data/datasets';
 import { createPageMetadata } from '@/lib/metadata';
+import { breadcrumbNode, webPageNode } from '@/lib/schema';
+import { SITE_URL } from '@/lib/utils';
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -24,6 +27,21 @@ export default async function Page({ params }: Props) {
   if (!item) notFound();
   return (
     <PageWrapper>
+      <SchemaGraph
+        nodes={[
+          webPageNode({
+            url: `${SITE_URL}/projects/${slug}/`,
+            name: item.title,
+            description: item.question,
+            hasBreadcrumb: true,
+          }),
+          breadcrumbNode(`${SITE_URL}/projects/${slug}/`, [
+            { name: 'Home', url: `${SITE_URL}/` },
+            { name: 'Public projects', url: `${SITE_URL}/projects/` },
+            { name: item.title, url: `${SITE_URL}/projects/${slug}/` },
+          ]),
+        ]}
+      />
       <article className="consulting-page">
         <p className="eyebrow">
           Public analytical project · saved notebook evidence

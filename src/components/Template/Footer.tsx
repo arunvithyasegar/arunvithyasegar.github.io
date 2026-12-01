@@ -1,6 +1,6 @@
 import Link from 'next/link';
-
 import ContactIcons from '@/components/Contact/ContactIcons';
+import { DISCORD_HANDLE } from '@/data/contact';
 import work from '@/data/resume/work';
 import routes from '@/data/routes';
 import { currentPosition } from '@/lib/career';
@@ -35,6 +35,7 @@ export default function Footer() {
               <p className="footer-role">{`${current.position} at ${current.name}`}</p>
             ) : null}
             <ContactIcons />
+            <p className="footer-discord">Discord · {DISCORD_HANDLE}</p>
           </div>
           <nav className="footer-links" aria-label="Site">
             {groups.map((group) => (
@@ -78,8 +79,8 @@ export default function Footer() {
         <img
           className="footer-art-day"
           src="/images/footer/blue-waterfront.webp"
-          width={1536}
-          height={768}
+          width={1774}
+          height={887}
           alt=""
           loading="lazy"
           decoding="async"
@@ -88,8 +89,8 @@ export default function Footer() {
         <img
           className="footer-art-night"
           src="/images/footer/blue-waterfront-night.webp"
-          width={1536}
-          height={768}
+          width={1774}
+          height={887}
           alt=""
           loading="lazy"
           decoding="async"

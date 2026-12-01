@@ -4,11 +4,10 @@
    ======================================== */
 
 @layer components {
-  /* Bare marks on 44px targets. Seven targets are 308px, more than a 320px
-     phone leaves inside its gutters, so the targets narrow together there
-     rather than wrapping one mark onto a row of its own. */
+  /* Bare marks use 44px targets; named profiles wrap on narrow screens. */
   .icons {
     display: flex;
+    flex-wrap: wrap;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -42,10 +41,16 @@
     column-gap: 1.5rem;
   }
 
+  .icons li.icons-profile,
   .icons--labelled li {
     width: auto;
   }
 
+  .icons li.icons-profile svg {
+    flex-shrink: 0;
+  }
+
+  .icons li.icons-profile a,
   .icons--labelled li a {
     gap: 0.5rem;
     font-family: var(--font-display);

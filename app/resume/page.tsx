@@ -20,7 +20,7 @@ import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
 
 const resumeMetadata = createPageMetadata({
   title: 'Resume',
-  description: `${AUTHOR_NAME}'s experience in business analysis, startup ecosystems, and analytics. Senior Associate at Anna Incubator.`,
+  description: `${AUTHOR_NAME}'s experience in business analysis, startup ecosystems, and analytics. Senior Associate at AIC–Anna University Incubation Foundation.`,
   path: '/resume/',
 });
 
@@ -91,11 +91,11 @@ export default function ResumePage() {
             </div>
           </div>
           <p className="resume-summary">
-            Senior Associate at Anna Incubator since 5 October 2026. My
-            background spans startup ecosystem research, agricultural markets,
-            business processes, and data analysis with SQL, Python, and Power
-            BI. This portfolio brings together my projects, interests, and
-            writing.
+            Incubation operations and startup analytics professional with a
+            background in business analysis. Senior Associate – Incubation at
+            AIC–Anna University Incubation Foundation, Chennai. My work spans
+            startup pipelines, operational dashboards, evaluation support,
+            committee coordination, impact reporting and digital process design.
           </p>
           {/* Print-only, but real markup rather than CSS `content`, so it is
               selectable and linkable. Destinations come from shared contact

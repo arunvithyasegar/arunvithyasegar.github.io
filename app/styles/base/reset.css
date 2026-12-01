@@ -91,3 +91,19 @@
   white-space: nowrap;
   border-width: 0;
 }
+
+/* Owner preference: discourage casual selection without hiding indexed text. */
+body {
+  user-select: none;
+}
+input,
+textarea,
+[contenteditable='true'],
+[contenteditable='true'] * {
+  user-select: text;
+}
+@media print {
+  body {
+    user-select: text;
+  }
+}

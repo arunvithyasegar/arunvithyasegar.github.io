@@ -36,7 +36,10 @@ export default function ContactIcons({
               >
                 <svg
                   viewBox={s.icon.viewBox}
-                  fill="currentColor"
+                  fill={s.icon.stroke ? 'none' : 'currentColor'}
+                  stroke={s.icon.stroke ? 'currentColor' : undefined}
+                  strokeWidth={s.icon.stroke ? 1.8 : undefined}
+                  strokeLinecap={s.icon.stroke ? 'round' : undefined}
                   aria-hidden="true"
                   focusable="false"
                   className="size-5"

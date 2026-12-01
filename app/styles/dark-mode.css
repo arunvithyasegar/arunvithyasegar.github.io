@@ -3,29 +3,29 @@
    Supports both system preference and manual toggle
    ======================================== */
 
-/* Deep charcoal and mint carry the approved portfolio palette after dark. */
+/* Deep navy surfaces and pale blue accents carry the waterfront palette after dark. */
 [data-theme='dark'] {
   /* Core colors */
-  --color-bg: #151e24;
-  --color-bg-alt: #0e1418;
-  --color-fg: #f1f5f3;
-  --color-fg-bold: #f1f5f3;
-  --color-fg-light: #a8b8bf;
+  --color-bg: #111f2b;
+  --color-bg-alt: #091117;
+  --color-fg: #edf4fb;
+  --color-fg-bold: #edf4fb;
+  --color-fg-light: #b2c1ce;
 
   /* Overlay colors for dark mode */
   --color-overlay-darker: rgba(0, 0, 0, 0.6);
 
   /* Links and filled controls keep separate, contrast-tested color pairs. */
-  --color-accent: #9fe1c5;
-  --color-accent-hover: #b9edd8;
+  --color-accent: #9acbff;
+  --color-accent-hover: #bddfff;
 
-  --color-hero: #0e1418;
-  --color-on-hero: #f1f5f3;
-  --color-on-hero-hover: #dceae3;
+  --color-hero: #091117;
+  --color-on-hero: #edf4fb;
+  --color-on-hero-hover: #d4e8fb;
 
-  --color-accent-fill: #9fe1c5;
-  --color-accent-fill-hover: #b9edd8;
-  --color-on-accent: #10231a;
+  --color-accent-fill: #9acbff;
+  --color-accent-fill-hover: #bddfff;
+  --color-on-accent: #0b2036;
   --color-accent-light: color-mix(in srgb, var(--color-accent) 18%, transparent);
   --color-accent-underline: color-mix(in srgb, var(--color-accent) 50%, transparent);
 

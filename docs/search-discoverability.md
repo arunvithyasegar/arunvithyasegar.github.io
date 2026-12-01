@@ -93,3 +93,11 @@ After ownership is verified:
 No Search Console verification, indexing submission, external-profile edit,
 or first-position ranking is claimed by this source change. Client-side
 copy restrictions do not prevent ordinary crawl access or secure public HTML.
+
+## December 2026 implementation review
+
+The owner supplied X (`arunvith`), Instagram (`thearunvith`), Bluesky (`arunvithyasegar.bsky.social`) and Discord (`escobar.8055`). The URL-based profiles now flow through visible contact/footer links, Person `sameAs`, JSON Resume and relevant share metadata. Discord remains a visible username; it has no invented profile URL. The site title uses the full name, and About connects the professional thesis to actual case studies and writing. Case-study and public-project detail pages now include WebPage and category breadcrumbs.
+
+Google’s current [AI features guidance](https://developers.google.com/search/docs/appearance/ai-features) says the same SEO fundamentals apply to AI Overviews and AI Mode; it does not promise indexing or inclusion. The [ProfilePage documentation](https://developers.google.com/search/docs/appearance/structured-data/profile-page) supports clear creator identity and relevant profile links. These changes prioritise useful first-hand content, consistent identity, descriptive metadata and crawlable internal links. They do not establish keyword demand, rankings, Search Console verification or a successful indexing request.
+
+The owner also explicitly requested context-menu, text-selection and copy restrictions. They are browser-level deterrents only. Content remains in the static HTML; no crawler blocks or noindex directives are added by this preference. Editing controls remain usable. Cloudflare firewall/access rules must still allow legitimate crawling; a client-side guard cannot resolve the HTTP 403 previously seen by the live checker.

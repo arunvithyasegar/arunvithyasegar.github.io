@@ -129,7 +129,7 @@ Each entry below is a rule and the trap behind it. Git history has the stories.
 
 - Stats separates live age, deployment snapshots, and profile facts. Derive portfolio counts and current-role details from shared data, link counts to evidence, and display unavailable GitHub data as `Unavailable` while preserving genuine zeroes. Keep text facts out of oversized numeric cells. A visitor’s age pause is local and defaults to live.
 
-- The live age uses calendar birthdays from `src/lib/age.ts`, never an average year length. Eleven displayed decimals are truncated to avoid anticipating a birthday; only the client clock updates. Use animation frames for the requested continuously changing digits, one-second refresh under reduced motion, and pause in hidden tabs. Never describe browser repaint or clock precision as microsecond-accurate. Normal selection, context menus, and copy shortcuts are restored at the owner’s request; do not add client-side copy blocking as a purported security control.
+- The live age uses calendar birthdays from `src/lib/age.ts`, never an average year length. Eleven displayed decimals are truncated to avoid anticipating a birthday; only the client clock updates. Use animation frames for the requested continuously changing digits, one-second refresh under reduced motion, and pause in hidden tabs. Never describe browser repaint or clock precision as microsecond-accurate. The owner now requests context-menu, selection and copy restrictions for public site content. The root ContentInteractionGuard implements this preference while preserving text-field editing and keyboard navigation. It is a casual-copy deterrent, not a scraping or security control; keep the full content in exported HTML for search.
 
 - The homepage leads with `Hero`, linked scope highlights and three `FeaturedStories`, followed by public projects, applied capabilities, writing and a short background. Shared case-study records drive the featured stories and employer evidence links; keep scope separate from measured gains. Homepage project previews use genuine saved notebook figures with source links. Do not label them live dashboards or fabricate output. Motion enhances visible content once and honours reduced motion. The homepage has no live age clock; the separate stats clock stays on the stats page.
 
@@ -294,3 +294,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+- Social profile URLs come from owner-supplied handles in `src/data/contact.ts`; Discord is displayed as a username until a numeric profile ID or invite is supplied. Never fabricate a Discord URL from a handle.

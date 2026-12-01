@@ -97,6 +97,10 @@ export function personNode(): SchemaNode {
     ...(email && { email }),
     sameAs: socialLinks,
     knowsAbout: [
+      'Startup pipeline analytics',
+      'Incubation operations',
+      'Impact reporting',
+      'Digital process design',
       'Business analysis',
       'Business intelligence',
       'Market intelligence',

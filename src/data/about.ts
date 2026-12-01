@@ -1,6 +1,6 @@
 export const aboutMarkdown = `# Intro
 
-I work across incubation operations and startup analytics, with a background in business analysis, agriculture, supply chains and health technology.
+I connect startup ecosystem operations with the data and workflows that support everyday decisions. My agriculture education grounds that work in sector realities; my business analysis experience spans supply chains, health technology and incubation.
 
 At [Anna Incubator](https://annaincubator.org/), I have improved enquiry and application trackers, developed monthly dashboards and supported startup screening and the 11th Incubation Committee Meeting. My October–November 2026 work also includes preparing the ETM impact report, structuring NIRF startup data collection and developing a Python/Colab MCA company-discovery workflow.
 
@@ -15,6 +15,15 @@ With a B.Sc. (Hons.) Agriculture from Tamil Nadu Agricultural University and han
 - In 2024, I worked as a Data Analyst Intern at Rubus Digitals and as a Business Analyst at payAgri.
 - In 2025, I began a contractual Business Data Analyst engagement at Agathium.
 - In 2026, I joined AIC–Anna University Incubation Foundation as Senior Associate – Incubation on 5 October.
+
+# Public work and writing
+
+My current focus is startup pipeline analytics, evaluation workflows and impact reporting in Chennai, Tamil Nadu. I share selected workflows, public data projects and working notes from that practice.
+
+- [Incubation pipeline and SLA reporting](/case-studies/startup-kpi-dashboard/): structured application tracking and monthly dashboards.
+- [MCA company-discovery workflow](/case-studies/mca-startup-intelligence/): company segmentation and lead preparation across 309 sector folders.
+- [Event impact and institutional reporting](/case-studies/programme-impact-reporting/): ETM 2026 and NIRF information structures.
+- [ARR and KPI reporting](/writing/a-board-ready-arr-and-kpi-dashboard/): a public working note on recurring revenue and board decisions.
 
 # How I work
 

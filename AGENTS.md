@@ -296,3 +296,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 - Social profile URLs come from owner-supplied handles in `src/data/contact.ts`; Discord uses the owner-supplied numeric profile URL and displays the username beside its icon. Never fabricate a Discord URL from a handle.
+
+- The homepage `ParticleField` is an original native WebGL point ribbon, not market data or an XTX asset. Keep it decorative (`aria-hidden`, no pointer interception), dependency-free and behind the reading layer. Cap pixel ratio/point count/frame rate, release GPU resources on unmount, pause off-screen/in hidden tabs, and honor the shared reduced-motion hook with a static field. Preserve its visible pause control and the CSS-grid fallback when WebGL is unavailable.

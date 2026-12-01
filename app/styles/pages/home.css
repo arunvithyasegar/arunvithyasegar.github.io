@@ -1015,3 +1015,40 @@
     gap: 0.5rem;
   }
 }
+
+/* GPU ribbons sit outside the reading layer and fade beneath the headline. */
+.premium-home .p-particle-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  color: var(--color-accent);
+  mask-image:
+    linear-gradient(90deg, transparent, #0003 35%, black 75%),
+    linear-gradient(transparent, black 20%, black 80%, transparent);
+  mask-composite: intersect;
+}
+.premium-home .p-hero:has(.p-particle-field) {
+  padding-bottom: 4rem;
+}
+.premium-home .p-motion-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-bg-alt);
+  color: var(--color-fg-light);
+  border: 1px solid var(--color-border-alt);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+@media print, (forced-colors: active) {
+  .premium-home .p-particle-field,
+  .premium-home .p-motion-toggle {
+    display: none;
+  }
+}

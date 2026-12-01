@@ -76,7 +76,18 @@ export default function Footer() {
       <div className="footer-art" aria-hidden="true">
         {/* biome-ignore lint/performance/noImgElement: Decorative lazy-loaded WebP avoids adding image runtime to a static footer. */}
         <img
+          className="footer-art-day"
           src="/images/footer/blue-waterfront.webp"
+          width={1536}
+          height={768}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        {/* biome-ignore lint/performance/noImgElement: Theme companion is a decorative static WebP. */}
+        <img
+          className="footer-art-night"
+          src="/images/footer/blue-waterfront-night.webp"
           width={1536}
           height={768}
           alt=""

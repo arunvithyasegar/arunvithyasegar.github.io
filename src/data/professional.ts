@@ -78,42 +78,33 @@ export const professionalWork = [
 ];
 export const professionalSkills = [
   {
-    title: 'Analytics',
-    items: [
-      'Power BI',
-      'DAX',
-      'Power Query',
-      'SQL',
-      'Python',
-      'Pandas',
-      'Excel',
-      'Tableau',
-    ],
+    title: 'Core toolkit',
+    items: ['Power BI', 'SQL', 'Python', 'Excel', 'Process mapping'],
   },
   {
-    title: 'Business analysis',
-    items: [
-      'Requirements gathering',
-      'BRD/FRD',
-      'Process mapping',
-      'UAT',
-      'Agile',
-      'Jira',
-      'Confluence',
-    ],
-  },
-  {
-    title: 'Ecosystem operations',
+    title: 'Startup ecosystem expertise',
     items: [
       'Startup screening',
-      'Founder coordination',
-      'Programme reporting',
       'Pipeline management',
       'Impact reporting',
       'Committee coordination',
       'NIRF data collection',
       'SLA monitoring',
-      'Stakeholder engagement',
+      'Founder coordination',
+    ],
+  },
+  {
+    title: 'Supporting tools and methods',
+    items: [
+      'DAX',
+      'Power Query',
+      'Pandas',
+      'Tableau',
+      'BRD/FRD',
+      'UAT',
+      'Agile',
+      'Jira',
+      'Confluence',
     ],
   },
 ];

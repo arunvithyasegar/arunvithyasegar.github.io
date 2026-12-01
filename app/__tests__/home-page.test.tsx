@@ -1,20 +1,20 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import profile from '@/data/profile.json';
 import HomePage from '../page';
 
 describe('portfolio homepage', () => {
   it('offers work, resume and contact actions for employers', () => {
     const { container } = render(<HomePage />);
-    expect(screen.getByRole('link', { name: 'View My Work' })).toHaveAttribute(
-      'href',
-      '/projects',
-    );
     expect(
-      screen.getByRole('link', { name: 'Download Resume' }),
+      screen.getByRole('link', { name: 'Explore selected work' }),
+    ).toHaveAttribute('href', '#selected-work');
+    expect(
+      screen.getByRole('link', { name: /Download resume/i }),
     ).toHaveAttribute('download');
-    expect(screen.getByRole('link', { name: 'Get in Touch' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Email Me' })).toHaveAttribute(
       'href',
-      '/contact',
+      `mailto:${profile.email}`,
     );
     expect(container.textContent).not.toMatch(
       /Book a|Starting from|freelance|project brief|₹/i,

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props) {
   return study
     ? createPageMetadata({
         title: study.title,
-        description: `Ongoing write-up: ${study.title}. Non-confidential methods and project status.`,
+        description: study.summary,
         path: `/case-studies/${slug}/`,
       })
     : {};

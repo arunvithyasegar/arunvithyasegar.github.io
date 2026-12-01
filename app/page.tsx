@@ -1,21 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import FeaturedStories from '@/components/Home/FeaturedStories';
 import FeaturedWork from '@/components/Home/FeaturedWork';
-import ProfessionalWork from '@/components/Home/ProfessionalWork';
 import SectionRail from '@/components/Home/SectionRail';
 import { SchemaGraph } from '@/components/Schema';
 import Hero from '@/components/Template/Hero';
 import PageWrapper from '@/components/Template/PageWrapper';
 import RecentWriting from '@/components/Writing/RecentWriting';
+import { featuredCaseStudies } from '@/data/caseStudies';
 import contact from '@/data/contact';
-import {
-  aboutParagraphs,
-  careerInterests,
-  contactInvitation,
-  contributions,
-  professionalSkills,
-  regionalInterest,
-} from '@/data/professional';
+import { contactInvitation } from '@/data/professional';
 import profile from '@/data/profile.json';
 import { HOME_URL, profilePageNode } from '@/lib/schema';
 import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/utils';
@@ -32,59 +26,71 @@ export default function HomePage() {
       />
       <SectionRail />
       <Hero />
-      <section className="p-section career-copy" aria-labelledby="home-about">
-        <div className="p-section-head">
-          <h2 id="home-about">About me</h2>
-        </div>
-        {aboutParagraphs.map((text) => (
-          <p key={text}>{text}</p>
+      <section
+        className="p-proof p-proof-links"
+        aria-label="Selected scope, not performance gains"
+      >
+        {featuredCaseStudies.map((study) => (
+          <Link key={study.slug} href={`/case-studies/${study.slug}/`}>
+            <strong>{study.scope}</strong>
+            <span>{study.label}</span>
+          </Link>
         ))}
-        <p>
-          <Link href="/about/">More about my background →</Link>
-        </p>
       </section>
-      <section className="p-section" aria-labelledby="home-contributions">
-        <div className="p-section-head">
-          <h2 id="home-contributions">What I bring</h2>
-        </div>
-        <div className="p-help">
-          {contributions.map((item) => (
-            <div key={item.id}>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <ProfessionalWork />
+      <FeaturedStories />
       <FeaturedWork />
       <section className="p-section" aria-labelledby="home-skills">
         <div className="p-section-head">
-          <h2 id="home-skills">Skills</h2>
+          <h2 id="home-skills">How I work</h2>
+          <p>A focused toolkit, applied to operational questions.</p>
         </div>
         <div className="p-help">
-          {professionalSkills.map((group) => (
-            <div key={group.title}>
-              <h3>{group.title}</h3>
-              <p>{group.items.join(' · ')}</p>
-            </div>
-          ))}
+          <div>
+            <h3>Make the pipeline legible</h3>
+            <p>
+              Agree on stages, owners and follow-ups before building a tracker
+              or dashboard.
+            </p>
+            <p className="p-tag">Excel · Power BI · Process mapping</p>
+          </div>
+          <div>
+            <h3>Check the evidence</h3>
+            <p>
+              Validate company records, reporting periods and metric definitions
+              before interpreting a trend.
+            </p>
+            <p className="p-tag">Python · SQL · Research</p>
+          </div>
+          <div>
+            <h3>Design the next review</h3>
+            <p>
+              Separate confirmed progress, potential opportunities and missing
+              information in reports and review notes.
+            </p>
+            <p className="p-tag">Evaluation · Impact reporting · NIRF</p>
+          </div>
         </div>
-      </section>
-      <section
-        className="p-section career-copy"
-        aria-labelledby="career-interests"
-      >
-        <div className="p-section-head">
-          <h2 id="career-interests">Career interests</h2>
-        </div>
-        <p>{careerInterests}</p>
-        <p>{regionalInterest}</p>
-        <p>
-          <Link href="/hire/">Professional profile for employers →</Link>
+        <p className="p-help-more">
+          <Link href="/services/">Explore my expertise</Link> ·{' '}
+          <Link href="/resume/#skills">Full skills and supporting tools</Link>
         </p>
       </section>
       <RecentWriting />
+      <section className="p-section career-copy" aria-labelledby="home-about">
+        <div className="p-section-head">
+          <h2 id="home-about">Sector grounding, analytical thinking</h2>
+        </div>
+        <p>
+          Based in Chennai, I bring an agriculture education and experience
+          across supply chains, health technology and incubation. I’m interested
+          in work that connects evidence, industry needs and enterprise growth
+          in Tamil Nadu.
+        </p>
+        <p>
+          <Link href="/about/">More about my background</Link> ·{' '}
+          <Link href="/hire/">Professional profile for employers</Link>
+        </p>
+      </section>
       <section
         id="conversation"
         className="p-contact"

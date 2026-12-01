@@ -175,3 +175,13 @@
 .site-footer-new :is(.footer-description, .footer-role, .footer-bottom p) {
   color: var(--color-fg-light);
 }
+
+.footer-art .footer-art-night {
+  display: none;
+}
+[data-theme='dark'] .footer-art .footer-art-day {
+  display: none;
+}
+[data-theme='dark'] .footer-art .footer-art-night {
+  display: block;
+}

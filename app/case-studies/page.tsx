@@ -17,17 +17,18 @@ export default function Page() {
         <p className="page-subtitle">
           The decision, the method and the evidence.
         </p>
-        <h2>Ongoing write-ups</h2>
+        <h2>Professional work summaries</h2>
         <p>
-          These write-ups are ongoing. Only non-confidential methods and
-          verified findings will be published.
+          Non-confidential summaries of my contribution, the output and its
+          limits. Internal records and founder information are not published.
         </p>
         {caseStudies.map((study) => (
           <section className="consulting-section" key={study.slug}>
             <h3>
               <Link href={`/case-studies/${study.slug}/`}>{study.title} →</Link>
             </h3>
-            <p>Ongoing · methods and findings under development.</p>
+            <p>{study.status}</p>
+            <p>{study.summary}</p>
           </section>
         ))}
         <h2>Public project examples</h2>

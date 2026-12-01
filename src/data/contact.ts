@@ -8,6 +8,7 @@ export type ContactId =
   | 'instagram'
   | 'facebook'
   | 'bluesky'
+  | 'discord'
   | 'email';
 
 export interface ContactItem {
@@ -18,7 +19,18 @@ export interface ContactItem {
 }
 
 // Glyphs: Font Awesome Free 7.3.1 (CC BY 4.0, https://fontawesome.com/license/free); Wellfound from Simple Icons (CC0).
+export const DISCORD_HANDLE = 'escobar.8055';
+
 const data: ContactItem[] = [
+  {
+    id: 'discord',
+    label: 'Discord',
+    link: 'https://discord.com/users/782548161490321430',
+    icon: {
+      viewBox: '0 0 24 24',
+      path: 'M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52l-.6 1.23a18.3 18.3 0 0 0-5.66 0l-.6-1.23a19.8 19.8 0 0 0-4.89 1.52C.59 8.95-.25 13.42.17 17.83a19.8 19.8 0 0 0 6 3.03l1.22-1.99a12.8 12.8 0 0 1-1.93-.93l.48-.37a14.1 14.1 0 0 0 12.12 0l.48.37c-.62.37-1.27.68-1.93.93l1.22 1.99a19.8 19.8 0 0 0 6-3.03c.5-5.12-.85-9.55-3.51-13.46zM8.02 15.12c-1.18 0-2.14-1.08-2.14-2.41s.94-2.41 2.14-2.41c1.2 0 2.16 1.09 2.14 2.41 0 1.33-.94 2.41-2.14 2.41zm7.96 0c-1.18 0-2.14-1.08-2.14-2.41s.94-2.41 2.14-2.41c1.2 0 2.16 1.09 2.14 2.41 0 1.33-.94 2.41-2.14 2.41z',
+    },
+  },
   {
     id: 'bluesky',
     label: 'Bluesky',
@@ -87,10 +99,13 @@ const data: ContactItem[] = [
 ];
 
 export default data.filter((item) =>
-  ['linkedin', 'github', 'email', 'x', 'instagram', 'bluesky'].includes(
-    item.id,
-  ),
+  [
+    'linkedin',
+    'github',
+    'email',
+    'x',
+    'instagram',
+    'bluesky',
+    'discord',
+  ].includes(item.id),
 );
-
-// A Discord username is not a numeric public profile URL.
-export const DISCORD_HANDLE = 'escobar.8055';

@@ -1,6 +1,6 @@
 import ContactIcons from '@/components/Contact/ContactIcons';
 import PageWrapper from '@/components/Template/PageWrapper';
-import contact, { DISCORD_HANDLE } from '@/data/contact';
+import contact from '@/data/contact';
 import { contactInvitation } from '@/data/professional';
 import profile from '@/data/profile.json';
 import { createPageMetadata } from '@/lib/metadata';
@@ -41,9 +41,6 @@ export default function Page() {
         </p>
         <h2 className="contact-profile-heading">Elsewhere on the web</h2>
         <ContactIcons includeEmail={false} labelled />
-        <p className="contact-discord">
-          <strong>Discord:</strong> {DISCORD_HANDLE}
-        </p>
       </section>
     </PageWrapper>
   );

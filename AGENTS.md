@@ -295,4 +295,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-- Social profile URLs come from owner-supplied handles in `src/data/contact.ts`; Discord is displayed as a username until a numeric profile ID or invite is supplied. Never fabricate a Discord URL from a handle.
+- Social profile URLs come from owner-supplied handles in `src/data/contact.ts`; Discord uses the owner-supplied numeric profile URL and displays the username beside its icon. Never fabricate a Discord URL from a handle.

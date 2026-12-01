@@ -186,12 +186,6 @@
   display: block;
 }
 
-.footer-discord {
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  color: var(--color-fg-light);
-  margin-top: 0.75rem;
-}
 .site-footer-new .icons {
   flex-wrap: wrap;
 }

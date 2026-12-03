@@ -6,6 +6,7 @@ import SectionRail from '@/components/Home/SectionRail';
 import { SchemaGraph } from '@/components/Schema';
 import Hero from '@/components/Template/Hero';
 import PageWrapper from '@/components/Template/PageWrapper';
+import ThemePortrait from '@/components/Template/ThemePortrait';
 import RecentWriting from '@/components/Writing/RecentWriting';
 import { featuredCaseStudies } from '@/data/caseStudies';
 import contact from '@/data/contact';
@@ -77,6 +78,10 @@ export default function HomePage() {
       </section>
       <RecentWriting />
       <section className="p-section career-copy" aria-labelledby="home-about">
+        <figure className="p-background-portrait">
+          <ThemePortrait width={160} height={192} />
+          <figcaption>Arun Vithyasegar</figcaption>
+        </figure>
         <div className="p-section-head">
           <h2 id="home-about">Sector grounding, analytical thinking</h2>
         </div>

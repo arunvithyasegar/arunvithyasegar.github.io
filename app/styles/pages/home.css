@@ -1052,3 +1052,232 @@
     display: none;
   }
 }
+
+/* Fourth reference direction: dusk landscape, compact chrome, editorial mono. */
+.page-main.premium-home {
+  padding-top: 0;
+}
+.premium-home .p-hero.p-hero--landscape {
+  --p-text: var(--color-landscape-text);
+  --p-muted: var(--color-landscape-muted);
+  --p-accent: var(--color-landscape-accent);
+  --p-onaccent: var(--color-landscape-on-accent);
+  position: relative;
+  width: 100vw;
+  margin-inline: calc((100% - 100vw) / 2);
+  min-height: min(52rem, calc(100svh - var(--header-height)));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 2.5rem;
+  padding: 9rem max(2rem, calc((100vw - var(--measure-page)) / 2 + 2rem)) 1.5rem;
+  color: var(--p-text);
+  background: var(--color-landscape-ink);
+  overflow: hidden;
+}
+.p-hero--landscape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-landscape-ink) 78%, transparent),
+      transparent 85%
+    ),
+    linear-gradient(0deg, var(--color-landscape-ink), transparent 70%);
+  pointer-events: none;
+}
+.p-desert-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+.p-landscape-copy {
+  max-width: 46rem;
+}
+.premium-home .p-hero--landscape h1 {
+  color: var(--p-text);
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(2.1rem, 4.5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  max-width: 19ch;
+  margin-block: 1.5rem;
+}
+.premium-home .p-hero--landscape .p-intro {
+  color: var(--p-muted);
+  max-width: 48ch;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.premium-home .p-hero--landscape .p-overline {
+  color: var(--p-accent);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+}
+.premium-home .p-hero--landscape .p-hero-note {
+  font-size: 0.875rem;
+}
+.premium-home .p-hero--landscape .p-button {
+  font-size: 0.875rem;
+  min-height: 44px;
+  border-color: color-mix(in srgb, var(--p-muted) 40%, transparent);
+  border-radius: 2px;
+  color: var(--p-text);
+  background: var(--color-landscape-ink);
+}
+.premium-home .p-hero--landscape .p-primary {
+  color: var(--p-onaccent);
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+}
+.p-landscape-disciplines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  padding-block: 1rem;
+  padding-right: 16rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-landscape-muted) 24%, transparent);
+  color: var(--color-landscape-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875rem;
+}
+.premium-home .p-hero--landscape .p-particle-field {
+  opacity: 0.22;
+  color: var(--p-accent);
+}
+.premium-home .p-hero--landscape .p-motion-toggle {
+  right: max(2rem, calc((100vw - var(--measure-page)) / 2 + 2rem));
+  bottom: 2rem;
+  background: var(--color-landscape-ink);
+  color: var(--color-landscape-muted);
+  border-color: color-mix(in srgb, var(--color-landscape-muted) 35%, transparent);
+  border-radius: 2px;
+}
+:root:has(.premium-home) .site-header {
+  --color-fg: var(--color-landscape-text);
+  --color-fg-bold: var(--color-landscape-text);
+  --color-fg-light: var(--color-landscape-muted);
+  --color-accent: var(--color-landscape-accent);
+  background: var(--color-landscape-ink);
+  border-color: color-mix(in srgb, var(--color-landscape-muted) 18%, transparent);
+}
+:root:has(.premium-home) .nav-links {
+  gap: 1rem;
+}
+:root:has(.premium-home) .nav-link {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875rem;
+}
+.premium-home .p-section-rail {
+  display: none;
+}
+.p-background-portrait {
+  float: right;
+  width: 9rem;
+  margin: 0 0 1.5rem 2rem;
+}
+.p-background-portrait img {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.p-background-portrait figcaption {
+  margin-top: 0.5rem;
+  color: var(--p-muted);
+  font-size: 0.875rem;
+}
+.premium-home .career-copy:has(.p-background-portrait) {
+  display: flow-root;
+}
+[data-theme='dark'] .footer-art {
+  display: none;
+}
+@media (max-width: 735px) {
+  .premium-home .p-hero.p-hero--landscape {
+    min-height: 46rem;
+    padding: 6rem 1.5rem 5rem;
+    gap: 2rem;
+  }
+  .p-desert-image {
+    object-position: 62% center;
+  }
+  .p-landscape-disciplines {
+    padding-right: 0;
+    gap: 0.6rem 1.5rem;
+  }
+  .premium-home .p-hero--landscape .p-motion-toggle {
+    bottom: 1rem;
+    right: 1.5rem;
+  }
+  .p-background-portrait {
+    width: 6.5rem;
+    margin-left: 1rem;
+  }
+}
+@media (forced-colors: active) {
+  .p-desert-image,
+  .p-hero--landscape::after {
+    display: none;
+  }
+  .premium-home .p-hero.p-hero--landscape,
+  :root:has(.premium-home) .site-header {
+    background: Canvas;
+    --p-text: CanvasText;
+    --p-muted: CanvasText;
+    --p-accent: LinkText;
+    --color-fg-bold: CanvasText;
+    --color-fg-light: CanvasText;
+  }
+  .p-landscape-disciplines {
+    color: CanvasText;
+  }
+}
+@media print {
+  .p-desert-image,
+  .p-landscape-disciplines,
+  .p-hero--landscape::after {
+    display: none;
+  }
+  .premium-home .p-hero.p-hero--landscape {
+    width: auto;
+    margin: 0;
+    min-height: 0;
+    padding: 1rem 0;
+    background: transparent;
+    --p-text: black;
+    --p-muted: black;
+    --p-accent: black;
+  }
+}
+@media (forced-colors: active) {
+  .premium-home .p-hero--landscape .p-button {
+    background: ButtonFace;
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+  .premium-home .p-hero--landscape .p-overline {
+    color: LinkText;
+  }
+}
+
+.premium-home :is(.p-story, .p-project) {
+  border-radius: 3px;
+}
+.premium-home :is(.p-section-num, .p-story-status) {
+  font-family: var(--font-mono), monospace;
+}
+/* Contain full-bleed artwork without creating a horizontal scroll area. */
+.page-container:has(.p-hero--landscape) {
+  overflow-x: clip;
+}

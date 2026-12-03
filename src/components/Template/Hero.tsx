@@ -2,27 +2,34 @@ import Link from 'next/link';
 import { RESUME_PDF_PATH } from '@/data/conversion';
 import profile from '@/data/profile.json';
 import ParticleField from './ParticleField';
-import ThemePortrait from './ThemePortrait';
 
 export default function Hero() {
   return (
-    <section id="intro" className="p-hero" aria-labelledby="home-headline">
-      <div className="p-hero-grid" aria-hidden="true" />
+    <section
+      id="intro"
+      className="p-hero p-hero--landscape"
+      aria-labelledby="home-headline"
+    >
+      {/* biome-ignore lint/performance/noImgElement: Static full-bleed WebP avoids an image runtime; the hero is the eager LCP candidate. */}
+      <img
+        className="p-desert-image"
+        src="/images/hero/desert-dusk.webp"
+        width={1774}
+        height={887}
+        alt=""
+        fetchPriority="high"
+        loading="eager"
+        decoding="async"
+      />
       <ParticleField />
-      <div>
-        <p className="p-overline p-entrance">
-          {profile.name} · Incubation operations
-        </p>
+      <div className="p-landscape-copy">
+        <p className="p-overline p-entrance">{profile.name} · Chennai, India</p>
         <h1 id="home-headline" className="p-entrance p-delay-one">
-          I turn startup pipeline and programme data into clearer decisions.
+          Find clarity in startup data.
         </h1>
         <p className="p-intro p-entrance p-delay-two">
-          Dashboards, evaluation workflows and reporting for incubation teams,
-          with sector grounding in agriculture, supply chains and health
-          technology.
-        </p>
-        <p className="p-hero-note">
-          Currently serving as a {profile.role} at {profile.employer}, Chennai.
+          I turn startup pipeline and programme data into clearer decisions
+          through dashboards, evaluation workflows and impact reporting.
         </p>
         <div className="p-actions p-entrance p-delay-three">
           <Link className="p-button p-primary" href="#selected-work">
@@ -38,17 +45,21 @@ export default function Hero() {
           </Link>
         </div>
         <p className="p-hero-note">
+          {profile.role}
+          <br />
+          {profile.employer}
+        </p>
+        <p className="p-hero-note">
           <Link href="/hire/">
             For employers: experience, evidence and contact
           </Link>
         </p>
       </div>
-      <figure className="p-portrait p-entrance p-delay-two">
-        <ThemePortrait width={400} height={480} priority />
-        <figcaption>
-          Startup evaluation, impact reporting and programme operations
-        </figcaption>
-      </figure>
+      <div className="p-landscape-disciplines" aria-label="Focus areas">
+        <span>Incubation operations</span>
+        <span>Startup analytics</span>
+        <span>Digital process design</span>
+      </div>
     </section>
   );
 }

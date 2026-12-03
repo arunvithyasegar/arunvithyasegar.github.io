@@ -3,29 +3,29 @@
    Supports both system preference and manual toggle
    ======================================== */
 
-/* Deep navy surfaces and pale blue accents carry the waterfront palette after dark. */
+/* Warm charcoal surfaces and copper accents continue the desert landscape after dark. */
 [data-theme='dark'] {
   /* Core colors */
-  --color-bg: #111f2b;
-  --color-bg-alt: #091117;
-  --color-fg: #edf4fb;
-  --color-fg-bold: #edf4fb;
-  --color-fg-light: #b2c1ce;
+  --color-bg: #1b1c19;
+  --color-bg-alt: #111210;
+  --color-fg: #f7f4ed;
+  --color-fg-bold: #f7f4ed;
+  --color-fg-light: #c3b7a9;
 
   /* Overlay colors for dark mode */
   --color-overlay-darker: rgba(0, 0, 0, 0.6);
 
   /* Links and filled controls keep separate, contrast-tested color pairs. */
-  --color-accent: #9acbff;
-  --color-accent-hover: #bddfff;
+  --color-accent: #ffb277;
+  --color-accent-hover: #ffcca5;
 
-  --color-hero: #091117;
-  --color-on-hero: #edf4fb;
-  --color-on-hero-hover: #d4e8fb;
+  --color-hero: #111210;
+  --color-on-hero: #f7f4ed;
+  --color-on-hero-hover: #ffdfc5;
 
-  --color-accent-fill: #9acbff;
-  --color-accent-fill-hover: #bddfff;
-  --color-on-accent: #0b2036;
+  --color-accent-fill: #ffb277;
+  --color-accent-fill-hover: #ffcca5;
+  --color-on-accent: #26180d;
   --color-accent-light: color-mix(in srgb, var(--color-accent) 18%, transparent);
   --color-accent-underline: color-mix(in srgb, var(--color-accent) 50%, transparent);
 

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SchemaGraph } from '@/components/Schema';
 import AdvisoryLinks from '@/components/Services/AdvisoryLinks';
 import PageWrapper from '@/components/Template/PageWrapper';
+import { featuredCaseStudies } from '@/data/caseStudies';
 import { capabilityExamples, relatedMethods } from '@/data/expertise';
 import { contributions } from '@/data/professional';
 import profile from '@/data/profile.json';
@@ -68,6 +69,25 @@ export default function Page() {
             <Link href="/about/">More about my background</Link>
           </aside>
         </header>
+        <section
+          className="consulting-section"
+          aria-label="Evidence behind these capabilities"
+        >
+          <h2>Start with the work</h2>
+          <p>
+            These case studies show the scope of my contribution, outputs and
+            current limitations. The frameworks below explain how I approach
+            related questions.
+          </p>
+          <ul>
+            {featuredCaseStudies.map((study) => (
+              <li key={study.slug}>
+                <Link href={`/case-studies/${study.slug}/`}>{study.title}</Link>{' '}
+                — {study.status}
+              </li>
+            ))}
+          </ul>
+        </section>
         <nav className="expertise-jumps" aria-label="Expertise page sections">
           <a href="#capabilities">Capabilities</a>
           <a href="#public-work">Public work</a>

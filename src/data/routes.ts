@@ -18,5 +18,6 @@ const routes: Route[] = [
   { label: 'Speaking', path: '/speaking', primary: false },
   { label: 'Startup ecosystem', path: '/startup-ecosystem', primary: false },
   { label: 'Stats', path: '/stats', primary: false },
+  { label: 'Public sources & AI agents', path: '/agents', primary: false },
 ];
 export default routes;

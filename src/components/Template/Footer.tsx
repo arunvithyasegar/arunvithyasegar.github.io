@@ -13,7 +13,10 @@ const groups = [
     paths: ['/projects', '/services', '/case-studies', '/writing'],
   },
   { title: 'Background', paths: ['/about', '/resume', '/hire', '/contact'] },
-  { title: 'More', paths: ['/startup-ecosystem', '/speaking', '/stats'] },
+  {
+    title: 'More',
+    paths: ['/startup-ecosystem', '/speaking', '/stats', '/agents'],
+  },
 ];
 
 export default function Footer() {

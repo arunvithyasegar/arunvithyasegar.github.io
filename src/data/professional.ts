@@ -113,4 +113,4 @@ export const careerInterests =
 export const regionalInterest =
   'I am particularly interested in work that connects evidence, industry needs and enterprise growth in Tamil Nadu.';
 export const contactInvitation =
-  'For opportunities in analytics, research, programme operations or enterprise development, please get in touch.';
+  'I’m happy to discuss a role, research question or collaboration in analytics, incubation operations or enterprise development. Share the context and what you would like to explore.';

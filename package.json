@@ -26,7 +26,7 @@
     "og:check:ledger": "node scripts/check-og.mjs",
     "og:check:render": "node scripts/generate-og.mjs --check",
     "icons": "node scripts/generate-icons.mjs",
-    "verify-export": "node scripts/verify-export.mjs",
+    "verify-export": "node scripts/verify-export.mjs && node scripts/verify-agent-export.mjs",
     "measure-export": "node scripts/measure-export.mjs",
     "check:cloudflare": "wrangler deploy --dry-run --outdir .wrangler/deploy-dry-run",
     "deploy:cloudflare": "npm run verify-export && wrangler deploy",

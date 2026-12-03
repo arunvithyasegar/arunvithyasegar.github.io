@@ -37,6 +37,7 @@ describe('routes', () => {
       '/speaking',
       '/startup-ecosystem',
       '/stats',
+      '/agents',
     ]);
   });
 });

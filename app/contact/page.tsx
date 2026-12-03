@@ -20,7 +20,7 @@ export default function Page() {
         <div className="p-actions">
           <a
             className="button"
-            href={`mailto:${profile.email}?subject=${encodeURIComponent('Career opportunity')}`}
+            href={`mailto:${profile.email}?subject=${encodeURIComponent('Portfolio conversation')}`}
           >
             Email Me
           </a>
@@ -38,6 +38,11 @@ export default function Page() {
         </div>
         <p className="contact-address">
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </p>
+        <p className="page-prose">
+          A useful first message includes the organisation or project, the
+          question you’re working on, and any relevant timing. Please keep
+          confidential founder or company records out of an initial enquiry.
         </p>
         <h2 className="contact-profile-heading">Elsewhere on the web</h2>
         <ContactIcons includeEmail={false} labelled />

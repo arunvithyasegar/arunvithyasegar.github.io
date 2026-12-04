@@ -586,3 +586,203 @@ a.project-entry:focus-visible .project-entry-external {
   text-wrap: balance;
   color: var(--color-fg);
 }
+
+/* Evidence-led Selected Work page; isolated from older project registers. */
+.selected-work-page {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.work-page-header {
+  max-width: 58rem;
+  padding-block: 1rem 2rem;
+}
+.work-page-header .page-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-block: 0.75rem 1rem;
+}
+.work-page-lead {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.5;
+}
+.work-focus-tags,
+.work-jump-links,
+.work-actions,
+.research-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+.work-focus-tags {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+}
+.work-focus-tags li,
+.work-status {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  border: 1px solid var(--color-border-alt);
+  padding: 0.3rem 0.6rem;
+}
+.work-status {
+  display: inline-block;
+  background: var(--color-accent-light);
+}
+.work-jump-links {
+  border-block: 1px solid var(--color-border);
+  padding-block: 0.75rem;
+}
+.work-jump-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.875rem;
+}
+.work-section {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+.work-section-head {
+  max-width: 65ch;
+  margin-bottom: 2rem;
+}
+.work-section-head h2,
+.work-contact h2 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  line-height: 1.25;
+}
+.venture-work-grid,
+.research-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+.venture-work-card,
+.research-work-card {
+  min-width: 0;
+  border: 1px solid var(--color-border-alt);
+  background: var(--color-bg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+.selected-work-page h3 {
+  font-size: 1.4rem;
+  line-height: 1.35;
+  margin-block: 1rem;
+}
+.work-period,
+.work-flow figcaption,
+.research-output figcaption {
+  font-size: 0.875rem;
+  color: var(--color-fg-light);
+}
+.work-outcome {
+  padding: 1rem;
+  margin-block: 1.5rem;
+  border-left: 2px solid var(--color-accent);
+  background: var(--color-surface-subtle);
+}
+.work-outcome h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+}
+.work-flow {
+  margin: 1.5rem 0;
+}
+.work-flow ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  gap: 0.5rem;
+}
+.work-flow li {
+  border: 1px solid var(--color-border-alt);
+  padding: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.work-detail {
+  border-top: 1px solid var(--color-border);
+}
+.work-detail summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding-block: 0.75rem;
+  font-family: var(--font-display);
+}
+.selected-work-page dt {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+}
+.selected-work-page dd {
+  margin: 0.35rem 0 0;
+  overflow-wrap: anywhere;
+}
+.research-output {
+  margin: 1.5rem 0;
+}
+.research-output img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+}
+.research-links {
+  margin-block: 0.75rem;
+}
+.work-contact {
+  margin-top: 2.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-alt);
+}
+.selected-work-page :is(a, summary):focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+@media (max-width: 850px) {
+  .venture-work-grid,
+  .research-work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 420px) {
+  .work-flow ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  .work-jump-links,
+  .work-actions,
+  .work-contact {
+    display: none;
+  }
+  .venture-work-grid,
+  .research-work-grid {
+    display: block;
+  }
+  .venture-work-card,
+  .research-work-card {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+  }
+}
+@media (forced-colors: active) {
+  .work-status {
+    color: CanvasText;
+    background: Canvas;
+  }
+  .work-outcome {
+    border-color: CanvasText;
+  }
+}
+.selected-work-page .work-link-note {
+  font-size: 0.875rem;
+  color: var(--color-fg-light);
+}

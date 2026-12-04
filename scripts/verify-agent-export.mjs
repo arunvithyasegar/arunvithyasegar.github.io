@@ -30,3 +30,13 @@ assert.ok(read('sitemap.xml').includes('https://arunvithyasegar.in/agents/'));
 console.log(
   'verify-agent-export: guide, canonical pages, JSON and Markdown sources OK',
 );
+
+for (const item of data.professionalWork ?? []) {
+  const source = new URL(item.url);
+  const html = read(`${source.pathname.slice(1)}index.html`);
+  assert.ok(
+    html.includes(`id="${source.hash.slice(1)}"`),
+    `Missing professional-work anchor: ${item.url}`,
+  );
+  assert.ok(read('llms-full.txt').includes(item.outcomeAndLimits));
+}

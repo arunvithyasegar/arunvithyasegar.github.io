@@ -1,37 +1,32 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import ProfessionalWork from '@/components/Home/ProfessionalWork';
 import Entry from '@/components/Projects/Entry';
+import ResearchProjects from '@/components/Projects/ResearchProjects';
+import VentureWork from '@/components/Projects/VentureWork';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import { datasets } from '@/data/datasets';
-import { archive, shipped } from '@/data/projects';
+import { archive } from '@/data/projects';
 import { createPageMetadata } from '@/lib/metadata';
 import { collectionPageNode, sectionPageNodes } from '@/lib/schema';
 import { AUTHOR_NAME } from '@/lib/utils';
 
-const PAGE_TITLE = 'Projects';
-
-/**
- * Built from the register itself, so the share text cannot claim a lineup the
- * page no longer has. Capped at three names to keep the description short
- * enough to survive a search result.
- */
-const PROJECTS_DESCRIPTION = `Selected work from ${AUTHOR_NAME} — ${shipped
-  .slice(0, 3)
-  .map((project) => project.title)
-  .join(', ')} — plus earlier projects and experiments.`;
-
-function projectCountLabel(count: number): string {
-  return `${count} ${count === 1 ? 'project' : 'projects'}`;
-}
-
-export const metadata: Metadata = createPageMetadata({
-  title: PAGE_TITLE,
-  description: PROJECTS_DESCRIPTION,
+const description =
+  'Selected non-confidential work in startup evaluation, incubation operations, portfolio systems, impact reporting and public-data research.';
+const baseMetadata = createPageMetadata({
+  title: 'Selected Work',
+  description,
   path: '/projects/',
 });
-
+export const metadata: Metadata = {
+  ...baseMetadata,
+  openGraph: {
+    ...baseMetadata.openGraph,
+    title: `Selected Work — ${AUTHOR_NAME}`,
+    description:
+      'Startup pipeline systems, evaluation support, reporting and data-driven ecosystem research.',
+  },
+};
 export default function ProjectsPage() {
   return (
     <PageWrapper>
@@ -39,71 +34,65 @@ export default function ProjectsPage() {
         nodes={sectionPageNodes(
           collectionPageNode,
           '/projects/',
-          PAGE_TITLE,
-          PROJECTS_DESCRIPTION,
+          'Selected Work',
+          description,
         )}
       />
-      <div className="projects-page">
-        <header className="projects-header">
-          <h1 className="page-title">{PAGE_TITLE}</h1>
-          <p className="page-subtitle">
-            Professional experience and public data projects. Work in
-            development is marked ongoing. Only non-confidential summaries and
-            public examples are shared.
+      <div className="projects-page selected-work-page">
+        <header className="work-page-header">
+          <p className="eyebrow">Venture ecosystem operations &amp; analysis</p>
+          <h1 className="page-title">Selected Work</h1>
+          <p className="work-page-lead">
+            Operational systems, startup evaluation support, reporting and
+            public-data research for startup ecosystems.
           </p>
-        </header>
-
-        <ProfessionalWork />
-        <section className="projects-group" aria-labelledby="projects-selected">
-          <div className="section-header">
-            <h2 id="projects-selected" className="section-heading">
-              Public data projects
-            </h2>
-            {/* Counted, never typed. */}
-            <p className="section-header-meta">
-              {projectCountLabel(shipped.length)}
-            </p>
-          </div>
-          <ol className="projects-register">
-            {shipped.map((project) => (
-              <li key={project.title}>
-                <Entry data={project} />
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="projects-group" aria-labelledby="monthly-datasets">
-          <h2 id="monthly-datasets" className="section-heading">
-            Monthly dataset
-          </h2>
           <p>
-            One documented dataset per month: question, source, method, findings
-            and reproducible links. Refresh dates and findings are pending
-            verification.
+            I build and improve the operational infrastructure behind startup
+            evaluation: pipeline management, committee preparation, impact
+            reporting, venture discovery and data workflows. Professional
+            examples are non-confidential summaries.
           </p>
-          <ul>
-            {datasets.map((item) => (
-              <li key={item.slug}>
-                <Link href={`/projects/${item.slug}/`}>{item.title}</Link>
-              </li>
+          <ul className="work-focus-tags" aria-label="Focus areas">
+            {[
+              'Startup Evaluation',
+              'Portfolio Operations',
+              'Data Systems',
+              'Reporting',
+              'Public-Data Research',
+            ].map((tag) => (
+              <li key={tag}>{tag}</li>
             ))}
           </ul>
-        </section>
-        {/* The same list and the same row as the work above: the archive is
-            a quieter part of one register, not a second kind of page. */}
-        <section className="projects-group" aria-labelledby="projects-archive">
-          <div className="section-header">
-            <h2 id="projects-archive" className="section-heading">
-              Archive
-            </h2>
-            <p className="section-header-meta">
-              {projectCountLabel(archive.length)}
-            </p>
+          <div className="work-actions">
+            <Link className="button" href="/resume/">
+              View resume
+            </Link>
+            <Link className="button button-secondary" href="/contact/">
+              Contact me
+            </Link>
           </div>
-          <p className="projects-group-note">
-            Agricultural data analysis and earlier explorations.
-          </p>
+        </header>
+        <nav className="work-jump-links" aria-label="Selected work sections">
+          <a href="#selected-work">Ecosystem operations</a>
+          <a href="#projects-selected">Data &amp; research</a>
+          <a href="#projects-archive">Earlier explorations</a>
+          <a href="#monthly-datasets">Research notes</a>
+        </nav>
+        <VentureWork />
+        <ResearchProjects />
+        <section
+          id="projects-archive"
+          className="work-section work-archive"
+          aria-labelledby="earlier-title"
+        >
+          <header className="work-section-head">
+            <h2 id="earlier-title">Earlier Explorations</h2>
+            <p>
+              Agricultural data analysis and Kaggle notebooks from 2023. These
+              are earlier learning projects, separate from professional
+              incubation work.
+            </p>
+          </header>
           <ol className="projects-register">
             {archive.map((project) => (
               <li key={project.title}>
@@ -111,6 +100,49 @@ export default function ProjectsPage() {
               </li>
             ))}
           </ol>
+        </section>
+        <section
+          id="monthly-datasets"
+          className="work-section research-notes"
+          aria-labelledby="notes-title"
+        >
+          <header className="work-section-head">
+            <p className="work-status">Upcoming cadence</p>
+            <h2 id="notes-title">Monthly Research Notes</h2>
+            <p>
+              A planned format: one documented data brief per month with a
+              research question, source, method, findings, limitations and
+              reproducible links. A regular monthly publication schedule has not
+              started.
+            </p>
+          </header>
+          <p>
+            The existing project notes below are historical examples, not
+            verified monthly releases. Their dataset refresh dates are not
+            documented.
+          </p>
+          <ul>
+            {datasets.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/projects/${item.slug}/`}>{item.title}</Link> —
+                existing methodology note
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="work-contact" aria-labelledby="work-contact-title">
+          <h2 id="work-contact-title">Explore a role or collaboration</h2>
+          <p>
+            Open to roles and collaborations in venture operations, startup
+            evaluation and ecosystem analytics.
+          </p>
+          <p>
+            Interested in venture operations, startup evaluation, data systems
+            or ecosystem research?
+          </p>
+          <Link className="button" href="/contact/">
+            Get in touch
+          </Link>
         </section>
       </div>
     </PageWrapper>

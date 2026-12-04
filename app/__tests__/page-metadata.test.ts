@@ -53,7 +53,18 @@ describe('page metadata', () => {
     // The 404 has no stable canonical URL in a static export.
     expect(metadata.alternates?.canonical).toBe(url);
     expect(metadata.openGraph?.url).toBe(url);
-    expect(metadata.openGraph).toMatchObject({ ...sharedFields, ...share });
+    const openGraphShare =
+      path === '/projects/'
+        ? {
+            title: `Selected Work — ${AUTHOR_NAME}`,
+            description:
+              'Startup pipeline systems, evaluation support, reporting and data-driven ecosystem research.',
+          }
+        : share;
+    expect(metadata.openGraph).toMatchObject({
+      ...sharedFields,
+      ...openGraphShare,
+    });
     expect(metadata.twitter).toMatchObject({
       ...sharedTwitterFields,
       ...share,

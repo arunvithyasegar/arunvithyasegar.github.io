@@ -6,6 +6,7 @@ import { datasets } from '@/data/datasets';
 import { professionalSummary } from '@/data/professional';
 import profile from '@/data/profile.json';
 import work from '@/data/resume/work';
+import { ventureWork } from '@/data/ventureWork';
 import { currentPosition } from '@/lib/career';
 import { getAllPosts } from '@/lib/posts';
 import { SITE_URL } from '@/lib/utils';
@@ -74,6 +75,17 @@ export function buildAgentPortfolio() {
       ...item,
       href: url(item.href),
     })),
+    professionalWork: ventureWork.map((item) => ({
+      title: item.title,
+      url: url(`/projects/#${item.id}`),
+      period: item.period,
+      status: item.statusDetail,
+      role: item.role,
+      approach: item.approach,
+      outcomeAndLimits: item.outcome,
+      evidence: url(item.evidence),
+      tools: item.tools,
+    })),
     caseStudies: caseStudies.map((item) => ({
       title: item.title,
       url: url(`/case-studies/${item.slug}/`),
@@ -136,7 +148,7 @@ export function agentIndexMarkdown() {
 }
 export function fullPortfolioMarkdown() {
   const data = buildAgentPortfolio();
-  return `${agentIndexMarkdown()}\n## Case studies\n\n${data.caseStudies.map((item) => `### ${item.title}\n\nSource: ${item.url}\n\nStatus: ${item.status}\n\nScope: ${item.scope}\n\nRole: ${item.role}\n\nProblem: ${item.problem}\n\nApproach: ${item.approach}\n\nOutput and limits: ${item.outputAndLimits}\n\nNext step: ${item.nextStep}`).join('\n\n')}\n\n## Analytical projects\n\n${data.projects.map((item) => `### ${item.title}\n\nSource page: ${item.url}\n\nData: ${item.source}\n\nMethod: ${item.method}\n\nFindings: ${item.findings}\n\nLimits: ${item.limitations}\n\nFreshness: ${item.dataFreshness}\n\nCode: ${item.code}`).join('\n\n')}\n\n## Published writing\n\n${getAllPosts()
+  return `${agentIndexMarkdown()}\n## Professional work\n\n${data.professionalWork.map((item) => `### ${item.title}\n\nSource: ${item.url}\n\nPeriod: ${item.period}\n\nStatus: ${item.status}\n\nRole: ${item.role}\n\nApproach: ${item.approach}\n\nOutcome and limits: ${item.outcomeAndLimits}\n\nEvidence: ${item.evidence}`).join('\n\n')}\n\n## Case studies\n\n${data.caseStudies.map((item) => `### ${item.title}\n\nSource: ${item.url}\n\nStatus: ${item.status}\n\nScope: ${item.scope}\n\nRole: ${item.role}\n\nProblem: ${item.problem}\n\nApproach: ${item.approach}\n\nOutput and limits: ${item.outputAndLimits}\n\nNext step: ${item.nextStep}`).join('\n\n')}\n\n## Analytical projects\n\n${data.projects.map((item) => `### ${item.title}\n\nSource page: ${item.url}\n\nData: ${item.source}\n\nMethod: ${item.method}\n\nFindings: ${item.findings}\n\nLimits: ${item.limitations}\n\nFreshness: ${item.dataFreshness}\n\nCode: ${item.code}`).join('\n\n')}\n\n## Published writing\n\n${getAllPosts()
     .filter((post) => !post.draft)
     .map(
       (post) =>

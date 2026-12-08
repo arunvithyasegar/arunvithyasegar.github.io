@@ -1,65 +1,65 @@
 import Link from 'next/link';
-import LightBeamHero from '@/components/Effects/LightBeamHero';
 import { RESUME_PDF_PATH } from '@/data/conversion';
 import profile from '@/data/profile.json';
-export default function Hero({
-  workHref = '#selected-work',
-}: {
-  workHref?: string;
-} = {}) {
+import ParticleField from './ParticleField';
+
+export default function Hero() {
   return (
-    <LightBeamHero
+    <section
       id="intro"
-      labelId="home-headline"
-      aside={
-        <>
-          <div>
-            <h2>Startup operations</h2>
-            <p>
-              Structured application pipelines, evaluation inputs and review
-              preparation.
-            </p>
-            <Link href="/case-studies/startup-kpi-dashboard/">
-              Explore the workflow
-            </Link>
-          </div>
-          <div>
-            <h2>Evidence before outcomes</h2>
-            <p>
-              Impact reporting and public research, with scope and limitations
-              kept visible.
-            </p>
-            <Link href="/case-studies/programme-impact-reporting/">
-              Read the work summary
-            </Link>
-          </div>
-        </>
-      }
+      className="p-hero p-hero--landscape"
+      aria-labelledby="home-headline"
     >
-      <p className="beam-kicker">{profile.name} · Chennai, India</p>
-      <h1 id="home-headline">Find clarity in startup data.</h1>
-      <p>
-        I turn startup pipeline and programme data into clearer decisions
-        through dashboards, evaluation workflows and impact reporting.
-      </p>
-      <div className="beam-actions">
-        <Link className="beam-action" href={workHref}>
-          Explore selected work
-        </Link>
-        <Link
-          className="beam-action beam-action-secondary"
-          href={RESUME_PDF_PATH}
-          download
-          prefetch={false}
-        >
-          Download resume
-        </Link>
+      {/* biome-ignore lint/performance/noImgElement: Static full-bleed WebP avoids an image runtime; the hero is the eager LCP candidate. */}
+      <img
+        className="p-desert-image"
+        src="/images/hero/desert-dusk.webp"
+        width={1774}
+        height={887}
+        alt=""
+        fetchPriority="high"
+        loading="eager"
+        decoding="async"
+      />
+      <ParticleField />
+      <div className="p-landscape-copy">
+        <p className="p-overline p-entrance">{profile.name} · Chennai, India</p>
+        <h1 id="home-headline" className="p-entrance p-delay-one">
+          Find clarity in startup data.
+        </h1>
+        <p className="p-intro p-entrance p-delay-two">
+          I turn startup pipeline and programme data into clearer decisions
+          through dashboards, evaluation workflows and impact reporting.
+        </p>
+        <div className="p-actions p-entrance p-delay-three">
+          <Link className="p-button p-primary" href="#selected-work">
+            Explore selected work
+          </Link>
+          <Link
+            className="p-button"
+            href={RESUME_PDF_PATH}
+            download
+            prefetch={false}
+          >
+            Download resume
+          </Link>
+        </div>
+        <p className="p-hero-note">
+          {profile.role}
+          <br />
+          {profile.employer}
+        </p>
+        <p className="p-hero-note">
+          <Link href="/hire/">
+            For employers: experience, evidence and contact
+          </Link>
+        </p>
       </div>
-      <p>
-        {profile.role}
-        <br />
-        {profile.employer}
-      </p>
-    </LightBeamHero>
+      <div className="p-landscape-disciplines" aria-label="Focus areas">
+        <span>Incubation operations</span>
+        <span>Startup analytics</span>
+        <span>Digital process design</span>
+      </div>
+    </section>
   );
 }

@@ -1,5 +1,7 @@
 'use client';
 
+import './Workflow.css';
+
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 
 const steps = [

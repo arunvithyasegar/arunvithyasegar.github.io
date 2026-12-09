@@ -6,14 +6,19 @@ import SectionRail from '@/components/Home/SectionRail';
 import { SchemaGraph } from '@/components/Schema';
 import Hero from '@/components/Template/Hero';
 import PageWrapper from '@/components/Template/PageWrapper';
-import ThemePortrait from '@/components/Template/ThemePortrait';
+import IrisScroll from '@/components/ui/iris-scroll';
 import RecentWriting from '@/components/Writing/RecentWriting';
 import { featuredCaseStudies } from '@/data/caseStudies';
 import contact from '@/data/contact';
 import { contactInvitation } from '@/data/professional';
 import profile from '@/data/profile.json';
 import { HOME_URL, profilePageNode } from '@/lib/schema';
-import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/utils';
+import {
+  AUTHOR_NAME,
+  SITE_DESCRIPTION,
+  SITE_IMAGE_PATH,
+  SITE_URL,
+} from '@/lib/utils';
 export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/` },
@@ -77,14 +82,19 @@ export default function HomePage() {
         </p>
       </section>
       <RecentWriting />
-      <section className="p-section career-copy" aria-labelledby="home-about">
-        <figure className="p-background-portrait">
-          <ThemePortrait width={160} height={192} />
-          <figcaption>Arun Vithyasegar</figcaption>
-        </figure>
-        <div className="p-section-head">
-          <h2 id="home-about">Sector grounding, analytical thinking</h2>
-        </div>
+      <IrisScroll
+        text="Sector grounding, analytical thinking."
+        at={2}
+        labelId="home-about"
+        length={0.65}
+        image={{
+          src: SITE_IMAGE_PATH,
+          alt: AUTHOR_NAME,
+          fit: 'contain',
+          position: 'right center',
+        }}
+      >
+        <h3>Grounded in sectors. Focused on decisions.</h3>
         <p>
           Based in Chennai, I bring an agriculture education and experience
           across supply chains, health technology and incubation. I’m interested
@@ -95,7 +105,7 @@ export default function HomePage() {
           <Link href="/about/">More about my background</Link> ·{' '}
           <Link href="/hire/">Professional profile for employers</Link>
         </p>
-      </section>
+      </IrisScroll>
       <section
         id="conversation"
         className="p-contact"

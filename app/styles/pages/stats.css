@@ -250,18 +250,6 @@
   }
 }
 
-@media (max-width: 520px) {
-  .premium-home .p-portrait {
-    display: block;
-  }
-  .premium-home .p-portrait > .theme-portrait {
-    display: none;
-  }
-  .premium-home .p-portrait figcaption {
-    margin-top: 0;
-  }
-}
-
 .live-age-number > span:first-child {
   white-space: nowrap;
   min-width: 14ch;

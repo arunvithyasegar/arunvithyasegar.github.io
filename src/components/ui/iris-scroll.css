@@ -1,0 +1,189 @@
+.iris-host {
+  margin-block: 4rem;
+  background: var(--iris-ground);
+  color: var(--iris-ink);
+}
+.iris-frame {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+}
+.iris-line {
+  margin: 0;
+  padding: 1.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+}
+.iris-phrase {
+  display: inline-block;
+  max-width: 18ch;
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.iris-dot {
+  display: inline-block;
+  width: 0.68em;
+  height: 0.68em;
+  border-radius: 50%;
+  vertical-align: -0.02em;
+  background: var(--color-accent-light);
+}
+.iris-visual {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-landscape-ink);
+}
+.iris-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 30rem;
+}
+.iris-inverse,
+.iris-hint {
+  display: none;
+}
+.iris-content {
+  padding: 1.5rem;
+}
+.iris-content h3 {
+  max-width: 20ch;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.iris-content p {
+  max-width: 46ch;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.iris-content a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.iris-static {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  z-index: 4;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-control-border);
+  background: var(--color-bg);
+  color: var(--color-fg-bold);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.iris-host :is(a, button):focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+@media (min-width: 900px) {
+  .iris-host:not([data-iris]) .iris-frame {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .iris-host:not([data-iris]) .iris-line {
+    grid-column: 1 / -1;
+  }
+  .iris-host:not([data-iris]) .iris-content {
+    grid-row: 2;
+    grid-column: 1;
+  }
+}
+.iris-host[data-iris] {
+  height: var(--iris-total-height);
+}
+.iris-host[data-iris] .iris-frame {
+  display: block;
+  position: sticky;
+  top: var(--header-height, 0px);
+  height: var(--iris-frame-height);
+  overflow: clip;
+}
+.iris-host[data-iris] .iris-line {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.iris-host[data-iris] .iris-visual {
+  position: absolute;
+  inset: 0;
+}
+.iris-host[data-iris] .iris-photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-height: none;
+}
+.iris-host[data-iris] .iris-inverse {
+  color: var(--color-landscape-text);
+  text-shadow: 0 2px 6px var(--color-landscape-ink);
+  pointer-events: none;
+}
+.iris-host[data-iris] .iris-hint {
+  display: block;
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  font-size: 0.875rem;
+}
+.iris-host[data-iris] .iris-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: linear-gradient(90deg, var(--color-landscape-ink), transparent 90%);
+  color: var(--color-landscape-text);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s;
+}
+.iris-host[data-arrived='true'] .iris-content {
+  opacity: 1;
+  visibility: visible;
+}
+.iris-host[data-iris] .iris-content a:focus-visible {
+  outline-color: var(--color-landscape-text);
+}
+@media (prefers-reduced-motion: reduce), print, (forced-colors: active) {
+  .iris-host {
+    height: auto !important;
+  }
+  .iris-host[data-iris] .iris-frame {
+    position: static;
+    height: auto;
+    display: grid;
+  }
+  .iris-host[data-iris] :is(.iris-line, .iris-visual, .iris-photo, .iris-content) {
+    position: static;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .iris-host[data-iris] .iris-content {
+    visibility: visible;
+    background: none;
+    color: var(--iris-ink);
+  }
+  .iris-host[data-iris] .iris-photo {
+    height: auto;
+    max-height: 30rem;
+  }
+  .iris-host .iris-inverse,
+  .iris-host .iris-hint,
+  .iris-static {
+    display: none !important;
+  }
+}
+.iris-inverse .iris-dot {
+  background: transparent;
+}

@@ -11,7 +11,7 @@ import { createPageMetadata } from '@/lib/metadata';
 export const metadata = createPageMetadata({
   title: 'Startup ecosystem and programme operations',
   description:
-    'Startup evaluation, founder coordination, programme reporting and ecosystem research in Tamil Nadu.',
+    'Startup programme operations in Tamil Nadu, with Arun Vithyasegar’s founder learning guide, practical exercises and attributed external references.',
   path: '/startup-ecosystem/',
 });
 export default function Page() {
@@ -36,6 +36,131 @@ export default function Page() {
           .
         </p>
         <ProfessionalWork />
+        <section
+          id="founder-learning"
+          className="consulting-section"
+          aria-labelledby="founder-learning-title"
+        >
+          <p className="eyebrow">
+            Personal working guide · Founders &amp; students
+          </p>
+          <h2 id="founder-learning-title">
+            Learn by testing the next decision
+          </h2>
+          <p>
+            I find startup learning most useful when it produces something you
+            can examine: a customer observation, a tested assumption or a
+            clearer decision. This is my suggested learning pathway, not a fixed
+            roadmap. Start with the question that is most uncertain and revisit
+            earlier steps as the evidence changes.
+          </p>
+          <ol>
+            <li>
+              <h3>Understand the problem</h3>
+              <p>
+                Choose a specific user and situation. Ask about their last real
+                experience, current workaround and what it costs them. Output: a
+                problem brief separating observations from assumptions.
+              </p>
+            </li>
+            <li>
+              <h3>Test the riskiest assumption</h3>
+              <p>
+                Identify what would make the idea fail. Set a decision threshold
+                before running a small, ethical experiment. Output: an
+                experiment log recording the hypothesis, evidence, limits and
+                next decision.
+              </p>
+            </li>
+            <li>
+              <h3>Make the value tangible</h3>
+              <p>
+                Use a sketch, demonstration or simple prototype to observe how
+                people respond. Distinguish polite interest from a concrete
+                commitment. Output: a prototype learning brief and changes to
+                test.
+              </p>
+            </li>
+            <li>
+              <h3>Connect acquisition to continued value</h3>
+              <p>
+                Identify how the first users find you, what useful action they
+                complete and why they return. Output: a funnel and cohort
+                measurement plan, with definitions appropriate to the business.
+              </p>
+              <p>
+                <Link href="/writing/retention-starts-with-a-clear-customer-action/">
+                  Read my retention framework →
+                </Link>
+              </p>
+            </li>
+            <li>
+              <h3>Build an evidence-led operating story</h3>
+              <p>
+                Connect revenue assumptions, cash needs and progress indicators
+                to decisions. Use ARR only where recurring revenue makes it
+                meaningful. Output: a KPI dictionary and a pitch evidence
+                checklist, with missing evidence kept visible.
+              </p>
+              <p>
+                <Link href="/writing/a-board-ready-arr-and-kpi-dashboard/">
+                  Explore ARR and board KPIs →
+                </Link>{' '}
+                ·{' '}
+                <Link href="/writing/a-pitch-deck-is-a-chain-of-evidence/">
+                  Build the pitch evidence chain →
+                </Link>
+              </p>
+            </li>
+            <li>
+              <h3>Review progress with other people</h3>
+              <p>
+                Bring one specific question and supporting evidence to a mentor
+                conversation or peer review. Agree the next test rather than
+                collecting general advice. Output: a short decision record with
+                an owner, review date and unresolved questions.
+              </p>
+            </li>
+          </ol>
+          <h3>A simple working note</h3>
+          <p>
+            Use these prompts in your own document: Who is the user? What did I
+            observe? What am I assuming? What will I test? What result would
+            change my decision? What happened? What will I do next?
+          </p>
+          <h3>External reference: Stanford Launchpad</h3>
+          <p>
+            The Launchpad material shared with me includes the blog titles
+            “There is NO roadmap” and “Stop looking for THE Idea”, alongside
+            opportunities for office-hour discussions, founder showcases and
+            startup apprenticeships. These are useful prompts for thinking about
+            learning through action; the pathway above is my own formulation,
+            not a summary of Launchpad’s curriculum.
+          </p>
+          <p>
+            Explore{' '}
+            <a href="https://www.launchpad.stanford.edu/resources">
+              Launchpad resources
+            </a>{' '}
+            and the{' '}
+            <a href="https://www.launchpad.stanford.edu/curriculum">
+              Launchpad curriculum
+            </a>{' '}
+            on the original site. Check current eligibility, dates and access
+            directly with the organisers before planning participation.
+          </p>
+          <p>
+            Source: Launchpad website excerpts supplied on 10 December 2026. I
+            have not independently verified the full linked resource library.
+            This personal guide is not affiliated with or endorsed by Stanford
+            University or Launchpad and does not represent course completion. It
+            is not an official Anna Incubator programme or event listing.
+          </p>
+          <p>
+            Working through a similar question? I’m happy to exchange ideas.{' '}
+            <Link href="/contact/">Get in touch →</Link>
+          </p>
+        </section>
         <section className="consulting-section">
           <h2>Career interests in Tamil Nadu</h2>
           <p>{careerInterests}</p>

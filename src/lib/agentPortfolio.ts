@@ -38,6 +38,12 @@ export const evidenceGuide = [
       'Approaches to growth, board reporting, investment evidence and analysis. These are not a record of completed client mandates.',
   },
   {
+    title: 'Founder learning guide',
+    href: '/startup-ecosystem/#founder-learning',
+    detail:
+      'An original suggested pathway with practical exercises and an attributed Stanford Launchpad reference based on owner-supplied excerpts. Not a Stanford curriculum summary, affiliation or credential.',
+  },
+  {
     title: 'Writing',
     href: '/writing/',
     detail:

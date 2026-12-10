@@ -35,10 +35,18 @@ export default function Page() {
           </a>
           .
         </p>
+        <nav
+          className="expertise-jumps"
+          aria-label="Startup ecosystem sections"
+        >
+          <a href="#selected-work">Selected work</a>
+          <a href="#founder-learning">Founder learning guide</a>
+          <a href="#regional-focus">Regional focus</a>
+        </nav>
         <ProfessionalWork />
         <section
           id="founder-learning"
-          className="consulting-section"
+          className="consulting-section founder-guide"
           aria-labelledby="founder-learning-title"
         >
           <p className="eyebrow">
@@ -54,7 +62,7 @@ export default function Page() {
             roadmap. Start with the question that is most uncertain and revisit
             earlier steps as the evidence changes.
           </p>
-          <ol>
+          <ol className="advisory-list advisory-list--ordered">
             <li>
               <h3>Understand the problem</h3>
               <p>
@@ -161,7 +169,7 @@ export default function Page() {
             <Link href="/contact/">Get in touch →</Link>
           </p>
         </section>
-        <section className="consulting-section">
+        <section id="regional-focus" className="consulting-section">
           <h2>Regional focus and interests</h2>
           <p>{careerInterests}</p>
           <p>{regionalInterest}</p>

@@ -195,6 +195,14 @@ export default function Page() {
             rather than a record of completed mandates.
           </p>
           <AdvisoryLinks />
+          <p>
+            For an early-stage venture, start with my{' '}
+            <Link href="/startup-ecosystem/#founder-learning">
+              founder learning guide
+            </Link>
+            : practical questions, working outputs and an attributed external
+            reference to Stanford Launchpad.
+          </p>
           <details className="expertise-methods">
             <summary>Explore related methods</summary>
             <div className="expertise-method-grid">

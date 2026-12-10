@@ -249,7 +249,8 @@ a.service-card:hover {
   font-size: 0.875rem;
   padding-block: 0.5rem;
 }
-.expertise-page :is(section[id], details) {
+.expertise-page :is(section[id], details),
+.consulting-page section[id] {
   scroll-margin-top: 7rem;
 }
 .expertise-section {
@@ -405,4 +406,18 @@ a.service-card:hover {
   .case-workflow ol {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.founder-guide > p {
+  max-width: var(--measure-read);
+  line-height: 1.75;
+}
+.founder-guide h3 {
+  margin-top: 1.75rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.founder-guide li::marker {
+  color: var(--color-accent);
+  font-weight: 600;
 }

@@ -51,6 +51,11 @@ export default function Footer() {
                       </li>
                     ) : null;
                   })}
+                  {group.title === 'Explore' && (
+                    <li>
+                      <Link href="/writing/#reading-list">Reading list</Link>
+                    </li>
+                  )}
                   {group.title === 'More' && (
                     <li>
                       <a href="/feed.xml">RSS feed</a>

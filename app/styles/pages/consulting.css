@@ -250,7 +250,8 @@ a.service-card:hover {
   padding-block: 0.5rem;
 }
 .expertise-page :is(section[id], details),
-.consulting-page section[id] {
+.consulting-page section[id],
+.writing-page :is(#reading-list, #reading-list section[id]) {
   scroll-margin-top: 7rem;
 }
 .expertise-section {

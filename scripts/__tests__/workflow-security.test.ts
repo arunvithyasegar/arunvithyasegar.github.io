@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { parseFrontmatter } from '../../src/lib/frontmatter.mjs';
 
 interface Step {
+  id?: string;
+  if?: string;
   uses?: string;
   run?: string;
   with?: Record<string, unknown>;
@@ -70,6 +72,29 @@ describe.each(workflows)('$name credential boundaries', ({ workflow }) => {
         );
       }
     }
+  });
+
+  it('installs dependencies when a consumer cache is unavailable', () => {
+    for (const id of ['code-quality', 'test']) {
+      const steps = workflow.jobs[id].steps ?? [];
+      const cacheIndex = steps.findIndex(
+        (step) => step.id === 'cache-node-modules',
+      );
+      expect(cacheIndex).toBeGreaterThanOrEqual(0);
+      expect(steps[cacheIndex].uses).toMatch(/^actions\/cache\/restore@/);
+      expect(steps[cacheIndex + 1]).toMatchObject({
+        if: "steps.cache-node-modules.outputs.cache-hit != 'true'",
+        run: 'npm ci',
+      });
+    }
+  });
+
+  it('checks production smoke assertions offline before publishing', () => {
+    expect(
+      workflow.jobs.build.steps?.some(
+        (step) => step.run === 'node scripts/verify-live.mjs --export-only',
+      ),
+    ).toBe(true);
   });
 
   it('configures the existing Pages site without enabling or changing it', () => {

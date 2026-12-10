@@ -21,7 +21,7 @@ describe('createHeadingId', () => {
     ).filter((title) => title !== 'Intro');
 
     expect(createUniqueHeadingIds(titles).join(' ')).toBe(
-      'some-history public-work-and-writing how-i-work selected-work career-interests professional-links',
+      'some-history public-work-and-writing how-i-work selected-work areas-of-interest professional-links',
     );
   });
 });

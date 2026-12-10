@@ -105,7 +105,7 @@ const sectionVariants: Record<string, string> = {
   'Public work and writing': 'about-section--compact',
   'How I work': 'about-section--compact',
   'Selected work': 'about-section--compact',
-  'Career interests': 'about-section--compact',
+  'Areas of interest': 'about-section--compact',
   'Professional links': 'about-section--compact',
   'Outside the brief': 'about-section--compact',
   'Travel / geography': LOG_VARIANT,

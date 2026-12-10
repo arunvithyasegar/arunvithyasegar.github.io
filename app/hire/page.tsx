@@ -12,7 +12,7 @@ import {
 import profile from '@/data/profile.json';
 import { createPageMetadata } from '@/lib/metadata';
 export const metadata = createPageMetadata({
-  title: 'Professional profile for employers',
+  title: 'Professional profile',
   description:
     'Business analysis, market intelligence, startup evaluation and programme operations for investment and enterprise development organisations in Tamil Nadu.',
   path: '/hire/',
@@ -21,7 +21,7 @@ export default function Page() {
   return (
     <PageWrapper>
       <div className="consulting-page">
-        <h1 className="page-title">For employers</h1>
+        <h1 className="page-title">Professional profile</h1>
         <p className="page-subtitle">
           Incubation Operations | Startup Analytics | Digital Process Design
         </p>
@@ -77,13 +77,9 @@ export default function Page() {
           ))}
         </section>
         <section className="consulting-section">
-          <h2>Career interests</h2>
+          <h2>Areas of interest</h2>
           <p>{careerInterests}</p>
           <p>{regionalInterest}</p>
-          <p>
-            I am interested in contributing to investment, innovation and
-            enterprise development organisations such as Guidance Tamil Nadu.
-          </p>
         </section>
 
         <p>

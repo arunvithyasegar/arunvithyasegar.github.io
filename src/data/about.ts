@@ -45,13 +45,14 @@ My current focus is startup pipeline analytics, evaluation workflows and impact 
 
 Only non-confidential descriptions and public data projects are shared on this site. Internal records, founder details and committee materials are not published.
 
-# Career interests
+# Areas of interest
 
+<span id="career-interests"></span>
 <span id="what-i-can-help-with"></span>
 
-I am interested in opportunities in business intelligence, market and sector research, investment facilitation, project monitoring and startup ecosystem development.
+My professional interests span business intelligence, market and sector research, investment facilitation, project monitoring and startup ecosystem development.
 
-I am particularly interested in work that connects evidence, industry needs and enterprise growth in Tamil Nadu.
+My regional focus connects evidence, industry needs and enterprise growth in Tamil Nadu.
 
 # Professional links
 

@@ -51,7 +51,7 @@ export default function Hero() {
         </p>
         <p className="p-hero-note">
           <Link href="/hire/">
-            For employers: experience, evidence and contact
+            Professional profile: experience, evidence and contact
           </Link>
         </p>
       </div>

@@ -131,11 +131,7 @@ export default function ProjectsPage() {
           </ul>
         </section>
         <section className="work-contact" aria-labelledby="work-contact-title">
-          <h2 id="work-contact-title">Explore a role or collaboration</h2>
-          <p>
-            Open to roles and collaborations in venture operations, startup
-            evaluation and ecosystem analytics.
-          </p>
+          <h2 id="work-contact-title">Continue the conversation</h2>
           <p>
             Interested in venture operations, startup evaluation, data systems
             or ecosystem research?

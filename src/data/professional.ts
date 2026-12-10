@@ -109,8 +109,8 @@ export const professionalSkills = [
   },
 ];
 export const careerInterests =
-  'I am interested in opportunities in business intelligence, market and sector research, investment facilitation, project monitoring and startup ecosystem development.';
+  'My professional interests span business intelligence, market and sector research, investment facilitation, project monitoring and startup ecosystem development.';
 export const regionalInterest =
-  'I am particularly interested in work that connects evidence, industry needs and enterprise growth in Tamil Nadu.';
+  'My regional focus connects evidence, industry needs and enterprise growth in Tamil Nadu.';
 export const contactInvitation =
-  'I’m happy to discuss a role, research question or collaboration in analytics, incubation operations or enterprise development. Share the context and what you would like to explore.';
+  'For conversations about analytics, incubation operations or enterprise development, get in touch. Share the context and what you would like to explore.';

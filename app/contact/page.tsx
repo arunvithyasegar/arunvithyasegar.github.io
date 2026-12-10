@@ -7,7 +7,7 @@ import { createPageMetadata } from '@/lib/metadata';
 export const metadata = createPageMetadata({
   title: 'Contact',
   description:
-    'Connect with Arun V. about opportunities in analytics, research, programme operations and enterprise development.',
+    'Connect with Arun V. about analytics, research, programme operations and enterprise development.',
   path: '/contact/',
 });
 export default function Page() {

@@ -35,7 +35,7 @@ export default function FeaturedStories() {
       </div>
       <p className="p-help-more">
         <Link href="/case-studies/">Explore all case studies</Link> ·{' '}
-        <Link href="/hire/">For employers</Link>
+        <Link href="/hire/">Professional profile</Link>
       </p>
     </section>
   );

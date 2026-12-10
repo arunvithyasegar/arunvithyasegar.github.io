@@ -103,7 +103,7 @@ export default function HomePage() {
         </p>
         <p>
           <Link href="/about/">More about my background</Link> ·{' '}
-          <Link href="/hire/">Professional profile for employers</Link>
+          <Link href="/hire/">Professional profile</Link>
         </p>
       </IrisScroll>
       <section

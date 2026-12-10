@@ -14,7 +14,7 @@ const routes: Route[] = [
   { label: 'Resume', path: '/resume' },
   { label: 'Contact', path: '/contact' },
   { label: 'Case studies', path: '/case-studies', primary: false },
-  { label: 'For employers', path: '/hire', primary: false },
+  { label: 'Professional profile', path: '/hire', primary: false },
   { label: 'Speaking', path: '/speaking', primary: false },
   { label: 'Startup ecosystem', path: '/startup-ecosystem', primary: false },
   { label: 'Stats', path: '/stats', primary: false },

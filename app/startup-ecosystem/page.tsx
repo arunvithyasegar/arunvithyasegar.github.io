@@ -162,7 +162,7 @@ export default function Page() {
           </p>
         </section>
         <section className="consulting-section">
-          <h2>Career interests in Tamil Nadu</h2>
+          <h2>Regional focus and interests</h2>
           <p>{careerInterests}</p>
           <p>{regionalInterest}</p>
           <Link href="/resume/">View my experience →</Link>

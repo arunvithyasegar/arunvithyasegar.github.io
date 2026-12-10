@@ -1,0 +1,29 @@
+# Workflow audit — 10 December 2026
+
+Scope: `.github/workflows/node.js.yml`, dependency caching, permissions, artifact deployment, Cloudflare static configuration and `scripts/verify-live.mjs`. Live evidence: GitHub Actions run [48486514388](https://github.com/arunvithyasegar/arunvithyasegar.github.io/actions/runs/48486514388), commit `10135865c0fa186852d961bd85b6c3576db9b71c`.
+
+## Findings and changes
+
+| Priority | Finding                                                                                                                                                                                                                           | Outcome                                                                                                                                                                                                                                                                                                                                                  |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| High     | Production verification returned HTTP 403 on `/` in all six attempts. Build, test and GitHub Pages deployment succeeded. The old log did not identify the responding service.                                                     | Unresolved external access issue. Added final response URL and selected `server`, `content-type`, `cf-ray` and `cf-mitigated` diagnostics, without dumping cookies or bodies. The check still fails on a 403; it is not suppressed.                                                                                                                      |
+| Moderate | The production probe expected `Monthly dataset`, but Selected Work now renders `Monthly Research Notes`. This would fail after network access was restored. Contact verification also depended on wording that has since changed. | Replaced these copy-dependent checks with existing section/class markers. Run the same smoke assertions against the static export in every build leg, before artifact upload.                                                                                                                                                                            |
+| Moderate | Code Quality and Test assumed a shared `node_modules` cache always existed after Install. A missing or evicted cache would leave dependencies unavailable.                                                                        | Added explicit `npm ci` fallbacks after cache misses. Consumer jobs now use the restore-only action rather than saving dependency caches themselves.                                                                                                                                                                                                     |
+| Moderate | Cloudflare Workers Builds is a separate deployment path from GitHub Pages. The Actions `ci-success` gate controls Pages, not the external Cloudflare build.                                                                       | Architecture observation, unchanged. Both target the same static-export code, but Cloudflare rebuilds independently; they do not publish the same validated artifact. Choosing one production deployment authority and gating it on CI would simplify this. No Cloudflare account settings were available to verify or change its trigger/build command. |
+| Low      | A successful smoke check confirms expected content and routing, but does not prove that the custom domain serves the exact triggering commit.                                                                                     | Unchanged limitation. A deployment revision marker could make that explicit in a future deployment design.                                                                                                                                                                                                                                               |
+
+## Controls that are working
+
+- External Actions are pinned to full commit SHAs; checkout credentials are removed.
+- Application build/test jobs have read permissions. Pages write and OIDC permissions are confined to artifact-only deployment.
+- Main deployments are serialized; PR runs can supersede stale PR runs.
+- Pages consumes the Linux/Node 26 artifact only after the complete CI graph passes.
+- Artifact names include run and attempt IDs, with discovery polling before Pages deployment.
+- Four platform/Node build legs validate static output, metadata, internal links and size limits. The deployed Linux leg also validates Wrangler configuration without credentials.
+- Static export, trailing-slash handling and real 404 handling remain configured; no server migration or dependency change is needed.
+
+## Validation
+
+Targeted tests cover workflow credential boundaries, cache-miss recovery, the pre-publication smoke gate, current page markers, invalid downloads, soft 404 rejection and safe failure diagnostics. The offline mode exercises actual exported HTML, downloads, canonical URLs and sitemap entries without relying on external access.
+
+The external HTTP 403 requires a fresh diagnostic run and, if the headers identify the hosting edge, account-side request/security logs. Do not infer a specific WAF rule from status alone, disable security globally, or mark failed production verification as successful.

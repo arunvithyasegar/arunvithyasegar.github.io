@@ -1,18 +1,22 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
+import { pathToFileURL } from 'node:url';
 import { canonicalValues } from './lib/html.mjs';
 import { readSiteConfig } from './lib/site.mjs';
 
 const { origin, basePath } = readSiteConfig(process.cwd(), 'verify-live');
 const site = `${origin}${basePath}`;
+const exportOnly = process.argv.includes('--export-only');
 const pages = new Map([
   ['/', 'id="home-headline"'],
   ['/services/', 'id="capabilities"'],
   ['/case-studies/', 'Public project examples'],
   ['/hire/', 'Download resume (PDF)'],
-  ['/projects/', 'Monthly dataset'],
+  ['/projects/', 'id="work-contact-title"'],
   ['/writing/', 'Writing'],
-  ['/contact/', 'programme operations or enterprise development'],
+  ['/contact/', 'portfolio-contact'],
 ]);
 const downloads = [
   'arun-vithyasegar-resume.pdf',
@@ -23,6 +27,22 @@ const downloads = [
 ];
 
 async function request(path) {
+  if (exportOnly) {
+    const file = path.endsWith('/') ? `${path}index.html` : path;
+    try {
+      const body = await readFile(join(process.cwd(), 'out', file));
+      return new Response(body, {
+        headers: {
+          'content-type': path.endsWith('/')
+            ? 'text/html'
+            : 'application/octet-stream',
+        },
+      });
+    } catch (error) {
+      if (error.code === 'ENOENT') return new Response('', { status: 404 });
+      throw error;
+    }
+  }
   const url = new URL(`${site}${path}`);
   // Avoid a stale CDN response while checking a just-completed deployment.
   url.searchParams.set('deployment-check', process.env.GITHUB_SHA || 'manual');
@@ -32,20 +52,33 @@ async function request(path) {
   });
 }
 
-async function checkLive() {
+export function assertSuccessfulResponse(response, path) {
+  const diagnostics = ['server', 'content-type', 'cf-ray', 'cf-mitigated']
+    .map((name) => [name, response.headers.get(name)])
+    .filter(([, value]) => value)
+    .map(([name, value]) => `${name}=${value}`)
+    .join(', ');
+  assert.equal(
+    response.status,
+    200,
+    `${path}: HTTP ${response.status}; final URL=${response.url || 'local export'}; ${diagnostics}`,
+  );
+}
+
+export async function checkLive(fetchPath = request, log = console.log) {
   for (const [path, expected] of pages) {
-    const response = await request(path);
-    assert.equal(response.status, 200, `${path}: HTTP ${response.status}`);
+    const response = await fetchPath(path);
+    assertSuccessfulResponse(response, path);
     assert.match(response.headers.get('content-type') || '', /text\/html/i);
     const html = await response.text();
     assert.ok(html.includes(expected), `${path}: expected content missing`);
     assert.ok(html.includes('Skip to content'), `${path}: skip link missing`);
     assert.deepEqual(canonicalValues(html), [`${site}${path}`]);
-    console.log(`PASS ${path}`);
+    log(`PASS ${path}`);
   }
   for (const name of downloads) {
-    const response = await request(`/downloads/${name}`);
-    assert.equal(response.status, 200, `${name}: HTTP ${response.status}`);
+    const response = await fetchPath(`/downloads/${name}`);
+    assertSuccessfulResponse(response, name);
     const body = await response.text();
     assert.ok(
       name.endsWith('.pdf')
@@ -56,10 +89,10 @@ async function checkLive() {
             body.startsWith('customer_segment,'),
       `${name}: unexpected file contents`,
     );
-    console.log(`PASS /downloads/${name}`);
+    log(`PASS /downloads/${name}`);
   }
-  const sitemap = await request('/sitemap.xml');
-  assert.equal(sitemap.status, 200);
+  const sitemap = await fetchPath('/sitemap.xml');
+  assertSuccessfulResponse(sitemap, '/sitemap.xml');
   const xml = await sitemap.text();
   for (const path of [
     '/hire/',
@@ -69,20 +102,35 @@ async function checkLive() {
     assert.ok(xml.includes(`${site}${path}`), `Sitemap is missing ${path}`);
   }
   assert.equal(
-    (await request('/__deployment-check-missing-page__/')).status,
+    (await fetchPath('/__deployment-check-missing-page__/')).status,
     404,
   );
-  console.log('PASS sitemap and real HTTP 404');
+  log('PASS sitemap and missing-page status');
 }
 
-for (let attempt = 1; attempt <= 6; attempt += 1) {
-  try {
-    await checkLive();
-    console.log(`verify-live: ${site} passed all live checks`);
-    break;
-  } catch (error) {
-    console.error(`Attempt ${attempt}/6: ${error.message}`);
-    if (attempt === 6) process.exit(1);
-    await setTimeout(10000);
+async function main() {
+  const attempts = exportOnly ? 1 : 6;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      await checkLive();
+      console.log(
+        `verify-live: ${site} passed ${exportOnly ? 'offline export' : 'live'} checks`,
+      );
+      return;
+    } catch (error) {
+      console.error(`Attempt ${attempt}/${attempts}: ${error.message}`);
+      if (attempt === attempts) {
+        process.exitCode = 1;
+        return;
+      }
+      await setTimeout(10000);
+    }
   }
+}
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  await main();
 }

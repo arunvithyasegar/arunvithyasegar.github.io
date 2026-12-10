@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import PublicationLink from '@/components/Writing/PublicationLink';
+import { readingGroups } from '@/data/reading';
 import { createPageMetadata } from '@/lib/metadata';
 import {
   blogNode,
@@ -130,6 +131,10 @@ export default function WritingPage() {
           </a>
         </header>
 
+        <p className="page-prose">
+          My writing and a personal reading shortlist on businesses, markets and
+          decisions. <a href="#reading-list">Explore my reading list →</a>
+        </p>
         {sections
           .filter(({ items }) => items.length > 0)
           .map(({ id, label, items }) => (
@@ -148,6 +153,69 @@ export default function WritingPage() {
               </ol>
             </section>
           ))}
+        <section
+          id="reading-list"
+          className="consulting-section founder-guide"
+          aria-labelledby="reading-list-title"
+        >
+          <p className="eyebrow">Books to explore</p>
+          <h2 id="reading-list-title">My reading list</h2>
+          <p>
+            A shortlist for exploring business quality, capital allocation,
+            uncertainty and market behaviour alongside my work in startup
+            analytics and incubation. Selected for reading; completion status is
+            not tracked here.
+          </p>
+          <nav className="expertise-jumps" aria-label="Reading list topics">
+            {readingGroups.map((group) => (
+              <a key={group.id} href={`#${group.id}`}>
+                {group.title}
+              </a>
+            ))}
+          </nav>
+          {readingGroups.map((group) => (
+            <section
+              id={group.id}
+              key={group.id}
+              className="consulting-section"
+            >
+              <h3>{group.title}</h3>
+              <ol className="advisory-list advisory-list--ordered">
+                {group.books.map((book) => (
+                  <li key={book.title}>
+                    <h4>{book.title}</h4>
+                    <p>{book.author}</p>
+                    <p>{book.note}</p>
+                    <p>
+                      <a
+                        href={`https://openlibrary.org/search?q=${encodeURIComponent(`${book.title} ${book.author}`)}`}
+                      >
+                        Find {book.title} on Open Library
+                      </a>
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+          <h3>How I plan to use the list</h3>
+          <p>
+            For each book, I want to capture one useful idea, the assumptions
+            behind it and a question it raises for a real business decision.
+            Historical examples are starting points for inquiry, not rules that
+            transfer unchanged to every startup or market.
+          </p>
+          <h3>Source and attribution</h3>
+          <p>
+            The twelve titles come from The Intellectual Edge’s article “The
+            Goldman Sachs Recommended Reading List”, in the excerpt shared with
+            me on 10 December 2026. The grouping and short notes here are
+            original. I have not verified the historical list against a current
+            Goldman Sachs publication; this is my personal shortlist, without
+            institutional endorsement. Book links open catalogue searches, where
+            editions and availability may vary.
+          </p>
+        </section>
         <PublicationLink />
       </article>
     </PageWrapper>

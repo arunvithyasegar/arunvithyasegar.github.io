@@ -44,6 +44,12 @@ export const evidenceGuide = [
       'An original suggested pathway with practical exercises and an attributed Stanford Launchpad reference based on owner-supplied excerpts. Not a Stanford curriculum summary, affiliation or credential.',
   },
   {
+    title: 'Reading list',
+    href: '/writing/#reading-list',
+    detail:
+      'A personal book shortlist attributed to an owner-supplied Intellectual Edge excerpt, with original notes. Inclusion does not mean completed reading or institutional endorsement.',
+  },
+  {
     title: 'Writing',
     href: '/writing/',
     detail:

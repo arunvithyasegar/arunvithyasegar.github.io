@@ -40,15 +40,6 @@
   outline-offset: 5px;
 }
 
-.premium-home .p-hero {
-  position: relative;
-  padding-block: 36px 28px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px;
-  gap: 32px;
-  align-items: center;
-  isolation: isolate;
-}
 .premium-home .p-overline {
   font-size: 11px;
   letter-spacing: 0.13em;
@@ -64,16 +55,6 @@
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--p-accent);
-}
-.premium-home .p-hero h1 {
-  font-size: clamp(30px, 3.8vw, 44px);
-  line-height: 1.1;
-  max-width: 21ch;
-  margin: 16px 0;
-}
-.premium-home .p-hero h1 em {
-  font-style: normal;
-  color: var(--p-accent);
 }
 .premium-home .p-intro {
   max-width: 48ch;
@@ -433,14 +414,6 @@
   }
 }
 @media (max-width: 720px) {
-  .premium-home .p-hero {
-    grid-template-columns: minmax(0, 1fr) 145px;
-    gap: 24px;
-    padding-block: 28px;
-  }
-  .premium-home .p-hero h1 {
-    font-size: 33px;
-  }
   .premium-home .p-proof {
     grid-template-columns: 1fr 1fr;
   }
@@ -452,14 +425,6 @@
   }
 }
 @media (max-width: 520px) {
-  .premium-home .p-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 25px;
-  }
-  .premium-home .p-hero h1 {
-    font-size: 32px;
-    max-width: 21ch;
-  }
   .premium-home .p-proof {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -653,16 +618,6 @@
   display: none;
 }
 @media (min-width: 900px) {
-  .premium-home .p-hero {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: clamp(48px, 6vw, 96px);
-    padding-block: 64px 56px;
-  }
-  .premium-home .p-hero h1 {
-    font-size: clamp(44px, 4.1vw, 60px);
-    max-width: 18ch;
-    margin-block: 24px;
-  }
   .premium-home .p-intro {
     font-size: 16px;
   }
@@ -720,10 +675,6 @@
 }
 
 /* Concise evidence hierarchy for first-time visitors. */
-.premium-home .p-hero h1 {
-  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
-  max-width: 23ch;
-}
 .premium-home .p-hero .p-intro {
   font-size: 1rem;
   max-width: 49ch;
@@ -852,9 +803,6 @@
     linear-gradient(transparent, black 20%, black 80%, transparent);
   mask-composite: intersect;
 }
-.premium-home .p-hero:has(.p-particle-field) {
-  padding-bottom: 4rem;
-}
 .premium-home .p-motion-toggle {
   position: absolute;
   right: 0;
@@ -885,6 +833,7 @@
   --p-accent: var(--color-landscape-accent);
   --p-onaccent: var(--color-landscape-on-accent);
   position: relative;
+  isolation: isolate;
   width: 100vw;
   margin-inline: calc((100% - 100vw) / 2);
   min-height: clamp(32rem, 70svh, 40rem);

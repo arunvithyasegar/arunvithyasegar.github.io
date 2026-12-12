@@ -31,7 +31,8 @@ export default function Hero() {
         </h1>
         <p className="p-intro p-entrance p-delay-two">
           I help incubation teams track applications, review ventures and plan
-          follow-ups through dashboards, evaluation workflows and impact reports.
+          follow-ups through dashboards, evaluation workflows and impact
+          reports.
         </p>
         <div className="p-actions p-entrance p-delay-three">
           <Link className="p-button p-primary" href="#selected-work">

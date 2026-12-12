@@ -28,16 +28,13 @@ export default function RecentWriting() {
       className="p-section"
       aria-labelledby="home-writing-title"
     >
-      <div className="p-section-head">
-        <div>
-          <p className="p-section-num">02 / Writing</p>
-          <h2 id="home-writing-title">Notes &amp; frameworks</h2>
-        </div>
-        <p>
-          Short, practical notes for founders and operators making decisions
-          with imperfect information.{' '}
-          <Link href="/writing/">All articles →</Link>
-        </p>
+      <div className="section-header">
+        <h2 className="section-heading" id="home-writing-title">
+          Notes &amp; frameworks
+        </h2>
+        <Link className="p-section-action" href="/writing/">
+          All articles <span aria-hidden="true">→</span>
+        </Link>
       </div>
       <div className="p-reading">
         {items.map((item) => {

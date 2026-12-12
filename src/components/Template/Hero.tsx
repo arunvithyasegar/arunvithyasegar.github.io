@@ -23,13 +23,15 @@ export default function Hero() {
       />
       <ParticleField />
       <div className="p-landscape-copy">
-        <p className="p-overline p-entrance">{profile.name} · Chennai, India</p>
+        <p className="p-overline p-entrance">
+          {profile.name} · {profile.currentCity}
+        </p>
         <h1 id="home-headline" className="p-entrance p-delay-one">
-          Find clarity in startup data.
+          Startup data for better decisions.
         </h1>
         <p className="p-intro p-entrance p-delay-two">
-          I turn startup pipeline and programme data into clearer decisions
-          through dashboards, evaluation workflows and impact reporting.
+          I help incubation teams track applications, review ventures and plan
+          follow-ups through dashboards, evaluation workflows and impact reports.
         </p>
         <div className="p-actions p-entrance p-delay-three">
           <Link className="p-button p-primary" href="#selected-work">
@@ -50,9 +52,7 @@ export default function Hero() {
           {profile.employer}
         </p>
         <p className="p-hero-note">
-          <Link href="/hire/">
-            Professional profile: experience, evidence and contact
-          </Link>
+          <Link href="/hire/">View professional profile</Link>
         </p>
       </div>
       <div className="p-landscape-disciplines" aria-label="Focus areas">

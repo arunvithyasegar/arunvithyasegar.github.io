@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { featuredCaseStudies } from '@/data/caseStudies';
+
 export default function FeaturedStories() {
   return (
     <section
@@ -7,36 +8,37 @@ export default function FeaturedStories() {
       className="p-section"
       aria-labelledby="professional-work"
     >
-      <div className="p-section-head">
-        <div>
-          <p className="p-section-num">Professional work</p>
-          <h2 id="professional-work">Three questions I’ve worked through</h2>
-        </div>
-        <p>Owner-confirmed work summaries. Internal records stay private.</p>
+      <div className="section-header">
+        <h2 className="section-heading" id="professional-work">
+          Selected work
+        </h2>
+        <Link className="p-section-action" href="/case-studies/">
+          All case studies <span aria-hidden="true">→</span>
+        </Link>
       </div>
-      <div className="p-story-grid">
+      <div className="p-story-list">
         {featuredCaseStudies.map((study) => (
           <article className="p-story" key={study.slug}>
-            <p className="p-tag">{study.label}</p>
-            <h3>
-              <Link href={`/case-studies/${study.slug}/`}>{study.title}</Link>
-            </h3>
-            <p>{study.summary}</p>
-            <p className="p-story-scope">{study.scope}</p>
-            <p className="p-story-status">{study.status}</p>
             <Link
               className="p-story-link"
               href={`/case-studies/${study.slug}/`}
+              aria-labelledby={`home-story-${study.slug}`}
             >
-              Read the work summary
+              <div className="p-story-meta">
+                <p className="p-tag">{study.label}</p>
+                <p className="p-story-status">{study.status}</p>
+              </div>
+              <div className="p-story-copy">
+                <h3 id={`home-story-${study.slug}`}>{study.title}</h3>
+                <p>{study.summary}</p>
+              </div>
+              <span className="p-story-arrow" aria-hidden="true">
+                →
+              </span>
             </Link>
           </article>
         ))}
       </div>
-      <p className="p-help-more">
-        <Link href="/case-studies/">Explore all case studies</Link> ·{' '}
-        <Link href="/hire/">Professional profile</Link>
-      </p>
     </section>
   );
 }

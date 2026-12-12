@@ -17,17 +17,13 @@ export default function FeaturedWork() {
       className="p-section"
       aria-labelledby="public-work"
     >
-      <div className="p-section-head">
-        <div>
-          <p className="p-section-num">01 / Work</p>
-          <h2 id="public-work">Public data projects</h2>
-        </div>
-        <p>
-          Real questions. Open methods.
-          <br />
-          Something you can explore.{' '}
-          <Link href="/projects/">All projects →</Link>
-        </p>
+      <div className="section-header">
+        <h2 className="section-heading" id="public-work">
+          Public data projects
+        </h2>
+        <Link className="p-section-action" href="/projects/">
+          All projects <span aria-hidden="true">→</span>
+        </Link>
       </div>
       <div className="p-projects">
         {shipped.slice(0, 2).map((project, index) => (

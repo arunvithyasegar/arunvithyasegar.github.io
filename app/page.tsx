@@ -34,7 +34,7 @@ export default function HomePage() {
       <Hero />
       <section
         className="p-proof p-proof-links"
-        aria-label="Selected scope, not performance gains"
+        aria-label="Selected work at a glance"
       >
         {featuredCaseStudies.map((study) => (
           <Link key={study.slug} href={`/case-studies/${study.slug}/`}>
@@ -48,7 +48,7 @@ export default function HomePage() {
       <section className="p-section" aria-labelledby="home-skills">
         <div className="p-section-head">
           <h2 id="home-skills">How I work</h2>
-          <p>A focused toolkit, applied to operational questions.</p>
+          <p>How I structure reviews and reporting for incubation teams.</p>
         </div>
         <div className="p-help">
           <div>

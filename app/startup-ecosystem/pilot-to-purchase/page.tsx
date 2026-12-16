@@ -72,8 +72,8 @@ export default function Page() {
             <dt>Threshold</dt>
             <dd>
               Flag agreed fault types at least 30 minutes earlier than the
-              current process, with no more than two false alarms per week.
-              If too few faults occur, record the result as inconclusive.
+              current process, with no more than two false alarms per week. If
+              too few faults occur, record the result as inconclusive.
             </dd>
             <dt>Budget owner</dt>
             <dd>

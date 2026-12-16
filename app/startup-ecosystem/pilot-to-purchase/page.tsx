@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import PageWrapper from '@/components/Template/PageWrapper';
 import { createPageMetadata } from '@/lib/metadata';
-import styles from './checklist.module.css';
 
 const title = 'The Pilot-to-Purchase Checklist';
 
@@ -38,60 +37,62 @@ const checklist = [
 export default function Page() {
   return (
     <PageWrapper>
-      <article className={styles.sheet}>
-        <header className={styles.intro}>
+      <article className="post-page">
+        <header className="post-header">
           <p className="eyebrow">Founder worksheet · Arun Vithyasegar</p>
-          <h1 className="page-title">{title}</h1>
+          <h1 className="post-title">{title}</h1>
           <p>
             Ask the buyer before kickoff:{' '}
             <strong>If this works, what will you buy?</strong>
           </p>
-          <p className={styles.screenOnly}>
+          <p className="post-description">
             Fill this out together before the trial. Use your browser’s Print
             command for a paper copy or PDF.
           </p>
         </header>
-        <section aria-labelledby="worksheet">
-          <h2 id="worksheet">Agree these four things</h2>
-          <ol className={styles.checklist}>
-            {checklist.map(({ label, prompt }) => (
-              <li key={label}>
-                <h3>{label}</h3>
-                <p>{prompt}</p>
-                <div className={styles.answerLine} aria-hidden="true" />
-              </li>
-            ))}
-          </ol>
-        </section>
-        <section className={styles.example} aria-labelledby="example">
-          <h2 id="example">Example: industrial monitoring</h2>
-          <p>These are illustrative thresholds, not measured results.</p>
-          <dl>
-            <dt>Baseline</dt>
-            <dd>Use existing maintenance logs from one production line.</dd>
-            <dt>Threshold</dt>
-            <dd>
-              Flag agreed fault types at least 30 minutes earlier than the
-              current process, with no more than two false alarms per week. If
-              too few faults occur, record the result as inconclusive.
-            </dd>
-            <dt>Budget owner</dt>
-            <dd>
-              The site operations lead confirms who can approve a paid rollout
-              and what procurement needs.
-            </dd>
-            <dt>Decision date</dt>
-            <dd>
-              Reserve a review after the 30-day pilot to decide on a paid
-              rollout to one more line, a retest, or a stop.
-            </dd>
-          </dl>
-        </section>
-        <p className={styles.screenOnly}>
-          <Link href="/startup-ecosystem/#founder-learning">
-            Back to the founder learning guide
-          </Link>
-        </p>
+        <div className="post-content prose">
+          <section aria-labelledby="worksheet">
+            <h2 id="worksheet">Agree these four things</h2>
+            <ol>
+              {checklist.map(({ label, prompt }) => (
+                <li key={label}>
+                  <h3>{label}</h3>
+                  <p>{prompt}</p>
+                  <hr aria-hidden="true" />
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section aria-labelledby="example">
+            <h2 id="example">Example: industrial monitoring</h2>
+            <p>These are illustrative thresholds, not measured results.</p>
+            <dl>
+              <dt>Baseline</dt>
+              <dd>Use existing maintenance logs from one production line.</dd>
+              <dt>Threshold</dt>
+              <dd>
+                Flag agreed fault types at least 30 minutes earlier than the
+                current process, with no more than two false alarms per week.
+                If too few faults occur, record the result as inconclusive.
+              </dd>
+              <dt>Budget owner</dt>
+              <dd>
+                The site operations lead confirms who can approve a paid
+                rollout and what procurement needs.
+              </dd>
+              <dt>Decision date</dt>
+              <dd>
+                Reserve a review after the 30-day pilot to decide on a paid
+                rollout to one more line, a retest, or a stop.
+              </dd>
+            </dl>
+          </section>
+          <p>
+            <Link href="/startup-ecosystem/#founder-learning">
+              Back to the founder learning guide
+            </Link>
+          </p>
+        </div>
       </article>
     </PageWrapper>
   );

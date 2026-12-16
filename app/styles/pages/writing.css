@@ -308,3 +308,43 @@
     width: min(var(--figure-width, 100%), 100%);
   }
 }
+
+/* The pilot worksheet reuses the site's responsive evidence grid. */
+.pilot-sheet .expertise-evidence {
+  gap: 1.25rem;
+}
+
+.pilot-sheet .expertise-evidence :is(h3, p) {
+  margin-block: 0 0.45rem;
+}
+
+.pilot-sheet .expertise-evidence hr {
+  margin-block: 0.85rem 0.2rem;
+}
+
+.pilot-sheet dt {
+  font-weight: var(--font-weight-semibold);
+}
+
+@media print {
+  .pilot-sheet .post-header {
+    margin-block-end: 0.5rem;
+    padding-block-end: 0.5rem;
+  }
+
+  .pilot-sheet .prose {
+    font-size: 10pt;
+  }
+
+  .pilot-sheet .prose :is(h2, h3, p) {
+    margin-block: 0.35rem;
+  }
+
+  .pilot-sheet .expertise-evidence {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pilot-sheet .pilot-return {
+    display: none;
+  }
+}

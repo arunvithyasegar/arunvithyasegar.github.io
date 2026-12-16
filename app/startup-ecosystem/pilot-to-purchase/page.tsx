@@ -37,7 +37,7 @@ const checklist = [
 export default function Page() {
   return (
     <PageWrapper>
-      <article className="post-page">
+      <article className="post-page pilot-sheet">
         <header className="post-header">
           <p className="eyebrow">Founder worksheet · Arun Vithyasegar</p>
           <h1 className="post-title">{title}</h1>
@@ -53,12 +53,14 @@ export default function Page() {
         <div className="post-content prose">
           <section aria-labelledby="worksheet">
             <h2 id="worksheet">Agree these four things</h2>
-            <ol>
+            <ol className="expertise-evidence advisory-list--ordered">
               {checklist.map(({ label, prompt }) => (
                 <li key={label}>
-                  <h3>{label}</h3>
-                  <p>{prompt}</p>
-                  <hr aria-hidden="true" />
+                  <article>
+                    <h3>{label}</h3>
+                    <p>{prompt}</p>
+                    <hr aria-hidden="true" />
+                  </article>
                 </li>
               ))}
             </ol>
@@ -87,7 +89,7 @@ export default function Page() {
               </dd>
             </dl>
           </section>
-          <p>
+          <p className="pilot-return">
             <Link href="/startup-ecosystem/#founder-learning">
               Back to the founder learning guide
             </Link>

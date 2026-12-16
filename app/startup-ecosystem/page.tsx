@@ -130,6 +130,13 @@ export default function Page() {
               </p>
             </li>
           </ol>
+          <p>
+            Running a B2B trial? Use{' '}
+            <Link href="/startup-ecosystem/pilot-to-purchase/">
+              the printable Pilot-to-Purchase Checklist
+            </Link>
+            .
+          </p>
           <h3>A simple working note</h3>
           <p>
             Use these prompts in your own document: Who is the user? What did I

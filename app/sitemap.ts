@@ -43,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
   const detailPages = [
+    '/perspectives/creator-economics/',
     '/startup-ecosystem/pilot-to-purchase/',
     ...caseStudies.map(({ slug }) => `/case-studies/${slug}/`),
     ...datasets.map(({ slug }) => `/projects/${slug}/`),

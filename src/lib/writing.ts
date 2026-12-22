@@ -45,6 +45,15 @@ export function getWritingItems(): WritingItem[] {
     isExternal: false,
     source: 'On this site',
   }));
+  internal.push({
+    title: 'What is a creator worth?',
+    url: '/perspectives/creator-economics/',
+    date: '2026-12-22',
+    description:
+      'Try the interactive calculator to see how many extra orders a creator campaign needs to break even.',
+    isExternal: false,
+    source: 'On this site',
+  });
   const external: WritingItem[] = externalWriting.map((item) => ({
     ...item,
     isExternal: true,

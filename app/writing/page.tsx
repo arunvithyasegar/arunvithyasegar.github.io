@@ -136,7 +136,9 @@ export default function WritingPage() {
           decisions. <a href="#reading-list">Explore my reading list →</a>
         </p>
         <p className="page-prose">
-          <a href="/perspectives/creator-economics/">What is a creator worth?</a>{' '}
+          <a href="/perspectives/creator-economics/">
+            What is a creator worth?
+          </a>{' '}
           Estimate the first-order return on a creator campaign.
         </p>
         {sections

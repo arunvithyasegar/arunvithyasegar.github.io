@@ -53,6 +53,16 @@ form small{color:var(--lime)}
 button{background:none;border:1px solid;color:white;padding:10px 15px;cursor:pointer}
 footer{border-top:1px solid;flex-wrap:wrap}
 @media(max-width:760px){.hero,article{display:block;padding:32px 0}figure{margin:28px auto 0;max-width:450px}aside{margin-bottom:30px}nav{display:flex;flex-wrap:wrap;gap:12px}aside a{margin:0;text-decoration:underline}body{font-size:17px}header{font-size:14px}h1{font-size:clamp(52px,13vw,88px)}}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:26px;font-size:16px}
+.primary{background:var(--ink);color:var(--lime);padding:12px 18px;text-decoration:none;border-radius:6px;font-weight:bold}
+.primary:hover{background:var(--rust);color:white}
+.track{height:12px;background:#507267;position:relative;margin:22px 0 12px}
+#fill{background:var(--lime);height:100%;width:40%}
+#mark{position:absolute;left:50%;top:-6px;height:24px;border-left:3px solid white}
+#threshold{font-size:16px;margin-bottom:24px}
+#model:target h2{color:var(--rust)}
+#calc{border-radius:10px}
+@media(max-width:480px){.actions{gap:12px;font-size:15px}.row{flex-wrap:wrap;gap:4px}input{min-height:26px}nav a{padding-block:9px}}
 </style>
 </head>
 <body>
@@ -62,7 +72,8 @@ footer{border-top:1px solid;flex-wrap:wrap}
 <div><small>Perspectives &nbsp; / &nbsp; Consumer brands</small>
 <h1>What is a<br>creator <em>worth?</em></h1>
 <p>A discount code can tell you who used it. It can’t tell you who would have bought anyway.</p>
-<small>Arun Vithyasegar &nbsp; · &nbsp; 22 Dec 2026</small></div>
+<small>Arun Vithyasegar &nbsp; · &nbsp; 22 Dec 2026</small>
+<div class="actions"><a class="primary" href="#model">Try the calculator ↓</a><a href="#orders">Read the case ↓</a></div></div>
 <figure>
 <svg viewBox="0 0 500 500" role="img" aria-label="Illustration of 1,000 tracked orders, of which 400 are estimated to be additional.">
 <rect width="500" height="500" fill="#102f29"/>
@@ -86,7 +97,7 @@ footer{border-top:1px solid;flex-wrap:wrap}
 <p>Suppose a controlled test suggests that only 400 of those orders were additional. The same campaign now costs ₹375 for each extra order.</p>
 <blockquote>Would you pay ₹375 to earn ₹300 on the first order?</blockquote>
 <p>That ₹75 gap is a bet on future purchases. Across 400 orders, the brand needs another ₹30,000 in contribution just to recover the campaign cost.</p></section>
-<section id="model"><h2>Set a price for the next campaign</h2>
+<section id="model"><h2>Creator campaign calculator</h2>
 <p>Keep the 1,000 tracked orders fixed. Change the assumptions below to see how much the brand can spend before first-order profit turns negative.</p>
 <form id="calc">
 <label class="row" for="share">Additional share <b id="s">40%</b></label>
@@ -97,9 +108,12 @@ footer{border-top:1px solid;flex-wrap:wrap}
 <input type="range" id="cost" min="0" max="500000" step="5000" value="150000">
 <small>Net first-order contribution</small>
 <output id="net" for="share margin cost">−₹30,000</output>
+<div class="track" aria-hidden="true"><div id="fill"></div><div id="mark"></div></div>
+<div id="threshold" aria-live="polite">40% additional · Break-even at 50%</div>
 <p id="detail">400 additional orders support up to ₹1,20,000 in spend.</p>
 <button type="reset">Reset example</button>
 </form>
+<div class="actions"><a href="#test">How to measure extra orders ↓</a><a href="#decision">Renewal checklist ↓</a></div>
 <p>Start with net revenue after discounts and returns. Subtract product, fulfilment and payment costs. Multiply that contribution by the estimated additional orders, then subtract campaign spend, including production and paid promotion.</p>
 <p>This simplified model assumes unchanged margins on existing demand. If shoppers who would have paid full price use the code, subtract their lost margin too. It also leaves out sales without codes and longer-term brand effects.</p></section>
 <section id="test"><h2>How to estimate the missing number</h2>
@@ -124,6 +138,11 @@ function calculate(){
  el('s').textContent = share + '%';
  el('m').textContent = money(margin);
  el('c').textContent = money(cost);
+ const target = cost === 0 ? 0 : Math.ceil(cost / margin / 10);
+ el('fill').style.width = share + '%';
+ el('mark').hidden = target > 100;
+ el('mark').style.left = Math.min(100,target) + '%';
+ el('threshold').textContent = share + '% additional · ' + (target > 100 ? 'Spend exceeds contribution even at 100%' : 'Minimum whole share to break even: ' + target + '%');
  el('net').textContent = money(limit - cost);
  el('detail').textContent = orders + ' additional orders support up to ' + money(limit) + ' in spend.';
 }

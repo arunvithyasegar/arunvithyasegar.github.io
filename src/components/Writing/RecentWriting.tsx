@@ -4,6 +4,7 @@ import { smartQuotes } from '@/lib/typography';
 import { getWritingItems } from '@/lib/writing';
 
 const topics: Record<string, string> = {
+  '/perspectives/creator-economics/': 'Consumer brands',
   '/writing/a-board-ready-arr-and-kpi-dashboard/': 'Growth & governance',
   '/writing/investment-and-impact-assessment-framework/': 'Investment & impact',
   '/writing/a-pitch-deck-is-a-chain-of-evidence/': 'Investor readiness',
@@ -39,6 +40,7 @@ export default function RecentWriting() {
       <div className="p-reading">
         {items.map((item) => {
           const minutes = readingTimes.get(item.url);
+          const standalone = item.url.startsWith('/perspectives/');
           const content = (
             <>
               <div className="p-note-meta">
@@ -50,7 +52,8 @@ export default function RecentWriting() {
               <h3>{smartQuotes(item.title)}</h3>
               <p>{smartQuotes(item.description)}</p>
               <span className="p-note-link">
-                Read the note <span aria-hidden="true">→</span>
+                {standalone ? 'Explore the model' : 'Read the note'}{' '}
+                <span aria-hidden="true">→</span>
               </span>
             </>
           );
@@ -65,6 +68,10 @@ export default function RecentWriting() {
                 >
                   {content}
                   <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : standalone ? (
+                <a className="p-note-content" href={item.url}>
+                  {content}
                 </a>
               ) : (
                 <Link className="p-note-content" href={item.url}>

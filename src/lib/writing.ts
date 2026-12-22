@@ -52,7 +52,7 @@ export function getWritingItems(): WritingItem[] {
     description:
       'Try the interactive calculator to see how many extra orders a creator campaign needs to break even.',
     isExternal: false,
-    source: 'Interactive calculator',
+    source: 'On this site',
   });
   const external: WritingItem[] = externalWriting.map((item) => ({
     ...item,

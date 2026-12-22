@@ -16,8 +16,8 @@
     "renderer": [
       {
         "name": "next",
-        "version": "16.4.5",
-        "integrity": "sha512-rmdfsWosjTUO+6R0S3KokoIk6Kj0sWDRTe86tZHdqaWH/oXq/udX3/4xb+YQi7aWbyEFoglDU54kaifLCdXbBw=="
+        "version": "16.4.6",
+        "integrity": "sha512-QZJiYhaZLJMo2KpkQGQIwvmd79WVsAWeYIU554a8d7zArS3si/IRy3lBNV/rtYhE70oLwdLYhPAXLPx8HwcwtA=="
       },
       {
         "name": "react",
@@ -31,7 +31,7 @@
       }
     ]
   },
-  "generatorDigest": "703189b6b7c9a1646d8647692eecd43c95d01fb3405dc75d46d0218afbc40170",
+  "generatorDigest": "fc320baab1d134b54869d22f1f66ef1bd704d2feb42f77c81bf36b19300da65a",
   "files": {
     "app/favicon.ico": "99c4e430a3c367baf66a2bc5f30fc66d378b1eef3a01c3c9a757a2713bcb5684",
     "app/icon.png": "77a6fa8380b53bcc778d32f8c522b101fcb852a6cd2e4a83b10b0b27e48c7a9f",

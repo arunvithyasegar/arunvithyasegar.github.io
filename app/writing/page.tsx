@@ -135,6 +135,10 @@ export default function WritingPage() {
           My writing and a personal reading shortlist on businesses, markets and
           decisions. <a href="#reading-list">Explore my reading list →</a>
         </p>
+        <p className="page-prose">
+          <a href="/perspectives/creator-economics/">What is a creator worth?</a>{' '}
+          Estimate the first-order return on a creator campaign.
+        </p>
         {sections
           .filter(({ items }) => items.length > 0)
           .map(({ id, label, items }) => (

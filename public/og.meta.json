@@ -154,6 +154,29 @@
         }
       ],
       "imageDigest": "47e09485bfe6f05c6a3f4baa05852c0ded2d8a3891d3986ab27282a187173fc4"
+    },
+    {
+      "slug": "yc-startup-school-notes",
+      "path": "/og/writing/yc-startup-school-notes.png",
+      "title": "YC Startup School notes",
+      "description": "A founder’s reading guide to 17 Startup School talks and 12 essays and interviews, organised around decisions from the first user conversation to the first hire.",
+      "date": "2022-05-30",
+      "dateLabel": "May 30, 2022",
+      "readout": [
+        {
+          "label": "Words",
+          "value": "421"
+        },
+        {
+          "label": "Unique external links",
+          "value": "33"
+        },
+        {
+          "label": "Reading time",
+          "value": "2 min"
+        }
+      ],
+      "imageDigest": "c05b3de048e2d72214a91cc4a7c0914c548165aae072cc3390b4ace48a55642b"
     }
   ]
 }

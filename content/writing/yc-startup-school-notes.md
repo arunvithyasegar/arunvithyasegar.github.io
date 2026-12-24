@@ -1,8 +1,10 @@
 ---
 title: 'YC Startup School notes'
 date: '2022-05-30'
-description: 'A founder’s reading guide to 17 Startup School talks and 12 essays and interviews, organised around decisions from the first user conversation to the first hire.'
+description: 'Watch 17 YC Startup School lectures, the application guide and the closing session. Explore the notes and 12 readings below.'
 ---
+
+## Reading guide
 
 If you have an idea and a week to test it, where do you start? I’d pair two lessons from Y Combinator’s Startup School. Eric Migicovsky explains how to talk to users. Michael Seibel explains how to decide what belongs in a first release.
 

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import NoteConversion from '@/components/Writing/NoteConversion';
+import StartupSchool from '@/components/Writing/StartupSchool';
 import PostContent from '@/components/Writing/PostContent';
 import ReadingProgress from '@/components/Writing/ReadingProgress';
 import {
@@ -190,6 +191,7 @@ export default async function PostPage({ params }: PageProps) {
           <h1 className="post-title">{smartQuotes(post.title)}</h1>
           <p className="post-description">{smartQuotes(post.description)}</p>
         </header>
+        {post.slug === 'yc-startup-school-notes' && <StartupSchool />}
         <div className="post-content prose">
           <PostContent
             content={post.content}

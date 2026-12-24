@@ -348,3 +348,51 @@
     display: none;
   }
 }
+
+.lectures {
+  margin-block: 2rem;
+}
+.lectures details {
+  border-bottom: var(--rule) solid var(--color-border);
+  padding-block: 0.5rem;
+}
+.lectures summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 0.6rem;
+  color: var(--color-fg-bold);
+}
+.lectures iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+}
+.lectures form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.lectures :is(button, input) {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0.4rem 0.65rem;
+  border: var(--rule) solid var(--color-border);
+  font-variant-numeric: tabular-nums;
+}
+.lectures button {
+  cursor: pointer;
+}
+.lectures .chapter {
+  display: flex;
+  gap: 1rem;
+  border: none;
+  text-align: left;
+  line-height: 1.5;
+}
+.lectures :is(a, button:hover, button[aria-pressed='true']) {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}

@@ -21,3 +21,20 @@ it('loads one video on demand and seeks to chapter and custom times', () => {
     '9NhEBVPlJs4?start=270&',
   );
 });
+
+it('keeps completion across visits and finds topics in chapter titles', () => {
+  const first = render(<StartupSchool />);
+  fireEvent.click(
+    first.container.querySelector('input[type=checkbox]') as HTMLInputElement,
+  );
+  first.unmount();
+  const second = render(<StartupSchool />);
+  expect(screen.getByText('1 of 19 completed')).toBeTruthy();
+  fireEvent.change(screen.getByRole('searchbox'), {
+    target: { value: 'Wufoo' },
+  });
+  expect(second.container.querySelectorAll('details')).toHaveLength(1);
+  fireEvent.click(screen.getByText('Clear search'));
+  expect(second.container.querySelectorAll('details')).toHaveLength(19);
+  localStorage.removeItem('yc-completed-v1');
+});

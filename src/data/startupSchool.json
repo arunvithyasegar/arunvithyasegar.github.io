@@ -1,7 +1,7 @@
 [
   {
     "id": "DOtCl5PU8F0",
-    "title": "1. How to evaluate startup ideas",
+    "title": "How to evaluate startup ideas",
     "chapters": [
       {
         "time": "00:00",
@@ -27,51 +27,69 @@
         "time": "23:20",
         "label": "Example — Wufoo (Kevin Hale's startup)"
       }
-    ]
+    ],
+    "exercise": "Describe the problem, your solution and the insight that makes it plausible. Which assumption would you test first?",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/45f370da1a6a4918997264239ee410a6"
   },
   {
     "id": "9NhEBVPlJs4",
-    "title": "2. How to split equity among co-founders",
-    "chapters": []
+    "title": "How to split equity among co-founders",
+    "chapters": [],
+    "exercise": "Compare the work each founder expects to do over the next four years. Agree on how vesting will work if someone leaves early.",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/634559637d2e4c699a16cee48dfea2f0"
   },
   {
     "id": "1hHMwLxN6EM",
-    "title": "3. How to plan an MVP",
-    "chapters": []
+    "title": "How to plan an MVP",
+    "chapters": [],
+    "exercise": "Pick one task a customer needs to finish. Cross out every feature you could replace with a manual step for the first five users.",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/1433c33b80ce459c9f48717ddd7ee4a1"
   },
   {
     "id": "MT4Ig2uqjTc",
-    "title": "4. How to talk to users",
-    "chapters": []
+    "title": "How to talk to users",
+    "chapters": [],
+    "exercise": "Ask a customer about the last time the problem occurred. Write down the workaround, what it cost and who paid.",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/27634bf4660d4c688a0434646479f588"
   },
   {
     "id": "3xU050kMbHM",
-    "title": "5. How to launch (again and again)",
-    "chapters": []
+    "title": "How to launch (again and again)",
+    "chapters": [],
+    "exercise": "Choose one community that already feels the problem. Draft a launch message and decide what you’ll change for the next audience.",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/9a175017a21948f19cf8ca0330a736e8"
   },
   {
     "id": "jwXlo9gy_k4",
-    "title": "6. Startup Pricing 101",
-    "chapters": []
+    "title": "Startup Pricing 101",
+    "chapters": [],
+    "exercise": "Estimate how much time or money the product saves one customer each month. Try quoting a price in the next sales conversation.",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/2c20416ea4b24bf3af61ef83fa51c662"
   },
   {
     "id": "lL6GdUHIBsM",
-    "title": "7. How to set KPIs and Goals",
-    "chapters": []
+    "title": "How to set KPIs and Goals",
+    "chapters": [],
+    "exercise": "Pick a weekly metric, record its baseline and set a target. Which action could your team take today to change it?",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/7825376b3ce54e23a020e655a2b5865a"
   },
   {
     "id": "6lY9CYIY4pQ",
-    "title": "8. Growth for Startups",
-    "chapters": []
+    "title": "Growth for Startups",
+    "chapters": [],
+    "exercise": "Compare the first four weeks of usage for two customer groups. Who returns without a reminder?",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/27ba6562a04a40edb92a2ed823da83a4"
   },
   {
     "id": "PGqX9fpweyc",
-    "title": "9. How to improve conversion rates",
-    "chapters": []
+    "title": "How to improve conversion rates",
+    "chapters": [],
+    "exercise": "Walk through your sign-up flow on a phone. Find the step where most users leave and test one change.",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/0f653c16d0ac4b5c8207616fafb852f7"
   },
   {
     "id": "9qWZALyGSmg",
-    "title": "10. Modern Startup Financing",
+    "title": "Modern Startup Financing",
     "chapters": [
       {
         "time": "01:33",
@@ -117,51 +135,71 @@
         "time": "15:12",
         "label": "Is modern early stage financing perfected?"
       }
-    ]
+    ],
+    "exercise": "Sketch how an early investment reaches the company and when the investor receives shares.",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/f57bd5c60f9d4a478f6178b50e170474"
   },
   {
     "id": "Dk6JNTDec9I",
-    "title": "11. Understanding SAFEs and Priced Rounds",
-    "chapters": []
+    "title": "Understanding SAFEs and Priced Rounds",
+    "chapters": [],
+    "exercise": "Make a cap table for a sample round. What share would the founders keep after the SAFEs convert and new investors buy shares?",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/b4f2986b0dcf4bc59ba35f7903354f38"
   },
   {
     "id": "30a5yFBd7Fo",
-    "title": "12. How to work together",
-    "chapters": []
+    "title": "How to work together",
+    "chapters": [],
+    "exercise": "Agree on who makes the final call for product, sales and hiring. Schedule a check-in before the next disagreement.",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/4af585dcbe5b471ebc1234f010e59444"
   },
   {
     "id": "XcCmMOWuAF4",
-    "title": "13. How to prioritize your time",
-    "chapters": []
+    "title": "How to prioritize your time",
+    "chapters": [],
+    "exercise": "Review last week’s calendar. Which meeting could you replace with time spent talking to a user?",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/ea10c5ef09b14ae3bc59fc6bf1c8bd71"
   },
   {
     "id": "8pNxKX1SUGE",
-    "title": "14. All about pivoting",
-    "chapters": []
+    "title": "All about pivoting",
+    "chapters": [],
+    "exercise": "Write down the evidence that would make you change direction. Which customer insight would you keep?",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/02404d49feed42b68d71c65c17ec03ca"
   },
   {
     "id": "17XZGUX_9iM",
-    "title": "15. How to pitch your startup",
-    "chapters": []
+    "title": "How to pitch your startup",
+    "chapters": [],
+    "exercise": "Explain the product in one sentence. Ask someone outside the company to repeat back who it helps and how.",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/54aa71c3b8204aeeb780314f8aba2a83"
   },
   {
     "id": "qnNHW6TYv5I",
-    "title": "16. Building culture: Your first 20 employees",
-    "chapters": []
+    "title": "Building culture: Your first 20 employees",
+    "chapters": [],
+    "exercise": "Choose a behaviour you want the first 20 hires to share. What interview question would reveal it?",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/05f8c28c45b349e680243acaf139f856"
   },
   {
     "id": "7HDO1p3VdYg",
-    "title": "17. How to lead",
-    "chapters": []
+    "title": "How to lead",
+    "chapters": [],
+    "exercise": "Ask a teammate to describe this week’s top priority. Compare their answer with yours and clarify any gap.",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/cac5eca993cc4204ac4620dd9d00449e"
   },
   {
     "id": "8yiOcCPvyNE",
     "title": "How to Apply to YC",
-    "chapters": []
+    "chapters": [],
+    "exercise": "Draft the application in plain language. Check that the first paragraph explains what you make and who uses it.",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/eb1f8deb58634855915ac3f311f91e27"
   },
   {
     "id": "s8ER6DIlAvY",
     "title": "Parting advice",
-    "chapters": []
+    "chapters": [],
+    "exercise": "Choose one idea from the course and schedule a test with a real user this week.",
+    "notes": "https://bittersweet-flamingo-12a.notion.site/5673bcf4248641139dfabe5939c417c0"
   }
 ]

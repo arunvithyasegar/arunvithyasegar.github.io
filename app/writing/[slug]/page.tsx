@@ -3,9 +3,9 @@ import { notFound } from 'next/navigation';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import NoteConversion from '@/components/Writing/NoteConversion';
-import StartupSchool from '@/components/Writing/StartupSchool';
 import PostContent from '@/components/Writing/PostContent';
 import ReadingProgress from '@/components/Writing/ReadingProgress';
+import StartupSchool from '@/components/Writing/StartupSchool';
 import {
   type ImageSize,
   readImageSize,

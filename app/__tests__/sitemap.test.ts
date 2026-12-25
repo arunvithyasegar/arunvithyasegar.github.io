@@ -4,6 +4,16 @@ import { SITE_URL } from '@/lib/utils';
 import sitemap from '../sitemap';
 
 describe('sitemap', () => {
+  it('includes the Indian incubator checklist', () => {
+    expect(sitemap().map((entry) => entry.url)).toContain(
+      `${SITE_URL}/startup-ecosystem/india-incubator-checklist/`,
+    );
+  });
+  it('includes the founder resource library', () => {
+    expect(sitemap().map((entry) => entry.url)).toContain(
+      `${SITE_URL}/startup-ecosystem/founder-resources/`,
+    );
+  });
   it('does not invent modification dates for static pages', () => {
     const staticEntries = sitemap().filter(
       (entry) => !entry.url.startsWith(`${SITE_URL}/writing/`),

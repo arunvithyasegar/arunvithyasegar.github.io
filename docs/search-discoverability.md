@@ -105,3 +105,33 @@ The owner also explicitly requested context-menu, text-selection and copy restri
 ## Public agent sources — 3 December 2026
 
 The site now provides `/agents/`, a site-owned `/portfolio.json` format, a concise `/llms.txt` index and `/llms-full.txt` containing public case-study/project summaries and published writing. These resources improve plain-text access and citation context; they are not added as a claimed ranking mechanism. Content is generated from shared sources and carries status, source links and limitations. See `portfolio-audit-2026-12-03.md` for the audit scope and remaining verification limits.
+
+## 25 December 2026: Indian startup ecosystem and indexing
+
+- The canonical profile title and description now connect Arun Vithyasegar
+  (Arun V) with startup incubation and analytics in India, with the existing
+  Chennai employer and public evidence. Person schema identifies the public
+  profile handles, city and verified Kaggle work.
+- A substantive founder guide, `/startup-ecosystem/india-incubator-checklist/`,
+  explains six evaluation questions and links to the official AIM, StartupTN,
+  Anna Incubator and Startup India programme pages. The personal guide does
+  not claim a programme affiliation or ongoing funding round.
+- The exact Google-issued ownership proof file for the canonical HTTPS
+  URL-prefix property is staged to publish. It is not a content page and must
+  remain available for ownership checks. Once live, verify in Search Console,
+  submit the sitemap, and inspect the homepage and incubator guide. Bing
+  Webmaster Tools can import a verified Search Console property. Do not
+  represent this file as proof that Google has verified the property or
+  indexed any page.
+- Public checks on 25 December returned HTTP 200 for the apex homepage, robots
+  and sitemap; the www hostname returned HTTP 522. The apex remains canonical.
+  The www hostname and any redirects should be reviewed by the domain owner
+  before changes to DNS or hosting. Existing source code does not promise
+  ranking or index coverage.
+
+For participating search engines, a root-level IndexNow ownership file is also
+staged. When the updated canonical URLs and that file are live, send one
+batch notification for genuinely added or changed pages using the
+[IndexNow protocol](https://www.indexnow.org/documentation). Keep the key
+file public as required by that protocol. An accepted notification is not an
+indexing or ranking guarantee. Do not repeatedly submit unchanged URLs.

@@ -194,3 +194,8 @@ export const founderTopics = [
     ],
   },
 ];
+
+export const founderNoteCount = founderTopics.reduce(
+  (total, topic) => total + topic.notes.length,
+  0,
+);

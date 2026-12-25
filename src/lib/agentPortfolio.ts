@@ -3,6 +3,7 @@ import { advisoryAreas } from '@/data/advisory';
 import { caseStudies } from '@/data/caseStudies';
 import contact, { DISCORD_HANDLE } from '@/data/contact';
 import { datasets } from '@/data/datasets';
+import { founderNoteCount, founderTopics } from '@/data/founder-resources';
 import { professionalSummary } from '@/data/professional';
 import profile from '@/data/profile.json';
 import work from '@/data/resume/work';
@@ -42,6 +43,17 @@ export const evidenceGuide = [
     href: '/startup-ecosystem/#founder-learning',
     detail:
       'An original suggested pathway with practical exercises and an attributed Stanford Launchpad reference based on owner-supplied excerpts. Not a Stanford curriculum summary, affiliation or credential.',
+  },
+  {
+    title: 'Founder resource library',
+    href: '/startup-ecosystem/founder-resources/',
+    detail: `${founderNoteCount} linked YC Startup School notes across ${founderTopics.length} strategy topics, an attributed Stanford lecture playlist and original practical exercises. Independent collection, not an official curriculum or credential.`,
+  },
+  {
+    title: 'India incubator checklist',
+    href: '/startup-ecosystem/india-incubator-checklist/',
+    detail:
+      'A practical comparison checklist for Indian founders, including programme terms, resources, eligibility and milestones. Verify details with the original operator.',
   },
   {
     title: 'Reading list',

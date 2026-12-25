@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
@@ -42,7 +43,10 @@ export default async function Page({ params }: Props) {
           ]),
         ]}
       />
-      <article className="consulting-page">
+      <article className="consulting-page case-reading">
+        <Link className="case-back" href="/projects/#projects-selected">
+          ← Data and research projects
+        </Link>
         <p className="eyebrow">
           Public analytical project · saved notebook evidence
         </p>
@@ -66,6 +70,16 @@ export default async function Page({ params }: Props) {
         <a href={item.dashboard}>Open dashboard</a>
         <h2>Data freshness</h2>
         <p>{item.updated}</p>
+        <nav className="case-next" aria-label="Continue exploring">
+          <p className="eyebrow">Explore another project</p>
+          {datasets
+            .filter((entry) => entry.slug !== item.slug)
+            .map((entry) => (
+              <Link key={entry.slug} href={`/projects/${entry.slug}/`}>
+                {entry.title} <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+        </nav>
       </article>
     </PageWrapper>
   );

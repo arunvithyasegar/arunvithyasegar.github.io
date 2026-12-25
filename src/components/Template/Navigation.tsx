@@ -31,7 +31,10 @@ export default function Navigation() {
         {routes
           .filter((l) => !l.index && l.primary !== false)
           .map((l) => {
-            const active = isActiveRoute(pathname, l.path);
+            const active =
+              isActiveRoute(pathname, l.path) ||
+              (l.path === '/projects' &&
+                isActiveRoute(pathname, '/case-studies'));
 
             return (
               <Link

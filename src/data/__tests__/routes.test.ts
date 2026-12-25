@@ -29,9 +29,10 @@ describe('routes', () => {
         .map((route) => route.path);
 
     expect(paths(true).join(' ')).toBe(
-      '/projects /about /services /writing /resume /contact',
+      '/projects /writing /about /resume /contact',
     );
     expect(paths(false)).toEqual([
+      '/services',
       '/case-studies',
       '/hire',
       '/speaking',

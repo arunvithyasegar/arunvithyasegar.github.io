@@ -98,51 +98,52 @@ export default function ResearchProjects() {
                   </figcaption>
                 </figure>
               )}
-              <dl>
-                <dt>Research question</dt>
-                <dd>{project.question ?? note.question}</dd>
-                <dt>Data source</dt>
-                <dd>{dataset?.source ?? note.source}</dd>
-                <dt>Method</dt>
-                <dd>{dataset?.method ?? note.method}</dd>
-                <dt>Key finding / output</dt>
-                <dd>{dataset?.findings ?? note.finding}</dd>
-                <dt>Limitations</dt>
-                <dd>{dataset?.limitations ?? note.limitations}</dd>
-                <dt>Tools</dt>
-                <dd>{project.tech?.join(' · ')}</dd>
-                <dt>Evidence</dt>
-                <dd>
-                  {dataset ? (
-                    <>
-                      <Link href={`/projects/${dataset.slug}/`}>
-                        Methodology and source notes
-                      </Link>
-                      <div className="research-links">
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          GitHub repository
-                          <span className="work-link-note"> (new tab)</span>
-                        </a>
-                        <a
-                          href={project.dashboard}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Dashboard demo
-                          <span className="work-link-note"> (new tab)</span>
-                        </a>
-                      </div>
-                      <p>{dataset.updated}</p>
-                    </>
-                  ) : (
-                    'Public artefact not published. The method above is a descriptive summary, not independent evidence of model performance or deployment.'
-                  )}
-                </dd>
-              </dl>
+              {dataset && (
+                <div className="research-links">
+                  <Link href={`/projects/${dataset.slug}/`}>
+                    Methodology and source notes →
+                  </Link>
+                  <a
+                    href={project.dashboard}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Dashboard demo ↗
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Source code ↗
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+              )}
+              <details className="work-detail">
+                <summary>Question, findings and limitations</summary>
+                <dl>
+                  <dt>Research question</dt>
+                  <dd>{project.question ?? note.question}</dd>
+                  <dt>Data source</dt>
+                  <dd>{dataset?.source ?? note.source}</dd>
+                  <dt>Method</dt>
+                  <dd>{dataset?.method ?? note.method}</dd>
+                  <dt>Key finding / output</dt>
+                  <dd>{dataset?.findings ?? note.finding}</dd>
+                  <dt>Limitations</dt>
+                  <dd>{dataset?.limitations ?? note.limitations}</dd>
+                  <dt>Tools</dt>
+                  <dd>{project.tech?.join(' · ')}</dd>
+                  <dt>Evidence</dt>
+                  <dd>
+                    {dataset
+                      ? dataset.updated
+                      : 'Public artefact not published. The method above is a descriptive summary, not independent evidence of model performance or deployment.'}
+                  </dd>
+                </dl>
+              </details>
             </article>
           );
         })}

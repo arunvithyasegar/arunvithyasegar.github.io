@@ -2,23 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import FeaturedStories from '@/components/Home/FeaturedStories';
 import FeaturedWork from '@/components/Home/FeaturedWork';
-import SectionRail from '@/components/Home/SectionRail';
 import { SchemaGraph } from '@/components/Schema';
 import Hero from '@/components/Template/Hero';
 import PageWrapper from '@/components/Template/PageWrapper';
-import IrisScroll from '@/components/ui/iris-scroll';
 import RecentWriting from '@/components/Writing/RecentWriting';
-import { featuredCaseStudies } from '@/data/caseStudies';
 import contact from '@/data/contact';
 import { contactInvitation } from '@/data/professional';
 import profile from '@/data/profile.json';
 import { HOME_URL, profilePageNode } from '@/lib/schema';
-import {
-  AUTHOR_NAME,
-  SITE_DESCRIPTION,
-  SITE_IMAGE_PATH,
-  SITE_URL,
-} from '@/lib/utils';
+import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/utils';
 export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/` },
@@ -30,89 +22,56 @@ export default function HomePage() {
       <SchemaGraph
         nodes={[profilePageNode({ url: HOME_URL, name: AUTHOR_NAME })]}
       />
-      <SectionRail />
       <Hero />
-      <section
-        className="p-proof p-proof-links"
-        aria-label="Selected work at a glance"
-      >
-        {featuredCaseStudies.map((study) => (
-          <Link key={study.slug} href={`/case-studies/${study.slug}/`}>
-            <strong>{study.scope}</strong>
-            <span>{study.label}</span>
-          </Link>
-        ))}
-      </section>
+      <nav className="p-explore" aria-label="Explore the portfolio">
+        <span>Find what interests you</span>
+        <a href="#selected-work">
+          Case studies <span aria-hidden="true">↓</span>
+        </a>
+        <a href="#public-projects">
+          Data projects <span aria-hidden="true">↓</span>
+        </a>
+        <a href="#latest-writing">
+          Writing <span aria-hidden="true">↓</span>
+        </a>
+        <Link href="/startup-ecosystem/">
+          Startup resources <span aria-hidden="true">→</span>
+        </Link>
+      </nav>
       <FeaturedStories />
       <FeaturedWork />
-      <section className="p-section" aria-labelledby="home-skills">
-        <div className="p-section-head">
-          <h2 id="home-skills">How I work</h2>
-          <p>How I structure reviews and reporting for incubation teams.</p>
-        </div>
-        <div className="p-help">
-          <div>
-            <h3>Make the pipeline legible</h3>
-            <p>
-              Agree on stages, owners and follow-ups before building a tracker
-              or dashboard.
-            </p>
-            <p className="p-tag">Excel · Power BI · Process mapping</p>
-          </div>
-          <div>
-            <h3>Check the evidence</h3>
-            <p>
-              Validate company records, reporting periods and metric definitions
-              before interpreting a trend.
-            </p>
-            <p className="p-tag">Python · SQL · Research</p>
-          </div>
-          <div>
-            <h3>Design the next review</h3>
-            <p>
-              Separate confirmed progress, potential opportunities and missing
-              information in reports and review notes.
-            </p>
-            <p className="p-tag">Evaluation · Impact reporting · NIRF</p>
-          </div>
-        </div>
-        <p className="p-help-more">
-          <Link href="/services/">Explore my expertise</Link> ·{' '}
-          <Link href="/resume/#skills">Full skills and supporting tools</Link>
-        </p>
-      </section>
       <RecentWriting />
-      <IrisScroll
-        text="Sector grounding, analytical thinking."
-        at={2}
-        labelId="home-about"
-        length={0.65}
-        image={{
-          src: SITE_IMAGE_PATH,
-          alt: AUTHOR_NAME,
-          fit: 'contain',
-          position: 'right center',
-        }}
-      >
-        <h3>Grounded in sectors. Focused on decisions.</h3>
-        <p>
-          Based in Chennai, I bring an agriculture education and experience
-          across supply chains, health technology and incubation. I’m interested
-          in work that connects evidence, industry needs and enterprise growth
-          in Tamil Nadu.
-        </p>
-        <p>
-          <Link href="/about/">More about my background</Link> ·{' '}
-          <Link href="/hire/">Professional profile</Link>
-        </p>
-      </IrisScroll>
+      <section className="p-section p-background" aria-labelledby="home-about">
+        <div>
+          <p className="p-overline">A little about me</p>
+          <h2 id="home-about">From agriculture to startup ecosystems.</h2>
+        </div>
+        <div className="p-background-copy">
+          <p>
+            Based in Chennai, I bring an agriculture education and experience
+            across supply chains, health technology and incubation. I enjoy
+            connecting sector knowledge, analysis and operational practice.
+          </p>
+          <div className="p-background-links">
+            <Link href="/about/">
+              My background <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/services/">
+              How I work <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/resume/">
+              Full resume <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
       <section
         id="conversation"
         className="p-contact"
         aria-labelledby="home-contact"
       >
         <div>
-          <h2 id="home-contact">Let’s connect</h2>
+          <h2 id="home-contact">Let’s talk</h2>
           <p>{contactInvitation}</p>
         </div>
         <div className="p-contact-actions">
@@ -130,9 +89,7 @@ export default function HomePage() {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
-          <a className="p-contact-email" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
+          <p className="p-contact-email">{profile.email}</p>
         </div>
       </section>
     </PageWrapper>

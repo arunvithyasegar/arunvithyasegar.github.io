@@ -8,11 +8,11 @@ export interface Route {
 const routes: Route[] = [
   { index: true, label: AUTHOR_NAME, path: '/' },
   { label: 'Work', path: '/projects' },
-  { label: 'About', path: '/about' },
-  { label: 'Expertise', path: '/services' },
   { label: 'Writing', path: '/writing' },
+  { label: 'About', path: '/about' },
   { label: 'Resume', path: '/resume' },
   { label: 'Contact', path: '/contact' },
+  { label: 'Expertise', path: '/services', primary: false },
   { label: 'Case studies', path: '/case-studies', primary: false },
   { label: 'Professional profile', path: '/hire', primary: false },
   { label: 'Speaking', path: '/speaking', primary: false },

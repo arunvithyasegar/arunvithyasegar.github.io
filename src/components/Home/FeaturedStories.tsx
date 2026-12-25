@@ -16,8 +16,12 @@ export default function FeaturedStories() {
           All case studies <span aria-hidden="true">→</span>
         </Link>
       </div>
+      <p className="p-section-intro">
+        Three examples of how I organise evidence, improve processes and support
+        decisions.
+      </p>
       <div className="p-story-list">
-        {featuredCaseStudies.map((study) => (
+        {featuredCaseStudies.map((study, index) => (
           <article className="p-story" key={study.slug}>
             <Link
               className="p-story-link"
@@ -25,16 +29,32 @@ export default function FeaturedStories() {
               aria-labelledby={`home-story-${study.slug}`}
             >
               <div className="p-story-meta">
-                <p className="p-tag">{study.label}</p>
-                <p className="p-story-status">{study.status}</p>
+                <span className="p-tag">{study.label}</span>
+                <span className="p-story-index" aria-hidden="true">
+                  0{index + 1}
+                </span>
               </div>
               <div className="p-story-copy">
+                <p className="p-story-scope">{study.scope}</p>
                 <h3 id={`home-story-${study.slug}`}>{study.title}</h3>
                 <p>{study.summary}</p>
               </div>
-              <span className="p-story-arrow" aria-hidden="true">
-                →
-              </span>
+              {index === 0 && (
+                <div className="p-workflow">
+                  <p>Workflow overview</p>
+                  <ol aria-label="Workflow stages">
+                    {study.workflow.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+              <div className="p-story-bottom">
+                <span className="p-story-status">{study.status}</span>
+                <span className="p-story-arrow" aria-hidden="true">
+                  →
+                </span>
+              </div>
             </Link>
           </article>
         ))}

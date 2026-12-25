@@ -15,7 +15,10 @@ describe('Founder resource explorer', () => {
       ).getAllByRole('link'),
     ).toHaveLength(founderTopics.length);
     const note = screen.getByRole('link', { name: 'How to plan an MVP' });
-    expect(note).toHaveAttribute('href', expect.stringContaining('notion.site'));
+    expect(note).toHaveAttribute(
+      'href',
+      expect.stringContaining('notion.site'),
+    );
     expect(note).toHaveAttribute('target', '_blank');
     expect(note).toHaveAttribute('rel', 'noreferrer');
   });

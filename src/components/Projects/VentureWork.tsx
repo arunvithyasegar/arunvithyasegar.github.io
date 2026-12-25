@@ -31,18 +31,19 @@ export default function VentureWork() {
               <h4>Outcome</h4>
               <p>{item.outcome}</p>
             </div>
-            <figure className="work-flow">
-              <ol>
-                {item.workflow.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-              <figcaption>
-                Explanatory workflow · not an internal artefact
-              </figcaption>
-            </figure>
+
             <details className="work-detail">
               <summary>Context, role &amp; evidence</summary>
+              <figure className="work-flow">
+                <ol>
+                  {item.workflow.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+                <figcaption>
+                  Explanatory workflow · not an internal artefact
+                </figcaption>
+              </figure>
               <dl>
                 <dt>Context</dt>
                 <dd>{item.context}</dd>

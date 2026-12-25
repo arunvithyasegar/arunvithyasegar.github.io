@@ -35,26 +35,18 @@ export default function FeaturedWork() {
                 {index === 0 ? 'Language & perception' : 'Markets & trade'}
               </span>
               <h3>{titles[index]}</h3>
-              <p>{project.approach}</p>
-              <p className="p-why">
-                <strong>Decision supported:</strong> {meanings[index]}
-              </p>
-              <p className="p-why">
-                <strong>Limitations:</strong>{' '}
-                {index === 0
-                  ? 'Automated sentiment is a screening signal, not evidence of customer intent.'
-                  : 'Trade totals alone do not establish demand or investment returns.'}
-              </p>
-              <p>
-                <Link href={`/projects/${project.slug}/`}>
-                  Method, observations and limitations
-                </Link>
-              </p>
+              <p>{meanings[index]}</p>
               <ul className="p-tools" aria-label="Tools used">
                 {project.tech?.slice(0, 3).map((tool) => (
                   <li key={tool}>{tool}</li>
                 ))}
               </ul>
+              <Link
+                className="p-project-detail"
+                href={`/projects/${project.slug}/`}
+              >
+                Explore method and findings <span aria-hidden="true">→</span>
+              </Link>
               <div className="p-project-actions">
                 <a
                   href={project.dashboard}
@@ -62,7 +54,7 @@ export default function FeaturedWork() {
                   rel="noopener noreferrer"
                   aria-label={`Open ${project.title} dashboard (opens in a new tab)`}
                 >
-                  Open dashboard <span aria-hidden="true">→</span>
+                  Open dashboard <span aria-hidden="true">↗</span>
                 </a>
                 <a
                   href={project.link}
@@ -70,7 +62,7 @@ export default function FeaturedWork() {
                   rel="noopener noreferrer"
                   aria-label={`View ${project.title} code (opens in a new tab)`}
                 >
-                  View code <span aria-hidden="true">→</span>
+                  View code <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>

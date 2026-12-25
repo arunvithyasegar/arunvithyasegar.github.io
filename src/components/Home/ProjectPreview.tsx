@@ -31,7 +31,7 @@ export default function ProjectPreview({ trade = false }: { trade?: boolean }) {
       <figcaption>
         Saved notebook output{' '}
         <a href={notebook} target="_blank" rel="noopener noreferrer">
-          Source notebook <span aria-hidden="true">→</span>
+          Source notebook <span aria-hidden="true">↗</span>
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </figcaption>

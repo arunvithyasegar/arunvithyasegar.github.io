@@ -24,6 +24,37 @@ describe('portfolio homepage', () => {
         ?.textContent,
     ).not.toContain('ProfessionalService');
   });
+  it('gives visitors direct routes into each area and preserves case-study evidence', () => {
+    const { container } = render(<HomePage />);
+    const explore = screen.getByRole('navigation', {
+      name: 'Explore the portfolio',
+    });
+    for (const path of [
+      '#selected-work',
+      '#public-projects',
+      '#latest-writing',
+    ]) {
+      expect(explore.querySelector(`a[href="${path}"]`)).toBeInTheDocument();
+      expect(container.querySelector(path)).toBeInTheDocument();
+    }
+    expect(
+      explore.querySelector('a[href^="/startup-ecosystem"]'),
+    ).toBeInTheDocument();
+    for (const slug of [
+      'startup-kpi-dashboard',
+      'mca-startup-intelligence',
+      'programme-impact-reporting',
+    ]) {
+      expect(
+        container.querySelector(`a[href^="/case-studies/${slug}"]`),
+      ).toBeInTheDocument();
+    }
+    expect(
+      screen.getByRole('heading', {
+        name: /From agriculture to startup ecosystems/i,
+      }),
+    ).toBeInTheDocument();
+  });
   it('takes public work examples directly to the work, in a new tab', () => {
     render(<HomePage />);
     const example = screen.getByRole('link', {

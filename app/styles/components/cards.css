@@ -786,3 +786,39 @@ a.project-entry:focus-visible .project-entry-external {
   font-size: 0.875rem;
   color: var(--color-fg-light);
 }
+/* Keep thesis and next step visible; details expand only when needed. */
+.selected-work-page .work-page-header {
+  padding-top: 0;
+}
+.selected-work-page .work-actions {
+  margin-top: 1.5rem;
+}
+.selected-work-page .work-jump-links {
+  gap: 0 1.25rem;
+  padding-block: 0.25rem;
+}
+.selected-work-page .work-jump-links a {
+  color: var(--color-accent);
+  font-family: var(--font-display);
+}
+.selected-work-page .venture-work-card,
+.selected-work-page .research-work-card {
+  border-color: var(--color-border);
+  border-radius: 0.75rem;
+}
+.selected-work-page .work-outcome {
+  margin-block: 1rem;
+}
+.selected-work-page .work-detail summary {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.selected-work-page .research-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+}

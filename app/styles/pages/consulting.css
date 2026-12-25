@@ -422,3 +422,54 @@ a.service-card:hover {
   color: var(--color-accent);
   font-weight: 600;
 }
+/* Case studies are a reading journey, with clear return and onward paths. */
+.case-reading {
+  padding-top: 0;
+}
+.case-reading > .case-back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-bottom: var(--spacing-5);
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+}
+.case-reading .consulting-intro {
+  padding-bottom: var(--spacing-6);
+}
+.case-reading .consulting-section {
+  padding-block: clamp(1.5rem, 3vw, 2rem);
+}
+.case-reading .consulting-section p {
+  max-width: var(--measure-read);
+  margin: 0.7rem 0 0;
+  line-height: 1.7;
+}
+.case-next {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: var(--spacing-10);
+  padding: var(--spacing-6);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-bg);
+}
+.case-next .eyebrow {
+  margin-bottom: 0;
+}
+.case-next a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+}
+@media print {
+  .case-next,
+  .case-reading .case-back {
+    display: none;
+  }
+}

@@ -47,22 +47,9 @@ export default function ProjectsPage() {
             public-data research for startup ecosystems.
           </p>
           <p>
-            I build and improve the operational infrastructure behind startup
-            evaluation: pipeline management, committee preparation, impact
-            reporting, venture discovery and data workflows. Professional
-            examples are non-confidential summaries.
+            Start with professional case summaries or explore public research
+            projects with code and saved outputs.
           </p>
-          <ul className="work-focus-tags" aria-label="Focus areas">
-            {[
-              'Startup Evaluation',
-              'Portfolio Operations',
-              'Data Systems',
-              'Reporting',
-              'Public-Data Research',
-            ].map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
           <div className="work-actions">
             <Link className="button" href="/resume/">
               View resume

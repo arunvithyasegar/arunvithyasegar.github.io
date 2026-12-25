@@ -496,7 +496,8 @@
   text-align: center;
 }
 /* A compact footer: links are useful, a second hero is not. */
-:root:has(.premium-home) .footer-art {
+:root:has(.premium-home) .footer-art,
+[data-theme='dark'] .footer-art {
   display: none;
 }
 @media (max-width: 735px) {

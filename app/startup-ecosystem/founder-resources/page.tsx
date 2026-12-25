@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ResourceExplorer from '@/components/Founders/ResourceExplorer';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import { founderTopics } from '@/data/founder-resources';
@@ -43,7 +44,7 @@ export default function FounderResourcesPage() {
           <p className="eyebrow">
             Founder resources · curated by {AUTHOR_NAME}
           </p>
-          <h1 className="page-title">{title}</h1>
+          <h1 className="page-title">Founder resource library</h1>
           <p className="page-subtitle">
             Seven strategic topics, {noteCount} linked notes, a Stanford lecture
             playlist and concrete exercises.
@@ -53,37 +54,49 @@ export default function FounderResourcesPage() {
             original material, and produce one piece of evidence you can discuss
             with your team or incubator.
           </p>
+          <div className="expertise-actions">
+            <a className="button" href="#strategy-library">
+              Find a strategy topic →
+            </a>
+            <Link
+              className="button button-secondary"
+              href="/startup-ecosystem/"
+            >
+              Back to founder hub
+            </Link>
+          </div>
         </header>
+        <ResourceExplorer />
         <section
           className="consulting-section"
           aria-labelledby="original-sources"
         >
           <h2 id="original-sources">Original learning collections</h2>
-          <ul className="advisory-list">
-            <li>
+          <ul className="service-grid founder-source-grid">
+            <li className="service-card">
               <h3>
                 <a href={notesUrl}>YC Startup School Notes</a>
               </h3>
               <p>
                 My published Notion collection, with lecture notes, articles and
-                interviews. The links below organise its entries by decision
+                interviews. The library above organises its entries by decision
                 rather than by the original order.
               </p>
             </li>
-            <li>
+            <li className="service-card">
               <h3>
                 <a href={playlistUrl}>Startup School: The First 100 Days</a>
               </h3>
               <p>
                 Stanford CS183F, Spring 2017. Watch the original lecture
-                playlist on YouTube and use the exercises below to connect what
-                you learn to your own startup.
+                playlist on YouTube and use the exercises in the library to
+                connect what you learn to your own startup.
               </p>
               <a href="https://legacy.cs.stanford.edu/courses/schedules/2016-2017.spring.php">
                 Stanford course schedule
               </a>
             </li>
-            <li>
+            <li className="service-card">
               <h3>
                 <a href="https://www.startupschool.org/curriculum">
                   Official YC Startup School curriculum
@@ -99,34 +112,6 @@ export default function FounderResourcesPage() {
             </li>
           </ul>
         </section>
-        <nav className="expertise-jumps" aria-label="Founder strategy topics">
-          {founderTopics.map((topic) => (
-            <a key={topic.id} href={`#${topic.id}`}>
-              {topic.title}
-            </a>
-          ))}
-        </nav>
-        {founderTopics.map((topic) => (
-          <section
-            key={topic.id}
-            id={topic.id}
-            className="consulting-section"
-            aria-labelledby={`${topic.id}-title`}
-          >
-            <p className="eyebrow">{topic.notes.length} linked notes</p>
-            <h2 id={`${topic.id}-title`}>{topic.title}</h2>
-            <p>{topic.description}</p>
-            <ul>
-              {topic.notes.map((note) => (
-                <li key={note.url}>
-                  <a href={note.url}>{note.title}</a>
-                </li>
-              ))}
-            </ul>
-            <h3>Put it into practice</h3>
-            <p>{topic.exercise}</p>
-          </section>
-        ))}
         <section className="consulting-section" aria-labelledby="local-next">
           <h2 id="local-next">
             Apply these ideas in the Indian startup ecosystem

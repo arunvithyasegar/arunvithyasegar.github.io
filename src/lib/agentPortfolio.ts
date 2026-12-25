@@ -44,6 +44,18 @@ export const evidenceGuide = [
       'An original suggested pathway with practical exercises and an attributed Stanford Launchpad reference based on owner-supplied excerpts. Not a Stanford curriculum summary, affiliation or credential.',
   },
   {
+    title: 'Founder resource library',
+    href: '/startup-ecosystem/founder-resources/',
+    detail:
+      '31 linked YC Startup School notes across seven strategy topics, an attributed Stanford lecture playlist and original practical exercises. Independent collection, not an official curriculum or credential.',
+  },
+  {
+    title: 'India incubator checklist',
+    href: '/startup-ecosystem/india-incubator-checklist/',
+    detail:
+      'A practical comparison checklist for Indian founders, including programme terms, resources, eligibility and milestones. Verify details with the original operator.',
+  },
+  {
     title: 'Reading list',
     href: '/writing/#reading-list',
     detail:

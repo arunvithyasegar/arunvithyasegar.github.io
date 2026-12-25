@@ -32,12 +32,89 @@ export default function Page() {
       />
       <div className="consulting-page">
         <header className="consulting-intro">
-          <h1 className="page-title">{title}</h1>
-          <p className="page-subtitle">
-            {profile.name} ({profile.displayName}) · {profile.role} at{' '}
-            {profile.employer}, Chennai, India.
+          <p className="eyebrow">
+            Founder intelligence · Tamil Nadu &amp; India
           </p>
+          <h1 className="page-title">Build your next startup decision.</h1>
+          <p className="page-subtitle">
+            A practical resource hub for founders exploring ideas, finding
+            incubation support, testing products and building evidence for
+            growth.
+          </p>
+          <div className="expertise-actions">
+            <Link
+              className="button"
+              href="/startup-ecosystem/founder-resources/"
+            >
+              Browse 31 founder notes →
+            </Link>
+            <Link
+              className="button button-secondary"
+              href="/startup-ecosystem/india-incubator-checklist/"
+            >
+              Compare incubators
+            </Link>
+          </div>
         </header>
+        <section
+          className="consulting-section founder-pathways"
+          aria-labelledby="pathways-title"
+        >
+          <p className="eyebrow">Choose a starting point</p>
+          <h2 id="pathways-title">What are you working on?</h2>
+          <div className="service-grid engagement-grid">
+            <article className="service-card">
+              <p className="eyebrow">01 · Start</p>
+              <h3>Validate an idea</h3>
+              <p>
+                Choose your problem, speak to users and find the right support.
+              </p>
+              <Link href="/startup-ecosystem/founder-resources/#direction">
+                Idea and market strategy →
+              </Link>
+              <Link href="/startup-ecosystem/india-incubator-checklist/">
+                Incubator checklist →
+              </Link>
+              <a href="#tamil-nadu-founders">Tamil Nadu resources →</a>
+            </article>
+            <article className="service-card">
+              <p className="eyebrow">02 · Build</p>
+              <h3>Find your first customer</h3>
+              <p>
+                Turn an experiment into a product, pilot or customer commitment.
+              </p>
+              <Link href="/startup-ecosystem/founder-resources/#product">
+                Product &amp; customer discovery →
+              </Link>
+              <Link href="/startup-ecosystem/pilot-to-purchase/">
+                Pilot-to-Purchase Checklist →
+              </Link>
+              <Link href="/startup-ecosystem/founder-resources/#launch">
+                Go-to-market and sales →
+              </Link>
+            </article>
+            <article className="service-card">
+              <p className="eyebrow">03 · Grow</p>
+              <h3>Build an investable business</h3>
+              <p>
+                Connect traction, pricing, cash and KPIs to your next milestone.
+              </p>
+              <Link href="/startup-ecosystem/founder-resources/#growth">
+                Pricing and growth →
+              </Link>
+              <Link href="/writing/a-board-ready-arr-and-kpi-dashboard/">
+                ARR and KPI guide →
+              </Link>
+              <Link href="/writing/a-pitch-deck-is-a-chain-of-evidence/">
+                Pitch evidence checklist →
+              </Link>
+            </article>
+          </div>
+        </section>
+        <p className="eyebrow">
+          Curated by {profile.name} ({profile.displayName}) · {profile.role} at{' '}
+          {profile.employer}, Chennai, India.
+        </p>
         <p>{aboutParagraphs[1]}</p>
         <p>
           This is a personal professional portfolio. For incubation applications
@@ -162,7 +239,6 @@ export default function Page() {
             Explore founder resources →
           </Link>
         </section>
-        <ProfessionalWork />
         <section
           id="founder-learning"
           className="consulting-section founder-guide"
@@ -295,6 +371,7 @@ export default function Page() {
             <Link href="/contact/">Get in touch →</Link>
           </p>
         </section>
+        <ProfessionalWork />
         <section id="regional-focus" className="consulting-section">
           <h2>Regional focus and interests</h2>
           <p>{careerInterests}</p>

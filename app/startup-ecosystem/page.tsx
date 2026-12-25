@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ProfessionalWork from '@/components/Home/ProfessionalWork';
+import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import {
   aboutParagraphs,
@@ -8,22 +9,33 @@ import {
 } from '@/data/professional';
 import profile from '@/data/profile.json';
 import { createPageMetadata } from '@/lib/metadata';
+import { sectionPageNodes, webPageNode } from '@/lib/schema';
+
+const title = 'Startup incubation and innovation ecosystem in India';
+const description =
+  'Arun Vithyasegar’s personal guide to startup incubation in India and Tamil Nadu: founder resources, startup screening, incubation operations and public case studies.';
 export const metadata = createPageMetadata({
-  title: 'Startup ecosystem and programme operations',
-  description:
-    'Startup programme operations in Tamil Nadu, with Arun Vithyasegar’s founder learning guide, practical exercises and attributed external references.',
+  title,
+  description,
   path: '/startup-ecosystem/',
 });
 export default function Page() {
   return (
     <PageWrapper>
+      <SchemaGraph
+        nodes={sectionPageNodes(
+          webPageNode,
+          '/startup-ecosystem/',
+          title,
+          description,
+        )}
+      />
       <div className="consulting-page">
         <header className="consulting-intro">
-          <h1 className="page-title">
-            Startup ecosystem and programme operations
-          </h1>
+          <h1 className="page-title">{title}</h1>
           <p className="page-subtitle">
-            {profile.role} at {profile.employer}, Chennai.
+            {profile.name} ({profile.displayName}) · {profile.role} at{' '}
+            {profile.employer}, Chennai, India.
           </p>
         </header>
         <p>{aboutParagraphs[1]}</p>
@@ -43,6 +55,26 @@ export default function Page() {
           <a href="#founder-learning">Founder learning guide</a>
           <a href="#regional-focus">Regional focus</a>
         </nav>
+        <section
+          className="consulting-section"
+          aria-labelledby="incubator-guide-link"
+        >
+          <h2 id="incubator-guide-link">
+            Choosing a startup incubator in India
+          </h2>
+          <p>
+            Before applying, compare the support you need, programme terms,
+            technical facilities and the evidence required for your next
+            milestone. I’ve put together a practical checklist for founders in
+            India, including official resources in Tamil Nadu.
+          </p>
+          <Link
+            className="button button-secondary"
+            href="/startup-ecosystem/india-incubator-checklist/"
+          >
+            Read the founder checklist →
+          </Link>
+        </section>
         <ProfessionalWork />
         <section
           id="founder-learning"

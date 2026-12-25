@@ -9,7 +9,7 @@ export const SITE_URL = 'https://arunvithyasegar.in';
 export const AUTHOR_NAME = profile.name;
 export const AUTHOR_HANDLE = 'arunvithyasegar';
 export const SITE_TITLE =
-  'Arun Vithyasegar | Startup Analytics & Incubation Operations';
+  'Arun Vithyasegar | Startup Incubation & Analytics, India';
 export const TWITTER_HANDLE = '@arunvith';
 /**
  * The portrait. Used for JSON-LD `image`, where the value should be a picture
@@ -37,7 +37,7 @@ export const SHARE_IMAGE_DIMENSIONS = {
 
 // Canonical one-line bio, shared across page metadata, OpenGraph, and JSON-LD.
 export const SITE_DESCRIPTION =
-  'Arun Vithyasegar — incubation operations and startup analytics in Chennai, Tamil Nadu. Public work on pipeline dashboards, evaluation and impact reporting.';
+  'Arun Vithyasegar (Arun V) works at Anna Incubator in Chennai, India. Explore startup screening, incubation analytics, innovation ecosystem research and founder resources.';
 
 // Skill competency
 export const MAX_COMPETENCY = 5;

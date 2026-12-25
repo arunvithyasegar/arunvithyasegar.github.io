@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const detailPages = [
     '/perspectives/creator-economics/',
     '/startup-ecosystem/pilot-to-purchase/',
+    '/startup-ecosystem/india-incubator-checklist/',
     ...caseStudies.map(({ slug }) => `/case-studies/${slug}/`),
     ...datasets.map(({ slug }) => `/projects/${slug}/`),
   ].map((path) => ({ url: `${SITE_URL}${path}` }));

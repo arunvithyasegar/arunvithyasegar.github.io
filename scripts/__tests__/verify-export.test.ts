@@ -202,6 +202,25 @@ afterEach(() => {
 });
 
 describe('links, metadata, and icons', () => {
+  accepts([
+    [
+      'Google’s exact root-level verification artifact',
+      addFile(
+        'out/google0123456789abcdef.html',
+        'google-site-verification: google0123456789abcdef.html',
+      ),
+    ],
+  ]);
+  rejects([
+    [
+      'indexable page has 0 og:title tags',
+      addFile(
+        'out/google0123456789abcdef.html',
+        '<p>Not a verification artifact</p>',
+      ),
+    ],
+  ]);
+
   rejects([
     [
       'icon link points at missing export: /gone.png',

@@ -1,6 +1,6 @@
 export const aboutMarkdown = `# Intro
 
-I connect startup ecosystem operations with the data and workflows that support everyday decisions. My agriculture education grounds that work in sector realities; my business analysis experience spans supply chains, health technology and incubation.
+I am Arun Vithyasegar (Arun V), a startup incubation and analytics professional based in Chennai, India. I connect startup ecosystem operations with the data and workflows that support everyday decisions. My agriculture education grounds that work in sector realities; my business analysis experience spans supply chains, health technology and incubation.
 
 At [Anna Incubator](https://annaincubator.org/), I have improved enquiry and application trackers, developed monthly dashboards and supported startup screening and the 11th Incubation Committee Meeting. My October–November 2026 work also includes preparing the ETM impact report, structuring NIRF startup data collection and developing a Python/Colab MCA company-discovery workflow.
 
@@ -23,6 +23,7 @@ My current focus is startup pipeline analytics, evaluation workflows and impact 
 - [Incubation pipeline and SLA reporting](/case-studies/startup-kpi-dashboard/): structured application tracking and monthly dashboards.
 - [MCA company-discovery workflow](/case-studies/mca-startup-intelligence/): company segmentation and lead preparation across 309 sector folders.
 - [Event impact and institutional reporting](/case-studies/programme-impact-reporting/): ETM 2026 and NIRF information structures.
+- [Choosing an incubator in India](/startup-ecosystem/india-incubator-checklist/): a founder checklist for assessing programme fit, resources, terms and milestones.
 - [ARR and KPI reporting](/writing/a-board-ready-arr-and-kpi-dashboard/): a public working note on recurring revenue and board decisions.
 
 # How I work
@@ -58,5 +59,5 @@ My regional focus connects evidence, industry needs and enterprise growth in Tam
 
 <span id="outside-the-brief"></span>
 
-[View my work](/projects/) · [Read my resume](/resume/) · [Get in touch](/contact/)
+[View my work](/projects/) · [Read my resume](/resume/) · [Get in touch](/contact/) · [My public Kaggle notebooks](https://www.kaggle.com/arunvithyasegar)
 `;

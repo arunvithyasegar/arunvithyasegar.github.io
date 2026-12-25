@@ -52,6 +52,9 @@ export default function Page() {
           aria-label="Startup ecosystem sections"
         >
           <a href="#selected-work">Selected work</a>
+          <Link href="/startup-ecosystem/founder-resources/">
+            Founder resource library
+          </Link>
           <a href="#founder-learning">Founder learning guide</a>
           <a href="#tamil-nadu-founders">Tamil Nadu founder resources</a>
           <a href="#regional-focus">Regional focus</a>
@@ -87,8 +90,8 @@ export default function Page() {
           <p>
             Starting up in Tamil Nadu? Use this personal resource hub to plan
             your first tests, find an incubator and discover platforms for
-            founders. The following official resources are a starting point,
-            not a promise of admission, funding or introductions.
+            founders. The following official resources are a starting point, not
+            a promise of admission, funding or introductions.
           </p>
           <ul className="advisory-list">
             <li>
@@ -123,8 +126,8 @@ export default function Page() {
               <h3>Startup blogs and practical founder tools</h3>
               <p>
                 Start with the{' '}
-                <Link href="/writing/">startup and analytics blog</Link>,
-                then use the{' '}
+                <Link href="/writing/">startup and analytics blog</Link>, then
+                use the{' '}
                 <Link href="/startup-ecosystem/india-incubator-checklist/">
                   incubator comparison checklist
                 </Link>{' '}
@@ -138,10 +141,26 @@ export default function Page() {
             </li>
           </ul>
           <p>
-            This is an independent educational resource by Arun Vithyasegar.
-            It does not operate StartupTN or an official founders network.
-            Verify programme details directly with the organisation.
+            This is an independent educational resource by Arun Vithyasegar. It
+            does not operate StartupTN or an official founders network. Verify
+            programme details directly with the organisation.
           </p>
+        </section>
+        <section
+          className="consulting-section"
+          aria-labelledby="founder-library"
+        >
+          <h2 id="founder-library">Founder strategy library</h2>
+          <p>
+            Explore YC Startup School notes by topic, Stanford’s First 100 Days
+            lectures and practical exercises for each startup decision.
+          </p>
+          <Link
+            className="button button-secondary"
+            href="/startup-ecosystem/founder-resources/"
+          >
+            Explore founder resources →
+          </Link>
         </section>
         <ProfessionalWork />
         <section

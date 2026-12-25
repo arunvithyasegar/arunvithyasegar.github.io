@@ -97,6 +97,18 @@ describe.each(workflows)('$name credential boundaries', ({ workflow }) => {
     ).toBe(true);
   });
 
+  it('checks live routing against the same validated build without write access', () => {
+    const smoke = workflow.jobs['verify-live'];
+    expect(smoke.permissions).toEqual({ contents: 'read', actions: 'read' });
+    const steps = smoke.steps ?? [];
+    const download = steps.findIndex((step) =>
+      step.uses?.startsWith('actions/download-artifact@'),
+    );
+    expect(download).toBeGreaterThanOrEqual(0);
+    expect(steps[download].with).toEqual({ name: 'build-output', path: 'out' });
+    expect(steps[download + 1].run).toBe('node scripts/verify-live.mjs');
+  });
+
   it('configures the existing Pages site without enabling or changing it', () => {
     const build = workflow.jobs.build;
     expect(build.permissions).toEqual({ contents: 'read', pages: 'read' });

@@ -38,6 +38,21 @@ describe('ContactIcons', () => {
     );
   });
 
+  it('supports an ordered professional-only subset without modifying contact data', () => {
+    render(<ContactIcons ids={['linkedin', 'github', 'email']} />);
+    expect(
+      screen
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('aria-label')),
+    ).toEqual([
+      'LinkedIn (opens in new tab)',
+      'GitHub (opens in new tab)',
+      'Email',
+    ]);
+    expect(
+      screen.queryByRole('link', { name: /discord/i }),
+    ).not.toBeInTheDocument();
+  });
   it('draws a decorative glyph in every link', () => {
     render(<ContactIcons />);
 

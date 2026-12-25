@@ -3,12 +3,12 @@ import { shipped } from '@/data/projects';
 import ProjectPreview from './ProjectPreview';
 
 const titles = [
-  'A sentiment dashboard for exploring media coverage',
-  'Trade intelligence for comparing export concentration and volatility',
+  'What can headline sentiment tell us about media coverage?',
+  'Which markets drive electrical machinery exports?',
 ];
 const meanings = [
-  'Make patterns in coverage easier to question—not a substitute for interpreting the source.',
-  'Look beyond an export total to understand how trade patterns differ across markets.',
+  'Explore positive, neutral and negative headline patterns in a small sample; review the text and model limits before drawing conclusions.',
+  'Compare export concentration and volatility across markets rather than relying only on totals.',
 ];
 export default function FeaturedWork() {
   return (

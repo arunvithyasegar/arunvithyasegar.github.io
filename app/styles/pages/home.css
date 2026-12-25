@@ -280,6 +280,9 @@
   font-weight: 600;
   color: var(--color-accent);
 }
+.premium-home .p-story-evidence .p-story-status {
+  margin-top: 0.35rem;
+}
 .p-story-bottom {
   margin-top: 0;
 }

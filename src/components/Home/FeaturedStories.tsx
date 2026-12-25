@@ -41,6 +41,7 @@ export default function FeaturedStories() {
               <div className="p-story-evidence">
                 <p className="p-evidence-label">Documented scope</p>
                 <p className="p-evidence-value">{study.scope}</p>
+                <p className="p-story-status">{study.status}</p>
               </div>
               <div className="p-story-bottom">
                 <span className="p-story-status">Read the case study</span>

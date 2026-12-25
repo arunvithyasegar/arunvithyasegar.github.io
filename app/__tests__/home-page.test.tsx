@@ -61,6 +61,15 @@ describe('portfolio homepage', () => {
     expect(screen.getByText('30-day SLA target')).toBeInTheDocument();
     expect(screen.getByText('309 sector folders')).toBeInTheDocument();
     expect(screen.getByText('ETM 2026 & NIRF')).toBeInTheDocument();
+    expect(
+      screen.getByText('Developed · ongoing operations'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Developed · enrichment in development'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Report prepared · collection structured'),
+    ).toBeInTheDocument();
     expect(screen.queryByText('Workflow overview')).not.toBeInTheDocument();
   });
   it('takes public work examples directly to the work, in a new tab', () => {

@@ -342,6 +342,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      actions: read
     steps:
       - name: Checkout deployed source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -351,5 +352,12 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version-file: '.nvmrc'
-      - name: Check live routes, metadata, downloads and 404 behavior
+      # Compare production with the exact artifact tested and published above,
+      # not a sitemap supplied by the production server alone.
+      - name: Download validated build for route inventory
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: build-output
+          path: out
+      - name: Check all live routes, redirects, navigation, downloads and 404 behavior
         run: node scripts/verify-live.mjs

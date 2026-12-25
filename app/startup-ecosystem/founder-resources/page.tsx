@@ -2,7 +2,7 @@ import Link from 'next/link';
 import ResourceExplorer from '@/components/Founders/ResourceExplorer';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
-import { founderTopics } from '@/data/founder-resources';
+import { founderNoteCount, founderTopics } from '@/data/founder-resources';
 import { createPageMetadata } from '@/lib/metadata';
 import { breadcrumbNode, webPageNode } from '@/lib/schema';
 import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
@@ -20,10 +20,6 @@ export const metadata = createPageMetadata({ title, description, path });
 
 export default function FounderResourcesPage() {
   const url = `${SITE_URL}${path}`;
-  const noteCount = founderTopics.reduce(
-    (total, topic) => total + topic.notes.length,
-    0,
-  );
   return (
     <PageWrapper>
       <SchemaGraph
@@ -46,8 +42,8 @@ export default function FounderResourcesPage() {
           </p>
           <h1 className="page-title">Founder resource library</h1>
           <p className="page-subtitle">
-            Seven strategic topics, {noteCount} linked notes, a Stanford lecture
-            playlist and concrete exercises.
+            {founderTopics.length} strategic topics, {founderNoteCount} linked
+            notes, a Stanford lecture playlist and concrete exercises.
           </p>
           <p>
             Start with the decision you need to make this week, explore the

@@ -3,6 +3,7 @@ import { advisoryAreas } from '@/data/advisory';
 import { caseStudies } from '@/data/caseStudies';
 import contact, { DISCORD_HANDLE } from '@/data/contact';
 import { datasets } from '@/data/datasets';
+import { founderNoteCount, founderTopics } from '@/data/founder-resources';
 import { professionalSummary } from '@/data/professional';
 import profile from '@/data/profile.json';
 import work from '@/data/resume/work';
@@ -46,8 +47,7 @@ export const evidenceGuide = [
   {
     title: 'Founder resource library',
     href: '/startup-ecosystem/founder-resources/',
-    detail:
-      '31 linked YC Startup School notes across seven strategy topics, an attributed Stanford lecture playlist and original practical exercises. Independent collection, not an official curriculum or credential.',
+    detail: `${founderNoteCount} linked YC Startup School notes across ${founderTopics.length} strategy topics, an attributed Stanford lecture playlist and original practical exercises. Independent collection, not an official curriculum or credential.`,
   },
   {
     title: 'India incubator checklist',

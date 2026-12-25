@@ -2,6 +2,7 @@ import Link from 'next/link';
 import ProfessionalWork from '@/components/Home/ProfessionalWork';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
+import { founderNoteCount } from '@/data/founder-resources';
 import {
   aboutParagraphs,
   careerInterests,
@@ -46,7 +47,7 @@ export default function Page() {
               className="button"
               href="/startup-ecosystem/founder-resources/"
             >
-              Browse 31 founder notes →
+              Browse {founderNoteCount} founder notes →
             </Link>
             <Link
               className="button button-secondary"

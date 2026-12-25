@@ -2,12 +2,7 @@
 
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
-import { founderTopics } from '@/data/founder-resources';
-
-const totalNotes = founderTopics.reduce(
-  (total, topic) => total + topic.notes.length,
-  0,
-);
+import { founderNoteCount, founderTopics } from '@/data/founder-resources';
 
 export default function ResourceExplorer() {
   const [query, setQuery] = useState('');
@@ -61,7 +56,7 @@ export default function ResourceExplorer() {
             value={selected}
             onChange={(event) => setSelected(event.target.value)}
           >
-            <option value="all">All seven topics</option>
+            <option value="all">All topics</option>
             {founderTopics.map((topic) => (
               <option key={topic.id} value={topic.id}>
                 {topic.title}
@@ -72,7 +67,7 @@ export default function ResourceExplorer() {
       </div>
       <div className="founder-search-status">
         <p role="status">
-          {shown} of {totalNotes} notes shown
+          {shown} of {founderNoteCount} notes shown
         </p>
         {(query || selected !== 'all') && (
           <button
@@ -112,7 +107,7 @@ export default function ResourceExplorer() {
             <ul className="founder-note-list">
               {topic.notes.map((note) => (
                 <li key={note.url}>
-                  <a href={note.url}>
+                  <a href={note.url} target="_blank" rel="noreferrer">
                     {note.title}
                     <span aria-hidden="true"> ↗</span>
                   </a>

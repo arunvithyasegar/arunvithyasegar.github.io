@@ -1,21 +1,23 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { founderNoteCount, founderTopics } from '@/data/founder-resources';
 import ResourceExplorer from '../ResourceExplorer';
 
 describe('Founder resource explorer', () => {
-  it('renders all 31 notes and all seven collection links initially', () => {
+  it('renders all notes and all collection links initially', () => {
     render(<ResourceExplorer />);
     expect(screen.getByRole('status')).toHaveTextContent(
-      '31 of 31 notes shown',
+      `${founderNoteCount} of ${founderNoteCount} notes shown`,
     );
     expect(
       within(
         screen.getByRole('navigation', { name: 'Founder strategy topics' }),
       ).getAllByRole('link'),
-    ).toHaveLength(7);
-    expect(
-      screen.getByRole('link', { name: 'How to plan an MVP' }),
-    ).toHaveAttribute('href', expect.stringContaining('notion.site'));
+    ).toHaveLength(founderTopics.length);
+    const note = screen.getByRole('link', { name: 'How to plan an MVP' });
+    expect(note).toHaveAttribute('href', expect.stringContaining('notion.site'));
+    expect(note).toHaveAttribute('target', '_blank');
+    expect(note).toHaveAttribute('rel', 'noreferrer');
   });
 
   it('searches individual notes and resets cleanly', () => {
@@ -31,7 +33,7 @@ describe('Founder resource explorer', () => {
     ).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(screen.getByRole('status')).toHaveTextContent(
-      '31 of 31 notes shown',
+      `${founderNoteCount} of ${founderNoteCount} notes shown`,
     );
   });
 
@@ -40,11 +42,15 @@ describe('Founder resource explorer', () => {
     fireEvent.change(screen.getByRole('combobox', { name: 'Strategy topic' }), {
       target: { value: 'team' },
     });
-    expect(screen.getByRole('status')).toHaveTextContent('6 of 31 notes shown');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      `6 of ${founderNoteCount} notes shown`,
+    );
     fireEvent.change(screen.getByRole('searchbox'), {
       target: { value: 'not-a-matching-note' },
     });
-    expect(screen.getByRole('status')).toHaveTextContent('0 of 31 notes shown');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      `0 of ${founderNoteCount} notes shown`,
+    );
     expect(
       screen.getByText(
         'No matching notes. Try another search or clear the filters.',
@@ -56,7 +62,7 @@ describe('Founder resource explorer', () => {
       }),
     );
     expect(screen.getByRole('status')).toHaveTextContent(
-      '31 of 31 notes shown',
+      `${founderNoteCount} of ${founderNoteCount} notes shown`,
     );
   });
 });

@@ -52,8 +52,16 @@ describe('portfolio homepage', () => {
     expect(
       screen.getByRole('heading', {
         name: /From agriculture to startup ecosystems/i,
+        level: 1,
       }),
     ).toBeInTheDocument();
+  });
+  it('shows documented scope instead of a generic workflow diagram', () => {
+    render(<HomePage />);
+    expect(screen.getByText('30-day SLA target')).toBeInTheDocument();
+    expect(screen.getByText('309 sector folders')).toBeInTheDocument();
+    expect(screen.getByText('ETM 2026 & NIRF')).toBeInTheDocument();
+    expect(screen.queryByText('Workflow overview')).not.toBeInTheDocument();
   });
   it('takes public work examples directly to the work, in a new tab', () => {
     render(<HomePage />);

@@ -17,8 +17,8 @@ export default function FeaturedStories() {
         </Link>
       </div>
       <p className="p-section-intro">
-        Three examples of how I organise evidence, improve processes and support
-        decisions.
+        Three projects: incubation performance, company intelligence and
+        institutional impact reporting.
       </p>
       <div className="p-story-list">
         {featuredCaseStudies.map((study, index) => (
@@ -35,22 +35,15 @@ export default function FeaturedStories() {
                 </span>
               </div>
               <div className="p-story-copy">
-                <p className="p-story-scope">{study.scope}</p>
                 <h3 id={`home-story-${study.slug}`}>{study.title}</h3>
                 <p>{study.summary}</p>
               </div>
-              {index === 0 && (
-                <div className="p-workflow">
-                  <p>Workflow overview</p>
-                  <ol aria-label="Workflow stages">
-                    {study.workflow.map((step) => (
-                      <li key={step}>{step}</li>
-                    ))}
-                  </ol>
-                </div>
-              )}
+              <div className="p-story-evidence">
+                <p className="p-evidence-label">Documented scope</p>
+                <p className="p-evidence-value">{study.scope}</p>
+              </div>
               <div className="p-story-bottom">
-                <span className="p-story-status">{study.status}</span>
+                <span className="p-story-status">Read the case study</span>
                 <span className="p-story-arrow" aria-hidden="true">
                   →
                 </span>

@@ -11,9 +11,9 @@ import profile from '@/data/profile.json';
 import { createPageMetadata } from '@/lib/metadata';
 import { sectionPageNodes, webPageNode } from '@/lib/schema';
 
-const title = 'Startup incubation and innovation ecosystem in India';
+const title = 'Startup ecosystem in Tamil Nadu and India | Founder resources';
 const description =
-  'Arun Vithyasegar’s personal guide to startup incubation in India and Tamil Nadu: founder resources, startup screening, incubation operations and public case studies.';
+  'Arun Vithyasegar’s founder resource hub for Tamil Nadu startups: StartupTN, incubators, founder networks, startup blogs and practical exercises for starting up.';
 export const metadata = createPageMetadata({
   title,
   description,
@@ -53,6 +53,7 @@ export default function Page() {
         >
           <a href="#selected-work">Selected work</a>
           <a href="#founder-learning">Founder learning guide</a>
+          <a href="#tamil-nadu-founders">Tamil Nadu founder resources</a>
           <a href="#regional-focus">Regional focus</a>
         </nav>
         <section
@@ -74,6 +75,73 @@ export default function Page() {
           >
             Read the founder checklist →
           </Link>
+        </section>
+        <section
+          id="tamil-nadu-founders"
+          className="consulting-section"
+          aria-labelledby="tamil-nadu-founders-title"
+        >
+          <h2 id="tamil-nadu-founders-title">
+            Tamil Nadu startups and founder networks
+          </h2>
+          <p>
+            Starting up in Tamil Nadu? Use this personal resource hub to plan
+            your first tests, find an incubator and discover platforms for
+            founders. The following official resources are a starting point,
+            not a promise of admission, funding or introductions.
+          </p>
+          <ul className="advisory-list">
+            <li>
+              <h3>StartupTN and regional support</h3>
+              <p>
+                <a href="https://www.startuptn.in/">StartupTN</a> is the state
+                nodal agency for startups and innovation. Explore its regional
+                hubs and programmes, and use{' '}
+                <a href="https://catalyst.startuptn.in/">StartupTN Catalyst</a>{' '}
+                to discover incubators across Tamil Nadu. Check each centre’s
+                sector focus, eligibility and current application process.
+              </p>
+            </li>
+            <li>
+              <h3>Founder networks and startup platforms</h3>
+              <p>
+                Explore{' '}
+                <a href="https://www.startupindia.gov.in/bhaskar/home">
+                  BHASKAR
+                </a>{' '}
+                for a national ecosystem network connecting founders, mentors,
+                investors and other stakeholders. For startup recognition,
+                consult the{' '}
+                <a href="https://www.startupindia.gov.in/">
+                  official Startup India portal
+                </a>
+                . Before joining a network, decide which specific customer,
+                mentor or technical collaborator you need to reach.
+              </p>
+            </li>
+            <li>
+              <h3>Startup blogs and practical founder tools</h3>
+              <p>
+                Start with the{' '}
+                <Link href="/writing/">startup and analytics blog</Link>,
+                then use the{' '}
+                <Link href="/startup-ecosystem/india-incubator-checklist/">
+                  incubator comparison checklist
+                </Link>{' '}
+                and the{' '}
+                <Link href="/startup-ecosystem/pilot-to-purchase/">
+                  Pilot-to-Purchase Checklist
+                </Link>
+                . Connect each reading to your next experiment or customer
+                conversation rather than collecting resources without action.
+              </p>
+            </li>
+          </ul>
+          <p>
+            This is an independent educational resource by Arun Vithyasegar.
+            It does not operate StartupTN or an official founders network.
+            Verify programme details directly with the organisation.
+          </p>
         </section>
         <ProfessionalWork />
         <section

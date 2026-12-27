@@ -81,8 +81,8 @@ export default function FounderResourcesPage() {
                 </a>
               </h3>
               <p>
-                AVCJ · 16 December 2026 · External PDF via Google Drive.
-                Access may require sign-in or permission from the file owner.
+                AVCJ · 16 December 2026 · External PDF via Google Drive. Access
+                may require sign-in or permission from the file owner.
               </p>
               <p>
                 Founder prompt: What evidence of durable customer demand,

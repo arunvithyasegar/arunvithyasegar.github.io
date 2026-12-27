@@ -1,0 +1,53 @@
+name: Homepage demo render
+on:
+  push:
+    branches: [portfolio/homepage-demo-preview]
+    paths: ['.github/workflows/homepage-demo.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run verify-export
+      - run: python -m pip install --user playwright==1.62.0
+      - name: Render actual homepage at desktop and mobile widths
+        run: |
+          mkdir -p tmp/homepage-demo
+          python -m http.server 8780 --bind 127.0.0.1 --directory out >/tmp/homepage-http.log 2>&1 &
+          python - <<'PY'
+          import shutil
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              path = shutil.which('google-chrome') or shutil.which('chromium')
+              assert path, 'Chrome executable missing'
+              browser = p.chromium.launch(executable_path=path, headless=True, args=['--disable-dev-shm-usage'])
+              for name, width, height in [('desktop',1440,1000),('mobile',390,844)]:
+                  page = browser.new_page(viewport={"width":width,"height":height}, device_scale_factor=1)
+                  page.route("**/*", lambda route: route.continue_() if route.request.url.startswith("http://127.0.0.1:8780/") else route.abort())
+                  response = page.goto("http://127.0.0.1:8780/", wait_until="networkidle", timeout=45000)
+                  assert response.status == 200
+                  page.evaluate("document.fonts.ready")
+                  assert "agriculture" in page.locator("h1").inner_text().lower()
+                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                  page.screenshot(path=f"tmp/homepage-demo/Homepage_{name}_first_screen.png", animations="disabled")
+                  page.screenshot(path=f"tmp/homepage-demo/Homepage_{name}_full.png", full_page=True, animations="disabled")
+                  page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: homepage-demo
+          path: tmp/homepage-demo/
+          if-no-files-found: error
+          retention-days: 3

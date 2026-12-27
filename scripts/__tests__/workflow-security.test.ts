@@ -73,7 +73,15 @@ describe.each(workflows)('$name credential boundaries', ({ workflow }) => {
       }
     }
   });
+});
 
+// The isolated Rune preview never publishes Pages or consumes the Node cache.
+// Retain all deployment checks for every other workflow, including new ones.
+const siteWorkflows = workflows.filter(
+  ({ name }) => name !== 'rune-preview.yml',
+);
+
+describe.each(siteWorkflows)('$name site boundaries', ({ workflow }) => {
   it('installs dependencies when a consumer cache is unavailable', () => {
     for (const id of ['code-quality', 'test']) {
       const steps = workflow.jobs[id].steps ?? [];
@@ -119,5 +127,33 @@ describe.each(workflows)('$name credential boundaries', ({ workflow }) => {
       static_site_generator: 'next',
       enablement: false,
     });
+  });
+});
+
+describe('Rune preview isolation', () => {
+  it('only compiles, tests and uploads a read-only preview', () => {
+    const runeWorkflow = workflows.find(
+      ({ name }) => name === 'rune-preview.yml',
+    );
+    if (!runeWorkflow) throw new Error('Rune preview workflow is missing');
+    const { workflow } = runeWorkflow;
+    expect(Object.keys(workflow.jobs)).toEqual(['rune-preview']);
+    expect(workflow.permissions).toEqual({ contents: 'read' });
+    expect(workflow.jobs['rune-preview'].permissions).toBeUndefined();
+    const steps = stepsOf(workflow);
+    expect(steps.filter(({ uses }) => uses).map(({ uses }) => uses)).toEqual([
+      expect.stringMatching(/^actions\/checkout@/),
+      expect.stringMatching(/^actions\/upload-artifact@/),
+    ]);
+    expect(
+      steps.some(({ run }) => run?.includes('cargo test --locked --lib')),
+    ).toBe(true);
+    expect(
+      steps.some(({ run }) => run?.includes('scripts/build-rune-preview.sh')),
+    ).toBe(true);
+    const upload = steps.find(({ uses }) =>
+      uses?.startsWith('actions/upload-artifact@'),
+    );
+    expect(upload?.with?.path).toBe('tmp/rune-work-explorer/');
   });
 });

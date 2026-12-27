@@ -6,6 +6,7 @@ on:
     paths:
       - 'rune-explorer/**'
       - 'scripts/build-rune-preview.sh'
+      - 'scripts/smoke-rune-browser.py'
       - '.github/workflows/rune-preview.yml'
   workflow_dispatch:
 
@@ -45,4 +46,16 @@ jobs:
           name: rune-preview-${{ github.run_id }}-${{ github.run_attempt }}
           path: tmp/rune-work-explorer/
           if-no-files-found: error
+          retention-days: 3
+      - name: Install browser test dependency
+        run: python -m pip install --user playwright==1.62.0
+      - name: Test preview in desktop and mobile Chrome
+        run: python scripts/smoke-rune-browser.py
+      - name: Upload browser QA screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rune-browser-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: tmp/rune-browser-qa/
+          if-no-files-found: warn
           retention-days: 3

@@ -17,6 +17,8 @@
       .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
       .preview { margin: 2rem 0; border: 1px solid #81796c; border-radius: 12px; overflow: hidden; }
       canvas { display: block; width: 100%; }
+      [hidden] { display: none !important; }
+      .load { display: block; margin: 1rem; padding: .65rem 1rem; border-radius: 8px; border: 1px solid currentColor; font: inherit; cursor: pointer; }
       .status { margin: 1rem; }
       .links { display: grid; gap: 0.5rem; padding: 0; list-style: none; }
       .links a { display: block; min-height: 44px; padding: 0.5rem 0; }
@@ -31,8 +33,9 @@
       <h1>Explore the decisions behind the work.</h1>
       <p>Compare the documented scope of incubation, research, and programme reporting. Each example distinguishes evidence from outcomes not yet measured.</p>
       <div class="preview">
-        <p class="status" id="status" role="status">Loading optional Rune visualization…</p>
-        <canvas id="rune-portfolio" aria-label="Interactive case study comparison"></canvas>
+        <p class="status" id="status" role="status">The optional interactive preview needs WebGPU and a 12.6 MB uncompressed module.</p>
+        <button class="load" id="load-preview" type="button">Load Rune explorer</button>
+        <canvas id="rune-portfolio" hidden aria-label="Interactive case study comparison"></canvas>
       </div>
       <h2>Read the underlying work</h2>
       <ul class="links">
@@ -43,14 +46,51 @@
       <noscript><p>The interactive view needs WebAssembly. All case studies remain available above.</p></noscript>
     </main>
     <script type="module">
-      try {
-        const { default: init } = await import('./app.js?v=__RUNE_JS_HASH__');
-        await init({ module_or_path: './app_bg.wasm?v=__RUNE_WASM_HASH__' });
-        document.getElementById('status').textContent = 'Select a category to compare its documented scope.';
-      } catch {
-        document.getElementById('status').textContent = 'This browser could not load the interactive view. Use the case-study links below instead.';
-        document.getElementById('rune-portfolio').hidden = true;
-      }
+      const status = document.getElementById('status');
+      const canvas = document.getElementById('rune-portfolio');
+      const load = document.getElementById('load-preview');
+
+      const fallback = () => {
+        status.textContent = 'This browser could not load the interactive view. Use the case-study links below instead.';
+        canvas.hidden = true;
+        load.hidden = true;
+      };
+
+      const waitForControls = () => new Promise((resolve, reject) => {
+        const ready = () => document.querySelector('[data-rune-a11y] button, [data-rune-a11y] [role="button"]');
+        const observer = new MutationObserver(() => {
+          if (ready()) finish();
+        });
+        const timer = setTimeout(() => finish(new Error('Rune startup timed out')), 25000);
+        function finish(error) {
+          observer.disconnect();
+          clearTimeout(timer);
+          if (error) reject(error);
+          else resolve();
+        }
+        observer.observe(document.body, { childList: true, subtree: true });
+        if (ready()) finish();
+      });
+
+      load.addEventListener('click', async () => {
+        load.disabled = true;
+        status.textContent = 'Checking graphics support…';
+        try {
+          if (!navigator.gpu || !(await navigator.gpu.requestAdapter())) {
+            fallback();
+            return;
+          }
+          status.textContent = 'Loading Rune explorer…';
+          canvas.hidden = false;
+          const { default: init } = await import('./app.js?v=__RUNE_JS_HASH__');
+          await init({ module_or_path: './app_bg.wasm?v=__RUNE_WASM_HASH__' });
+          await waitForControls();
+          status.textContent = 'Select a category to compare its documented scope.';
+          load.hidden = true;
+        } catch {
+          fallback();
+        }
+      }, { once: true });
     </script>
   </body>
 </html>

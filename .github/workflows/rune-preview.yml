@@ -38,6 +38,12 @@ jobs:
           cargo test --locked --lib
       - name: Install compatible Wasm binding CLI
         run: cargo +1.99.1 install wasm-bindgen-cli --version 0.2.129 --locked
+
+      - name: Install WebAssembly size optimizer
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y binaryen
+          wasm-opt --version
       - name: Build preview (not a deployment)
         run: scripts/build-rune-preview.sh "$RUNNER_TEMP/rune"
       - name: Upload isolated browser preview

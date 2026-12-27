@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Work explorer | Arun Vithyasegar</title>
+    <style>
+      :root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif; background: #fcf7ed; color: #24231f; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      main { max-width: 760px; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+      a { color: #175bc1; }
+      h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.1; margin: 1rem 0; letter-spacing: -0.04em; }
+      p { max-width: 62ch; }
+      .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+      .preview { margin: 2rem 0; border: 1px solid #81796c; border-radius: 12px; overflow: hidden; }
+      canvas { display: block; width: 100%; }
+      .status { margin: 1rem; }
+      .links { display: grid; gap: 0.5rem; padding: 0; list-style: none; }
+      .links a { display: block; min-height: 44px; padding: 0.5rem 0; }
+      :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { :root { background: #16191c; color: #f1f5f3; } a { color: #9dc4ff; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="../case-studies/">← All case studies</a>
+      <p class="label">Arun Vithyasegar · Interactive work explorer</p>
+      <h1>Explore the decisions behind the work.</h1>
+      <p>Compare the documented scope of incubation, research, and programme reporting. Each example distinguishes evidence from outcomes not yet measured.</p>
+      <div class="preview">
+        <p class="status" id="status" role="status">Loading optional Rune visualization…</p>
+        <canvas id="rune-portfolio" aria-label="Interactive case study comparison"></canvas>
+      </div>
+      <h2>Read the underlying work</h2>
+      <ul class="links">
+        <li><a href="../case-studies/startup-kpi-dashboard/">Incubation pipeline and the 30-day SLA target</a></li>
+        <li><a href="../case-studies/mca-startup-intelligence/">Company intelligence across 309 sector folders</a></li>
+        <li><a href="../case-studies/programme-impact-reporting/">ETM 2026 and NIRF programme evidence</a></li>
+      </ul>
+      <noscript><p>The interactive view needs WebAssembly. All case studies remain available above.</p></noscript>
+    </main>
+    <script type="module">
+      try {
+        const { default: init } = await import('./app.js?v=__RUNE_JS_HASH__');
+        await init({ module_or_path: './app_bg.wasm?v=__RUNE_WASM_HASH__' });
+        document.getElementById('status').textContent = 'Select a category to compare its documented scope.';
+      } catch {
+        document.getElementById('status').textContent = 'This browser could not load the interactive view. Use the case-study links below instead.';
+        document.getElementById('rune-portfolio').hidden = true;
+      }
+    </script>
+  </body>
+</html>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import PageWrapper from '@/components/Template/PageWrapper';
 import { caseStudies } from '@/data/caseStudies';
 import { shipped } from '@/data/projects';
+import runeRelease from '@/data/rune-release.json';
 import { createPageMetadata } from '@/lib/metadata';
 export const metadata = createPageMetadata({
   title: 'Case studies',
@@ -22,15 +23,37 @@ export default function Page() {
           Non-confidential summaries of my contribution, the output and its
           limits. Internal records and founder information are not published.
         </p>
-        {caseStudies.map((study) => (
-          <section className="consulting-section" key={study.slug}>
-            <h3>
-              <Link href={`/case-studies/${study.slug}/`}>{study.title} →</Link>
-            </h3>
-            <p>{study.status}</p>
-            <p>{study.summary}</p>
-          </section>
-        ))}
+        {runeRelease.enabled && (
+          <div className="case-explorer-launch">
+            <div>
+              <p className="eyebrow">Optional interactive view</p>
+              <h3>Compare the evidence across my work</h3>
+              <p>Explore the three featured case studies visually with Rune.</p>
+            </div>
+            <a className="button" href="../rune-work-explorer/">
+              Launch work explorer <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        )}
+        <div className="case-evidence-grid">
+          {caseStudies.map((study) => (
+            <article className="case-evidence-card" key={study.slug}>
+              <p className="case-evidence-label">{study.label}</p>
+              <h3>{study.title}</h3>
+              <p className="case-evidence-scope">{study.scope}</p>
+              <p>{study.summary}</p>
+              <div className="case-evidence-footer">
+                <p>{study.status}</p>
+                <Link
+                  href={`/case-studies/${study.slug}/`}
+                  aria-label={`Read case study: ${study.title}`}
+                >
+                  Read case study <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
         <h2>Public project examples</h2>
         {shipped.slice(0, 2).map((project) => (
           <section className="consulting-section" key={project.title}>

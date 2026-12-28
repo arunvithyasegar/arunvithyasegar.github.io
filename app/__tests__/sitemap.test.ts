@@ -10,9 +10,12 @@ describe('sitemap', () => {
     );
   });
   it('includes the founder resource library', () => {
-    expect(sitemap().map((entry) => entry.url)).toContain(
-      `${SITE_URL}/startup-ecosystem/founder-resources/`,
-    );
+    expect(
+      sitemap().filter(
+        (entry) =>
+          entry.url === `${SITE_URL}/startup-ecosystem/founder-resources/`,
+      ),
+    ).toHaveLength(1);
   });
   it('does not invent modification dates for static pages', () => {
     const staticEntries = sitemap().filter(

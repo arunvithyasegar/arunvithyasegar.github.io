@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { founderNoteCount, founderTopics } from '@/data/founder-resources';
 import profile from '@/data/profile.json';
+import { FOUNDER_RESOURCES_PATH } from '@/data/routes';
 import HomePage from '../page';
 
 describe('portfolio homepage', () => {
@@ -37,9 +39,6 @@ describe('portfolio homepage', () => {
       expect(explore.querySelector(`a[href="${path}"]`)).toBeInTheDocument();
       expect(container.querySelector(path)).toBeInTheDocument();
     }
-    expect(
-      explore.querySelector('a[href^="/startup-ecosystem"]'),
-    ).toBeInTheDocument();
     for (const slug of [
       'startup-kpi-dashboard',
       'mca-startup-intelligence',
@@ -54,6 +53,31 @@ describe('portfolio homepage', () => {
         name: /From agriculture to startup ecosystems/i,
         level: 1,
       }),
+    ).toBeInTheDocument();
+  });
+  it('provides the founder library directly from the hero and footer', () => {
+    const { container } = render(<HomePage />);
+    const link = screen.getByRole('link', {
+      name: 'Explore founder resources',
+    });
+    expect(link).toHaveAttribute('href', FOUNDER_RESOURCES_PATH);
+    expect(container.querySelector('#intro')).toContainElement(link);
+    expect(
+      screen.getByText(
+        new RegExp(
+          `${founderNoteCount} linked notes across ${founderTopics.length} strategy topics`,
+        ),
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen
+        .getByRole('navigation', { name: 'Site' })
+        .querySelector(`a[href="${FOUNDER_RESOURCES_PATH}"]`),
+    ).toBeInTheDocument();
+    expect(
+      screen
+        .getByRole('navigation', { name: 'Site' })
+        .querySelector('a[href="/startup-ecosystem"]'),
     ).toBeInTheDocument();
   });
   it('shows documented scope instead of a generic workflow diagram', () => {

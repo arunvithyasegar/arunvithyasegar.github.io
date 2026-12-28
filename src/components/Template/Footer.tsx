@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import ContactIcons from '@/components/Contact/ContactIcons';
 import work from '@/data/resume/work';
-import routes from '@/data/routes';
+import routes, { FOUNDER_RESOURCES_PATH } from '@/data/routes';
 import { currentPosition } from '@/lib/career';
 import { SOURCE_REPOSITORY } from '@/lib/telemetry';
 import { smartQuotes } from '@/lib/typography';
@@ -10,7 +10,13 @@ import { AUTHOR_NAME } from '@/lib/utils';
 const groups = [
   {
     title: 'Explore',
-    paths: ['/case-studies', '/startup-ecosystem', '/projects', '/writing'],
+    paths: [
+      '/case-studies',
+      FOUNDER_RESOURCES_PATH,
+      '/startup-ecosystem',
+      '/projects',
+      '/writing',
+    ],
   },
   { title: 'Connect', paths: ['/resume', '/contact'] },
 ];

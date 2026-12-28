@@ -34,9 +34,6 @@ export default function HomePage() {
         <a href="#latest-writing">
           Writing <span aria-hidden="true">↓</span>
         </a>
-        <Link href="/startup-ecosystem/">
-          Founder resources <span aria-hidden="true">→</span>
-        </Link>
       </nav>
       <FeaturedStories />
       <FeaturedWork />

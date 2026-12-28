@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { isActiveRoute } from '../routes';
+import routes, { FOUNDER_RESOURCES_PATH } from '@/data/routes';
+import { activeRoutePath, isActiveRoute } from '../routes';
 
 describe('isActiveRoute', () => {
   it('matches exact routes and nested routes', () => {
@@ -18,5 +19,20 @@ describe('isActiveRoute', () => {
     expect(isActiveRoute('/', '/')).toBe(true);
     expect(isActiveRoute('/about', '/')).toBe(false);
     expect(isActiveRoute(null, '/')).toBe(false);
+  });
+});
+
+describe('activeRoutePath', () => {
+  it('selects one current route when the founder resource library is nested in the hub', () => {
+    expect(activeRoutePath(`${FOUNDER_RESOURCES_PATH}/`, routes)).toBe(
+      FOUNDER_RESOURCES_PATH,
+    );
+    expect(activeRoutePath('/startup-ecosystem/', routes)).toBe(
+      '/startup-ecosystem',
+    );
+    expect(activeRoutePath('/startup-ecosystem/pilot-to-purchase/', routes)).toBe(
+      '/startup-ecosystem',
+    );
+    expect(activeRoutePath(null, routes)).toBeUndefined();
   });
 });

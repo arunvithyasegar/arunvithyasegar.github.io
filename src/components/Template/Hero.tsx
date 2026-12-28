@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { RESUME_PDF_PATH } from '@/data/conversion';
+import { founderNoteCount, founderTopics } from '@/data/founder-resources';
 import profile from '@/data/profile.json';
+import { FOUNDER_RESOURCES_PATH } from '@/data/routes';
 import ThemePortrait from './ThemePortrait';
 
 export default function Hero() {
@@ -25,6 +27,15 @@ export default function Hero() {
           >
             Download resume
           </Link>
+        </div>
+        <div className="p-founder-entry">
+          <Link className="p-founder-link" href={FOUNDER_RESOURCES_PATH}>
+            Explore founder resources <span aria-hidden="true">→</span>
+          </Link>
+          <p>
+            {founderNoteCount} linked notes across {founderTopics.length} strategy
+            topics, from idea validation to growth and funding.
+          </p>
         </div>
       </div>
       <aside className="p-profile-card" aria-label="Current role">

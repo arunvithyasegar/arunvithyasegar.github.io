@@ -1,4 +1,6 @@
 import { AUTHOR_NAME } from '@/lib/utils';
+export const FOUNDER_RESOURCES_PATH = '/startup-ecosystem/founder-resources';
+
 export interface Route {
   label: string;
   path: string;
@@ -8,6 +10,7 @@ export interface Route {
 const routes: Route[] = [
   { index: true, label: AUTHOR_NAME, path: '/' },
   { label: 'Work', path: '/projects' },
+  { label: 'Founder resources', path: FOUNDER_RESOURCES_PATH },
   { label: 'Writing', path: '/writing' },
   { label: 'About', path: '/about' },
   { label: 'Resume', path: '/resume' },

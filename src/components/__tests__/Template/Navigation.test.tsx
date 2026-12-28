@@ -9,7 +9,10 @@ describe('Navigation', () => {
     for (const name of ['Primary', 'Quick links']) {
       const nav = within(screen.getByRole('navigation', { name }));
       const resourceLink = nav.getByRole('link', {
-        name: name === 'Primary' ? 'Founder resources' : 'Founders – resource library',
+        name:
+          name === 'Primary'
+            ? 'Founder resources'
+            : 'Founders – resource library',
       });
       expect(resourceLink).toHaveAttribute('href', FOUNDER_RESOURCES_PATH);
       for (const label of ['Work', 'Contact']) {

@@ -30,9 +30,9 @@ describe('activeRoutePath', () => {
     expect(activeRoutePath('/startup-ecosystem/', routes)).toBe(
       '/startup-ecosystem',
     );
-    expect(activeRoutePath('/startup-ecosystem/pilot-to-purchase/', routes)).toBe(
-      '/startup-ecosystem',
-    );
+    expect(
+      activeRoutePath('/startup-ecosystem/pilot-to-purchase/', routes),
+    ).toBe('/startup-ecosystem');
     expect(activeRoutePath(null, routes)).toBeUndefined();
   });
 });

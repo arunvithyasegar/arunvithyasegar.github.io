@@ -12,7 +12,8 @@ describe('sitemap', () => {
   it('includes the founder resource library', () => {
     expect(
       sitemap().filter(
-        (entry) => entry.url === `${SITE_URL}/startup-ecosystem/founder-resources/`,
+        (entry) =>
+          entry.url === `${SITE_URL}/startup-ecosystem/founder-resources/`,
       ),
     ).toHaveLength(1);
   });

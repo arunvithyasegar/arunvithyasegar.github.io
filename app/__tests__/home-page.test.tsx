@@ -70,14 +70,14 @@ describe('portfolio homepage', () => {
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('navigation', { name: 'Site' }).querySelector(
-        `a[href="${FOUNDER_RESOURCES_PATH}"]`,
-      ),
+      screen
+        .getByRole('navigation', { name: 'Site' })
+        .querySelector(`a[href="${FOUNDER_RESOURCES_PATH}"]`),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('navigation', { name: 'Site' }).querySelector(
-        'a[href="/startup-ecosystem"]',
-      ),
+      screen
+        .getByRole('navigation', { name: 'Site' })
+        .querySelector('a[href="/startup-ecosystem"]'),
     ).toBeInTheDocument();
   });
   it('shows documented scope instead of a generic workflow diagram', () => {

@@ -33,8 +33,8 @@ export default function Hero() {
             Explore founder resources <span aria-hidden="true">→</span>
           </Link>
           <p>
-            {founderNoteCount} linked notes across {founderTopics.length} strategy
-            topics, from idea validation to growth and funding.
+            {founderNoteCount} linked notes across {founderTopics.length}{' '}
+            strategy topics, from idea validation to growth and funding.
           </p>
         </div>
       </div>

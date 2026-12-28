@@ -24,7 +24,7 @@ export default function HomePage() {
       />
       <Hero />
       <nav className="p-explore" aria-label="Explore the portfolio">
-        <span>Find what interests you</span>
+        <span>On this page</span>
         <a href="#selected-work">
           Case studies <span aria-hidden="true">↓</span>
         </a>
@@ -35,7 +35,7 @@ export default function HomePage() {
           Writing <span aria-hidden="true">↓</span>
         </a>
         <Link href="/startup-ecosystem/">
-          Startup resources <span aria-hidden="true">→</span>
+          Founder resources <span aria-hidden="true">→</span>
         </Link>
       </nav>
       <FeaturedStories />
@@ -44,7 +44,7 @@ export default function HomePage() {
       <section className="p-section p-background" aria-labelledby="home-about">
         <div>
           <p className="p-overline">A little about me</p>
-          <h2 id="home-about">From agriculture to startup ecosystems.</h2>
+          <h2 id="home-about">My path across sectors.</h2>
         </div>
         <div className="p-background-copy">
           <p>

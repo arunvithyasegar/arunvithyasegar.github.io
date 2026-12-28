@@ -8,11 +8,10 @@ export default function Hero() {
     <section id="intro" className="p-hero" aria-labelledby="home-headline">
       <div className="p-hero-copy">
         <p className="p-overline">Portfolio · {profile.currentCity}</p>
-        <h1 id="home-headline">I turn data into clearer decisions.</h1>
+        <h1 id="home-headline">From agriculture to startup ecosystems.</h1>
         <p className="p-intro">
-          I’m {profile.name}. I work across startup ecosystems, business
-          analysis and digital operations, translating research and data into
-          workflows that teams can use.
+          I’m {profile.name}. I turn sector research, business analytics and
+          startup operations into evidence founders and teams can act on.
         </p>
         <div className="p-actions">
           <Link className="p-button p-primary" href="#selected-work">

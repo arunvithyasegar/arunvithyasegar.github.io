@@ -138,3 +138,26 @@ describe('writing post structured data', () => {
     });
   });
 });
+
+describe('Startup School course content', () => {
+  it('renders all 19 course sessions only on the YC article', async () => {
+    const course = renderToStaticMarkup(
+      await PostPage({
+        params: Promise.resolve({ slug: 'yc-startup-school-notes' }),
+      }),
+    );
+    expect(course).toContain('aria-label="Startup School lectures"');
+    expect(course).toContain('0 of 19 completed');
+    expect(course).toContain('How to evaluate startup ideas');
+
+    const other = renderToStaticMarkup(
+      await PostPage({
+        params: Promise.resolve({
+          slug: 'a-board-ready-arr-and-kpi-dashboard',
+        }),
+      }),
+    );
+    expect(other).not.toContain('aria-label="Startup School lectures"');
+    expect(other).not.toContain('How to evaluate startup ideas');
+  });
+});

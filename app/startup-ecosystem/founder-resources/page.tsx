@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import AiSkillTree from '@/components/Founders/AiSkillTree';
+import HackerNewsInsights from '@/components/Founders/HackerNewsInsights';
 import ResourceExplorer from '@/components/Founders/ResourceExplorer';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
@@ -79,8 +80,10 @@ export default function FounderResourcesPage() {
           <Link href="/writing/a-board-ready-arr-and-kpi-dashboard/">
             Track startup KPIs
           </Link>
+          <a href="#hacker-news-insights">Hacker News insights</a>
         </nav>
         <ResourceExplorer />
+        <HackerNewsInsights />
         <AiSkillTree />
         <section
           className="consulting-section"

@@ -26,7 +26,7 @@ export default function Page() {
           limits. Internal records and founder information are not published.
         </p>
         {runeRelease.enabled && (
-          <div className="case-explorer-launch">
+          <div className="rx-launch">
             <div>
               <p className="eyebrow">Optional interactive view</p>
               <h3>Compare the evidence across my work</h3>
@@ -37,14 +37,14 @@ export default function Page() {
             </a>
           </div>
         )}
-        <div className="case-evidence-grid">
+        <div className="rx-grid">
           {caseStudies.map((study) => (
-            <article className="case-evidence-card" key={study.slug}>
-              <p className="case-evidence-label">{study.label}</p>
+            <article className="rx-card" key={study.slug}>
+              <p className="rx-label">{study.label}</p>
               <h3>{study.title}</h3>
-              <p className="case-evidence-scope">{study.scope}</p>
+              <p className="rx-scope">{study.scope}</p>
               <p>{study.summary}</p>
-              <div className="case-evidence-footer">
+              <div className="rx-foot">
                 <p>{study.status}</p>
                 <Link
                   href={`/case-studies/${study.slug}/`}

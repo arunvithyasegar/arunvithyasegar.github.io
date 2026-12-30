@@ -107,7 +107,8 @@ export default function Page() {
             <Link href="/startup-ecosystem/incubator-application-readiness/">
               incubator application evaluation rubric
             </Link>{' '}
-            to assess evidence, practise your pitch and plan your next milestone.
+            to assess evidence, practise your pitch and plan your next
+            milestone.
           </p>
           <h2>Where to start your search in India</h2>
           <ul>

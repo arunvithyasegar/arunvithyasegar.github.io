@@ -1,40 +1,342 @@
 {
-  "fetchedAt": "2026-12-30T17:11:31.028Z",
+  "fetchedAt": "2026-12-30T22:46:51.637Z",
   "feeds": {
     "topstories": [
       51120999,
-      51090202,
       51120884,
-      51117176,
-      51119282,
-      51118740
+      51125003,
+      51123718,
+      51121362,
+      51120843
     ],
     "showstories": [
-      51117176,
-      51120782,
-      51104864,
-      51120460,
-      51120331,
-      51102137
+      51122864,
+      51125453,
+      51124471,
+      51124429,
+      51102137,
+      51121230
     ],
     "askstories": [
+      51122670,
       51109767,
       51119725,
-      51104172,
-      51103021,
-      51118980,
-      51119526
+      51122939,
+      51124603,
+      51104172
     ]
   },
   "stories": [
     {
       "id": 51120999,
       "title": "Ladybird is now available for Windows",
-      "score": 109,
-      "comments": 16,
+      "score": 779,
+      "comments": 387,
       "url": "https://ladybird.org/posts/windows-alpha/",
       "publishedAt": "2026-12-30T16:50:14.000Z",
-      "lastSeen": "2026-12-30T17:11:31.028Z"
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51120884,
+      "title": "How LLMs work, an intuitive and visual guide",
+      "score": 587,
+      "comments": 117,
+      "url": "https://www.jonathanlhuang.com/llms/",
+      "publishedAt": "2026-12-30T16:38:29.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51125003,
+      "title": "Cryptography's Main-Character-Syndrome Problem",
+      "score": 53,
+      "comments": 6,
+      "url": "https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html",
+      "publishedAt": "2026-12-30T21:55:29.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51123718,
+      "title": "RSS is the best social media network/platform/protocol, here's why",
+      "score": 227,
+      "comments": 80,
+      "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
+      "publishedAt": "2026-12-30T20:12:23.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51121362,
+      "title": "Down the USB-C rabbit hole",
+      "score": 258,
+      "comments": 155,
+      "url": "https://chuck.is/usb-c/",
+      "publishedAt": "2026-12-30T17:21:28.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51120843,
+      "title": "Shrooms.md – recreational drugs for your agent",
+      "score": 315,
+      "comments": 110,
+      "url": "https://github.com/xraymemory/shrooms.md",
+      "publishedAt": "2026-12-30T16:34:35.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51123175,
+      "title": "Two disjoint Riemann Hypothesis proofs in constantterm/gln, no Challenge.lean",
+      "score": 64,
+      "comments": 42,
+      "url": "https://massr.net/maths/two-synthetic-rh/",
+      "publishedAt": "2026-12-30T19:38:51.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51125212,
+      "title": "BBB(3, 3) > 10 ↑↑↑ 3",
+      "score": 13,
+      "comments": 0,
+      "url": "https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html",
+      "publishedAt": "2026-12-30T22:09:49.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51122861,
+      "title": "My Dinner with Rasputin (1924)",
+      "score": 41,
+      "comments": 12,
+      "url": "https://longreads.com/2016/05/03/my-dinner-with-rasputin-2/",
+      "publishedAt": "2026-12-30T19:16:23.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51123381,
+      "title": "Terminal Graphics Kit",
+      "score": 51,
+      "comments": 26,
+      "url": "https://www.tgk.dev/",
+      "publishedAt": "2026-12-30T19:51:05.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51102497,
+      "title": "Why Copenhagen is the coolest place to knit",
+      "score": 20,
+      "comments": 12,
+      "url": "https://www.ft.com/content/6ebd4c64-5dfc-4386-baca-1c495d3d1027",
+      "publishedAt": "2026-12-29T12:12:20.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51122943,
+      "title": "Past Imperfect: The art of telling the full story",
+      "score": 27,
+      "comments": 5,
+      "url": "https://yalereview.org/article/yiyun-li-past-imperfect",
+      "publishedAt": "2026-12-30T19:22:42.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51122864,
+      "title": "Show HN: Strict – Peer-to-peer Mac screen sharing powered by Tailscale",
+      "score": 42,
+      "comments": 20,
+      "url": "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
+      "publishedAt": "2026-12-30T19:16:35.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51125453,
+      "title": "Show HN: Refactory, automated TypeScript refactoring with Lean 4 proofs",
+      "score": 2,
+      "comments": 0,
+      "url": "https://refactory.uriv.me/",
+      "publishedAt": "2026-12-30T22:26:59.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51124471,
+      "title": "Show HN: Nodra",
+      "score": 4,
+      "comments": 2,
+      "url": "https://playnodra.com/",
+      "publishedAt": "2026-12-30T21:14:49.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51124429,
+      "title": "Show HN: Paulette 1, a frontier model with 8 billion experts",
+      "score": 3,
+      "comments": 1,
+      "url": "https://askpaulette.com/",
+      "publishedAt": "2026-12-30T21:11:15.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51102137,
+      "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+      "score": 187,
+      "comments": 49,
+      "url": "https://github.com/colombo-77/trapman",
+      "publishedAt": "2026-12-29T11:30:35.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51121230,
+      "title": "Show HN: Much Faster Rust Compiles",
+      "score": 21,
+      "comments": 13,
+      "url": "https://github.com/eisbaw/rustc-brr",
+      "publishedAt": "2026-12-30T17:09:31.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51123786,
+      "title": "Show HN: I indexed 200k UI components so Claude stops building its own",
+      "score": 3,
+      "comments": 0,
+      "url": "https://github.com/mishafyi/OpenDesign-MCP",
+      "publishedAt": "2026-12-30T20:18:17.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51121498,
+      "title": "Show HN: Hack is now optimized for iPhone Duo, plus toggle to block AI posts",
+      "score": 16,
+      "comments": 3,
+      "publishedAt": "2026-12-30T17:32:29.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51079151,
+      "title": "Show HN: gpucc – An experimental fully GPU-based C compiler",
+      "score": 132,
+      "comments": 68,
+      "url": "https://github.com/kklemon/gpucc",
+      "publishedAt": "2026-12-27T22:56:12.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51123527,
+      "title": "Show HN: I parse the NBA's injury report PDFs to warn fantasy players",
+      "score": 3,
+      "comments": 0,
+      "url": "https://courtriskradar.com/",
+      "publishedAt": "2026-12-30T19:58:52.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51099219,
+      "title": "Show HN: Melbourne in 3D, with its real trams, trains and buses moving live",
+      "score": 138,
+      "comments": 61,
+      "url": "https://melb.now/",
+      "publishedAt": "2026-12-29T05:12:17.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51123027,
+      "title": "Show HN: Build your own hacking lab on Ubuntu instead of Kali",
+      "score": 3,
+      "comments": 1,
+      "url": "https://github.com/haccer/hacking-lab",
+      "publishedAt": "2026-12-30T19:28:32.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51122670,
+      "title": "Ask HN: Which Linux distros are your favs?",
+      "score": 41,
+      "comments": 78,
+      "publishedAt": "2026-12-30T19:03:14.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51109767,
+      "title": "Ask HN: Best short but information dense books?",
+      "score": 810,
+      "comments": 530,
+      "publishedAt": "2026-12-29T20:50:58.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51119725,
+      "title": "Ask HN: How has your attention span changed in 2026?",
+      "score": 35,
+      "comments": 35,
+      "publishedAt": "2026-12-30T15:07:32.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51122939,
+      "title": "Ask HN: Why is RAM expensive on SoC?",
+      "score": 8,
+      "comments": 5,
+      "publishedAt": "2026-12-30T19:22:26.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51124603,
+      "title": "What RSS feeds to you follow?",
+      "score": 2,
+      "comments": 3,
+      "publishedAt": "2026-12-30T21:25:23.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51104172,
+      "title": "Ask HN: With cheap cracked LLMs – will jailbreaking \"freemium\" services bloom?",
+      "score": 88,
+      "comments": 73,
+      "publishedAt": "2026-12-29T14:28:09.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51103021,
+      "title": "Ask HN: Why Build a Software Factory?",
+      "score": 97,
+      "comments": 118,
+      "publishedAt": "2026-12-29T13:01:28.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51119518,
+      "title": "Ask HN: Programming languages and projects that alter your mental state",
+      "score": 5,
+      "comments": 6,
+      "publishedAt": "2026-12-30T14:52:59.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51122197,
+      "title": "Ask HN: Where are FastRender web engine and Anthropic's compiler a year later?",
+      "score": 4,
+      "comments": 1,
+      "publishedAt": "2026-12-30T18:30:37.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51120462,
+      "title": "Ask HN: Any real evidence that ANT cares about \"safety?\"",
+      "score": 5,
+      "comments": 2,
+      "publishedAt": "2026-12-30T16:05:33.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51108165,
+      "title": "Ask HN: What is the end game of AI?",
+      "score": 66,
+      "comments": 170,
+      "publishedAt": "2026-12-29T18:59:30.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
+    },
+    {
+      "id": 51118980,
+      "title": "Ask HN: What do you think about machines that think?",
+      "score": 6,
+      "comments": 7,
+      "publishedAt": "2026-12-30T14:00:48.000Z",
+      "lastSeen": "2026-12-30T22:46:51.637Z"
     },
     {
       "id": 51090202,
@@ -42,15 +344,6 @@
       "score": 863,
       "comments": 574,
       "publishedAt": "2026-12-28T16:44:20.000Z",
-      "lastSeen": "2026-12-30T17:11:31.028Z"
-    },
-    {
-      "id": 51120884,
-      "title": "How LLMs work, an intuitive and visual guide",
-      "score": 22,
-      "comments": 1,
-      "url": "https://www.jonathanlhuang.com/llms/",
-      "publishedAt": "2026-12-30T16:38:29.000Z",
       "lastSeen": "2026-12-30T17:11:31.028Z"
     },
     {
@@ -126,14 +419,6 @@
       "lastSeen": "2026-12-30T17:11:31.028Z"
     },
     {
-      "id": 51109767,
-      "title": "Ask HN: Best short but information dense books?",
-      "score": 741,
-      "comments": 493,
-      "publishedAt": "2026-12-29T20:50:58.000Z",
-      "lastSeen": "2026-12-30T17:11:31.028Z"
-    },
-    {
       "id": 51120782,
       "title": "Show HN: Samizdat – A two-player card game played with standard playing cards",
       "score": 3,
@@ -170,15 +455,6 @@
       "lastSeen": "2026-12-30T17:11:31.028Z"
     },
     {
-      "id": 51102137,
-      "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-      "score": 169,
-      "comments": 46,
-      "url": "https://github.com/colombo-77/trapman",
-      "publishedAt": "2026-12-29T11:30:35.000Z",
-      "lastSeen": "2026-12-30T17:11:31.028Z"
-    },
-    {
       "id": 51120078,
       "title": "Show HN: Mpl-rs – Static 2D plotting in Rust (PNG/SVG/PDF) with Python bindings",
       "score": 2,
@@ -206,24 +482,6 @@
       "lastSeen": "2026-12-30T17:11:31.028Z"
     },
     {
-      "id": 51099219,
-      "title": "Show HN: Melbourne in 3D, with its real trams, trains and buses moving live",
-      "score": 132,
-      "comments": 60,
-      "url": "https://melb.now/",
-      "publishedAt": "2026-12-29T05:12:17.000Z",
-      "lastSeen": "2026-12-30T17:11:31.028Z"
-    },
-    {
-      "id": 51079151,
-      "title": "Show HN: gpucc – An experimental fully GPU-based C compiler",
-      "score": 129,
-      "comments": 67,
-      "url": "https://github.com/kklemon/gpucc",
-      "publishedAt": "2026-12-27T22:56:12.000Z",
-      "lastSeen": "2026-12-30T17:11:31.028Z"
-    },
-    {
       "id": 51119768,
       "title": "Show HN: Xrpc.sh – Zero-KYC multi-chain RPC, MCP (24 tools), L402 and x402",
       "score": 2,
@@ -233,59 +491,11 @@
       "lastSeen": "2026-12-30T17:11:31.028Z"
     },
     {
-      "id": 51119725,
-      "title": "Ask HN: How has your attention span changed in 2026?",
-      "score": 6,
-      "comments": 3,
-      "publishedAt": "2026-12-30T15:07:32.000Z",
-      "lastSeen": "2026-12-30T17:11:31.028Z"
-    },
-    {
-      "id": 51104172,
-      "title": "Ask HN: With cheap cracked LLMs – will jailbreaking \"freemium\" services bloom?",
-      "score": 85,
-      "comments": 71,
-      "publishedAt": "2026-12-29T14:28:09.000Z",
-      "lastSeen": "2026-12-30T17:11:31.028Z"
-    },
-    {
-      "id": 51103021,
-      "title": "Ask HN: Why Build a Software Factory?",
-      "score": 93,
-      "comments": 111,
-      "publishedAt": "2026-12-29T13:01:28.000Z",
-      "lastSeen": "2026-12-30T17:11:31.028Z"
-    },
-    {
-      "id": 51118980,
-      "title": "Ask HN: What do you think about machines that think?",
-      "score": 5,
-      "comments": 5,
-      "publishedAt": "2026-12-30T14:00:48.000Z",
-      "lastSeen": "2026-12-30T17:11:31.028Z"
-    },
-    {
       "id": 51119526,
       "title": "Google Antigravity Please Learn",
       "score": 3,
       "comments": 1,
       "publishedAt": "2026-12-30T14:53:35.000Z",
-      "lastSeen": "2026-12-30T17:11:31.028Z"
-    },
-    {
-      "id": 51119518,
-      "title": "Ask HN: Programming languages and projects that alter your mental state",
-      "score": 3,
-      "comments": 3,
-      "publishedAt": "2026-12-30T14:52:59.000Z",
-      "lastSeen": "2026-12-30T17:11:31.028Z"
-    },
-    {
-      "id": 51108165,
-      "title": "Ask HN: What is the end game of AI?",
-      "score": 65,
-      "comments": 164,
-      "publishedAt": "2026-12-29T18:59:30.000Z",
       "lastSeen": "2026-12-30T17:11:31.028Z"
     },
     {

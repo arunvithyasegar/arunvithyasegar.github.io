@@ -12,6 +12,7 @@
   },
   "scripts": {
     "dev": "next dev --turbopack",
+    "prebuild": "node scripts/prepare-history.mjs",
     "build": "next build --webpack",
     "lint": "biome check .",
     "type-check": "tsc --noEmit",

@@ -13,7 +13,34 @@ permissions:
   contents: read
 
 jobs:
+  detect-languages:
+    name: Detect tracked Python source
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.languages.outputs.matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Select analysis languages
+        id: languages
+        shell: bash
+        run: |
+          # Keep Actions and JavaScript/TypeScript covered on every run.
+          # CodeQL cannot initialize a Python database without source files.
+          # Re-enable Python automatically whenever tracked Python files exist.
+          python_files=$(git ls-files -- '*.py' '*.pyw' '*.pyi' | wc -l)
+          echo "Tracked Python source files: $python_files"
+          if (( python_files > 0 )); then
+            echo 'matrix={"include":[{"language":"actions","build-mode":"none"},{"language":"javascript-typescript","build-mode":"none"},{"language":"python","build-mode":"none"}]}' >> "$GITHUB_OUTPUT"
+          else
+            echo 'matrix={"include":[{"language":"actions","build-mode":"none"},{"language":"javascript-typescript","build-mode":"none"}]}' >> "$GITHUB_OUTPUT"
+            echo 'No tracked Python sources; Python analysis is not applicable to this revision.'
+          fi
+
   analyze:
+    needs: detect-languages
     name: Analyze (${{ matrix.language }})
     runs-on: ubuntu-latest
     permissions:
@@ -23,14 +50,7 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - language: actions
-            build-mode: none
-          - language: javascript-typescript
-            build-mode: none
-          - language: python
-            build-mode: none
+      matrix: ${{ fromJSON(needs.detect-languages.outputs.matrix) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

@@ -675,3 +675,89 @@ a.service-card:hover {
     max-width: none;
   }
 }
+
+/* Evidence-first cards retain native headings and links without JavaScript. */
+.rx-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 2rem 3rem;
+}
+.rx-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.75rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-bg);
+  overflow-wrap: anywhere;
+}
+.rx-card:focus-within {
+  border-color: var(--color-accent);
+}
+.rx-card > h3 {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.rx-card > p,
+.rx-foot > p {
+  margin: 0;
+}
+.rx-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-fg-light);
+}
+.rx-scope {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.rx-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-fg-light);
+}
+.rx-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.rx-launch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface-subtle);
+}
+.rx-launch :is(h3, p) {
+  margin: 0;
+}
+.rx-launch > div {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .rx-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

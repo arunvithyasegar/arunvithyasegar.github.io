@@ -1,0 +1,67 @@
+name: Rune preview
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'rune-explorer/**'
+      - 'scripts/build-rune-preview.sh'
+      - 'scripts/smoke-rune-browser.py'
+      - '.github/workflows/rune-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rune-preview:
+    name: Compile and test Rune explorer
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out portfolio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.99.1 --profile minimal --target wasm32-unknown-unknown
+      - name: Fetch pinned Rune source
+        run: |
+          git init "$RUNNER_TEMP/rune"
+          git -C "$RUNNER_TEMP/rune" remote add origin https://github.com/anomalyco/rune.git
+          git -C "$RUNNER_TEMP/rune" fetch --depth 1 origin fe9b5cfd5409a32d66958d3ecad4645197ae2c75
+          git -C "$RUNNER_TEMP/rune" checkout --detach FETCH_HEAD
+      - name: Verify browser target and native interaction tests
+        working-directory: rune-explorer
+        run: |
+          cargo check --locked --target wasm32-unknown-unknown --lib
+          cargo test --locked --lib
+      - name: Install compatible Wasm binding CLI
+        run: cargo +1.99.1 install wasm-bindgen-cli --version 0.2.129 --locked
+
+      - name: Install WebAssembly size optimizer
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y binaryen
+          wasm-opt --version
+      - name: Build preview (not a deployment)
+        run: scripts/build-rune-preview.sh "$RUNNER_TEMP/rune"
+      - name: Upload isolated browser preview
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rune-preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: tmp/rune-work-explorer/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Install browser test dependency
+        run: python -m pip install --user playwright==1.62.0
+      - name: Test preview in desktop and mobile Chrome
+        run: python scripts/smoke-rune-browser.py
+      - name: Upload browser QA screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rune-browser-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: tmp/rune-browser-qa/
+          if-no-files-found: warn
+          retention-days: 3

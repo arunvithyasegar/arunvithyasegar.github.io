@@ -40,3 +40,6 @@ Thumbs.db
 # Local Cloudflare state and development secrets
 .wrangler/
 .dev.vars*
+
+# Local Rust preview build
+/rune-explorer/target/

@@ -174,3 +174,38 @@ describe('CodeQL scanning safeguards', () => {
     ).toBe(true);
   });
 });
+
+describe('Rune preview isolation', () => {
+  it('only compiles, tests and uploads a read-only preview', () => {
+    const runeWorkflow = workflows.find(
+      ({ name }) => name === 'rune-preview.yml',
+    );
+    if (!runeWorkflow) throw new Error('Rune preview workflow is missing');
+    const { workflow } = runeWorkflow;
+    expect(Object.keys(workflow.jobs)).toEqual(['rune-preview']);
+    expect(workflow.permissions).toEqual({ contents: 'read' });
+    expect(workflow.jobs['rune-preview'].permissions).toBeUndefined();
+    const steps = stepsOf(workflow);
+    expect(steps.filter(({ uses }) => uses).map(({ uses }) => uses)).toEqual([
+      expect.stringMatching(/^actions\/checkout@/),
+      expect.stringMatching(/^actions\/upload-artifact@/),
+      expect.stringMatching(/^actions\/upload-artifact@/),
+    ]);
+    expect(
+      steps.some(({ run }) => run?.includes('cargo test --locked --lib')),
+    ).toBe(true);
+    expect(
+      steps.some(({ run }) => run?.includes('scripts/build-rune-preview.sh')),
+    ).toBe(true);
+    expect(
+      steps.some(({ run }) => run === 'python scripts/smoke-rune-browser.py'),
+    ).toBe(true);
+    const uploads = steps.filter(({ uses }) =>
+      uses?.startsWith('actions/upload-artifact@'),
+    );
+    expect(uploads.map(({ with: inputs }) => inputs?.path)).toEqual([
+      'tmp/rune-work-explorer/',
+      'tmp/rune-browser-qa/',
+    ]);
+  });
+});

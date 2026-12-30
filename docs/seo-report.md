@@ -1,6 +1,6 @@
 # Search improvements for arunvithyasegar.in
 
-The seo-improvements branch preserves every public URL and adds seven directories under Writing. No redirect changes, new dependencies, navigation menu edits, contact changes or PDF changes. The main branch and production are unchanged.
+The seo-improvements branch preserves every public URL and adds seven directories under Writing. No redirect changes, new dependencies, navigation menu edits, contact changes or PDF changes. The comparison below uses the original audit baseline. The subsequent integration includes the live AI skill tree on Founder Resources.
 
 ## What changed
 
@@ -9,6 +9,12 @@ The seo-improvements branch preserves every public URL and adds seven directorie
 3. The sitemap reads Git timestamps for page files, notes and shared datasets. The CI build fetches full history. The existing robots file already points at the sitemap. Person and WebSite data remain shared across routes. Article markup covers all four cases and BlogPosting dates track Markdown history. All inner content pages have visible and structured breadcrumbs.
 4. [Writing](https://arunvithyasegar.in/writing/) serves as the directory. Each new page links to notes, cases, an existing resource and Contact. Each Markdown note links to three related notes ordered by shared topics. Case and project detail pages link back to notes. The standalone calculator also links to three notes and idea validation.
 5. [Ten editorial briefs](content-briefs.md) stay unpublished. [Measurement instructions](seo-measurement.md) cover search verification, organic landing pages, existing Tag Manager events and the export check.
+
+## Integration review
+
+The Founder Resources search title and description now mention the interactive AI skill tree. The sitemap considers changes to its exercise content. GitHub builds run the SEO checker on each export, including checks for duplicate snippets, language, breadcrumbs and article types.
+
+The apex served the Google ownership file with the expected content. No Google or Bing verification meta tag appeared on the live homepage during review. Only the account dashboards can confirm current access. Cloudflare hosts the authoritative DNS. The www hostname still returned 522.
 
 ## New routes
 

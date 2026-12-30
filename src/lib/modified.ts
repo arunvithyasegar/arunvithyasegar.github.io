@@ -32,7 +32,10 @@ export function modified(path: string): string | undefined {
     if (path === '/resume/') sources.push('src/data/resume');
     if (path === '/about/') sources.push('src/data/about.ts');
     if (slug === 'founder-resources')
-      sources.push('src/data/founder-resources.ts');
+      sources.push(
+        'src/data/founder-resources.ts',
+        'src/components/Founders/AiSkillTree.tsx',
+      );
     return (
       execFileSync('git', ['log', '-1', '--format=%cI', '--', ...sources], {
         encoding: 'utf8',

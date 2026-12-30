@@ -96,9 +96,9 @@ export const snippets: Record<string, { title: string; description: string }> =
         'Explore discussion topics with Arun Vithyasegar, from incubation pipeline reporting and company research to programme impact and practical KPI definitions.',
     },
     '/startup-ecosystem/founder-resources/': {
-      title: 'Founder Resources for Startup Strategy',
+      title: 'Founder Resources and AI Skill Tree',
       description:
-        'Browse founder exercises and study notes from YC Startup School and Stanford’s First 100 Days. Choose a startup question and use the links to explore it.',
+        'Practise AI skills for customer research, product experiments and analytics. Explore YC Startup School notes and Stanford lectures for startup founders.',
     },
     '/startup-ecosystem/': {
       title: 'Tamil Nadu Startup Ecosystem Guide',

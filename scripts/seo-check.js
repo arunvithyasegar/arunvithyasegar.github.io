@@ -4,6 +4,8 @@ import { JSDOM } from 'jsdom';
 
 const origin = 'https://arunvithyasegar.in';
 const urls = new Set();
+const titles = new Set();
+const descriptions = new Set();
 let failed = false;
 function fail(file, message) {
   failed = true;
@@ -36,10 +38,12 @@ for (const entry of readdirSync('out', { recursive: true })) {
       fail(file, 'Expected one nonempty H1');
     const scripts = doc.querySelectorAll('script[type="application/ld+json"]');
     if (!scripts.length) fail(file, 'Missing JSON-LD');
+    const types = new Set();
     for (const script of scripts) {
       try {
         const data = JSON.parse(script.textContent);
         const nodes = data['@graph'] ?? [data];
+        for (const node of nodes) types.add(node['@type']);
         if (
           !data['@context'] ||
           !nodes.length ||
@@ -53,6 +57,26 @@ for (const entry of readdirSync('out', { recursive: true })) {
     if (!errorPage) {
       const expected = origin + '/' + file.replace(/index\.html$/, '');
       if (canonical !== expected) fail(file, 'Incorrect canonical');
+      const description = doc
+        .querySelector('meta[name="description"]')
+        ?.content.trim();
+      if (titles.has(doc.title)) fail(file, 'Duplicate page title');
+      if (descriptions.has(description)) fail(file, 'Duplicate description');
+      titles.add(doc.title);
+      descriptions.add(description);
+      if (doc.documentElement.lang !== 'en-IN') fail(file, 'Expected en-IN');
+      if (file !== 'index.html' && !types.has('BreadcrumbList'))
+        fail(file, 'Missing breadcrumb markup');
+      if (
+        /^case-studies\/[^/]+\/index.html$/.test(file) &&
+        !types.has('Article')
+      )
+        fail(file, 'Missing case article');
+      if (
+        /^writing\/[^/]+\/index.html$/.test(file) &&
+        !types.has('BlogPosting')
+      )
+        fail(file, 'Missing note markup');
       urls.add(expected);
     }
   }

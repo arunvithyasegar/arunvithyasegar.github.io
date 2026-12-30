@@ -2,8 +2,8 @@
 
 ## Verify the production host
 
-1. Add the Domain property arunvithyasegar.in in Google Search Console. Copy its TXT record to the DNS provider and verify after propagation. Keep the record. For a URL-prefix property at https://arunvithyasegar.in/ use the supplied HTML tag through Next metadata.verification.google instead. The existing Google verification file does not confirm current access.
-2. In Bing Webmaster Tools, import the verified Search Console property or add the HTTPS site, then verify the supplied DNS CNAME or msvalidate.01 meta value. Keep tokens out of visible page copy.
+1. Add the Domain property arunvithyasegar.in in Google Search Console. Copy its TXT record to the DNS provider and verify after propagation. Keep the record. For the URL-prefix property https://arunvithyasegar.in/ check whether Google offers the existing HTML verification file for your account. For tag verification set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION to the supplied content value in the production build environment. The existing Google verification file does not confirm current access.
+2. In Bing Webmaster Tools, import the verified Search Console property or add the HTTPS site, then verify the supplied DNS CNAME or msvalidate.01 meta value. The layout reads NEXT_PUBLIC_BING_SITE_VERIFICATION for the Bing tag. Set these values in the builder that serves the live domain. The GitHub workflow reads repository variables and Cloudflare Workers Builds uses its own build settings.
 3. Submit https://arunvithyasegar.in/sitemap.xml to both after release. Inspect home, a hub, a note and a case. Compare rendered HTML, selected canonical, HTTP status and index coverage. Inspect both mobile and desktop.
 
 ## Weekly review

@@ -224,6 +224,9 @@ jobs:
       - name: Verify export
         run: npm run verify-export
 
+      - name: Check search metadata and structured data
+        run: node scripts/seo-check.js
+
       - name: Verify production smoke checks against the export
         run: node scripts/verify-live.mjs --export-only
 

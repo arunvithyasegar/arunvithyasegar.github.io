@@ -194,9 +194,10 @@ it('scrolls the document smoothly only behind the attribute, when motion is welc
   const armedRule = `html[${SMOOTH_SCROLL_ATTRIBUTE}]`;
 
   expect(onTheDocument).toEqual([armedRule]);
-  expect(css).toMatch(
-    new RegExp(
-      `@media \\(prefers-reduced-motion: no-preference\\) \\{\\s*${armedRule.replace(/[[\]]/g, '\\$&')} \\{`,
+  const guardedSelectors = [
+    ...css.matchAll(
+      /@media \(prefers-reduced-motion: no-preference\) \{\s*([^{]+?) \{/g,
     ),
-  );
+  ].map((match) => match[1].trim());
+  expect(guardedSelectors).toContain(armedRule);
 });

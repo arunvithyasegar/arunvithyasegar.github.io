@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import NoteConversion from '@/components/Writing/NoteConversion';
 import PostContent from '@/components/Writing/PostContent';
 import ReadingProgress from '@/components/Writing/ReadingProgress';
+import StartupSchool from '@/components/Writing/StartupSchool';
 import { Related } from '@/components/Writing/TopicLinks';
 import { snippets } from '@/data/search';
+import startupSchoolLectures from '@/data/startupSchool.json';
 import {
   type ImageSize,
   readImageSize,
@@ -195,8 +198,15 @@ export default async function PostPage({ params }: PageProps) {
             {formatDate(post.date)}
           </time>
           <h1 className="post-title">{smartQuotes(post.title)}</h1>
+          <p className="post-byline">
+            By <Link href="/about/">{AUTHOR_NAME}</Link>
+          </p>
           <p className="post-description">{smartQuotes(post.description)}</p>
         </header>
+        {/* Keep the course content out of every article's client JavaScript. */}
+        {post.slug === 'yc-startup-school-notes' && (
+          <StartupSchool lectures={startupSchoolLectures} />
+        )}
         <div className="post-content prose">
           <PostContent
             content={post.content}

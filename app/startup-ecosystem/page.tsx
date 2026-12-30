@@ -76,6 +76,9 @@ export default function Page() {
               <Link href="/startup-ecosystem/india-incubator-checklist/">
                 Incubator checklist →
               </Link>
+              <Link href="/startup-ecosystem/incubator-application-readiness/">
+                Prepare an incubation application →
+              </Link>
               <a href="#tamil-nadu-founders">Tamil Nadu resources →</a>
             </article>
             <article className="service-card">

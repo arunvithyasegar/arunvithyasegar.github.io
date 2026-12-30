@@ -11,7 +11,9 @@ import {
   vi,
 } from 'vitest';
 import { getPostBySlug, getPostSlugs } from '@/lib/posts';
+import { PERSON_ID } from '@/lib/schema';
 import {
+  AUTHOR_NAME,
   SHARE_IMAGE_DIMENSIONS,
   SHARE_IMAGE_PATH,
   SITE_URL,
@@ -121,6 +123,27 @@ describe('draft preview', () => {
 });
 
 describe('writing post structured data', () => {
+  it('links the visible author byline and the canonical Person identity', async () => {
+    const slug = 'a-board-ready-arr-and-kpi-dashboard';
+    const markup = renderToStaticMarkup(
+      await PostPage({ params: Promise.resolve({ slug }) }),
+    );
+
+    const byline = new DOMParser()
+      .parseFromString(markup, 'text/html')
+      .querySelector('.post-byline');
+    expect(byline?.textContent).toBe(`By ${AUTHOR_NAME}`);
+    expect(byline?.querySelector('a')?.getAttribute('href')).toMatch(
+      /^\/about\/?$/,
+    );
+    expect((await blogPostingFor(slug)).author).toMatchObject({
+      '@type': 'Person',
+      '@id': PERSON_ID,
+      name: AUTHOR_NAME,
+      url: `${SITE_URL}/about/`,
+    });
+  });
+
   // The share card replaces an article image only for social metadata: the
   // JSON-LD `image` keeps the representative screenshot and its real dimensions.
   it.each(
@@ -136,5 +159,28 @@ describe('writing post structured data', () => {
       url: `${SITE_URL}${url}`,
       ...size,
     });
+  });
+});
+
+describe('Startup School course content', () => {
+  it('renders all 19 course sessions only on the YC article', async () => {
+    const course = renderToStaticMarkup(
+      await PostPage({
+        params: Promise.resolve({ slug: 'yc-startup-school-notes' }),
+      }),
+    );
+    expect(course).toContain('aria-label="Startup School lectures"');
+    expect(course).toContain('0 of 19 completed');
+    expect(course).toContain('How to evaluate startup ideas');
+
+    const other = renderToStaticMarkup(
+      await PostPage({
+        params: Promise.resolve({
+          slug: 'a-board-ready-arr-and-kpi-dashboard',
+        }),
+      }),
+    );
+    expect(other).not.toContain('aria-label="Startup School lectures"');
+    expect(other).not.toContain('How to evaluate startup ideas');
   });
 });

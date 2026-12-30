@@ -68,4 +68,31 @@ describe('Founder resource explorer', () => {
       `${founderNoteCount} of ${founderNoteCount} notes shown`,
     );
   });
+
+  it('restores the capital topic from the external reading', () => {
+    const { container } = render(<ResourceExplorer />);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Strategy topic' }), {
+      target: { value: 'team' },
+    });
+    fireEvent.change(screen.getByRole('searchbox'), {
+      target: { value: 'not-a-matching-note' },
+    });
+    expect(container.querySelector('#capital')).not.toBeInTheDocument();
+    const capital = screen.getByRole('link', {
+      name: 'Explore capital strategy & investor readiness',
+    });
+    expect(capital).toHaveAttribute('href', '#capital');
+    fireEvent.click(capital);
+    expect(container.querySelector('#capital')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(
+      `${founderNoteCount} of ${founderNoteCount} notes shown`,
+    );
+    const article = screen.getByRole('link', {
+      name: 'AI consumes Asia’s VC industry',
+    });
+    expect(article).toHaveAttribute(
+      'href',
+      'https://tinyurl.com/AVCJAnuvratJain',
+    );
+  });
 });

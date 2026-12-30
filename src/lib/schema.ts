@@ -290,7 +290,12 @@ export function blogPostingNode(
     inLanguage: SITE_LANGUAGE,
     datePublished: post.date,
     dateModified: post.date,
-    author: PERSON_REF,
+    author: {
+      '@type': 'Person',
+      ...PERSON_REF,
+      name: AUTHOR_NAME,
+      url: `${SITE_URL}/about/`,
+    },
     publisher: PERSON_REF,
     image: {
       '@type': 'ImageObject',

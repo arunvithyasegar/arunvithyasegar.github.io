@@ -3,6 +3,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import type { LiquidGlassEngine } from 'quick-liquid/core';
+import { useEffect, useRef } from 'react';
+
 import routes, { FOUNDER_RESOURCES_PATH } from '@/data/routes';
 import { isActiveRoute } from '@/lib/routes';
 import { smartQuotes } from '@/lib/typography';
@@ -11,11 +14,60 @@ import { AUTHOR_NAME } from '@/lib/utils';
 import Hamburger from './Hamburger';
 import ThemeToggle from './ThemeToggle';
 
+function HeaderGlass() {
+  const lens = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = lens.current;
+    if (!element || !window.matchMedia) return;
+
+    const fallback = window.matchMedia(
+      '(forced-colors: active), (prefers-reduced-transparency: reduce)',
+    );
+    let engine: LiquidGlassEngine | undefined;
+    let disposed = false;
+
+    function syncGlass() {
+      if (fallback.matches) {
+        engine?.destroy();
+        engine = undefined;
+        return;
+      }
+
+      void import('quick-liquid/core')
+        .then(({ LiquidGlassEngine }) => {
+          if (disposed || fallback.matches || engine || !element) return;
+          engine = new LiquidGlassEngine(element, {
+            material: 'regular',
+            quality: 'medium',
+            borderRadius: 0,
+            tintOpacity: 0,
+            refractionStrength: 12,
+          });
+        })
+        .catch(() => {
+          // Leave the opaque header in place if the optional chunk fails.
+        });
+    }
+
+    syncGlass();
+    fallback.addEventListener('change', syncGlass);
+    return () => {
+      disposed = true;
+      fallback.removeEventListener('change', syncGlass);
+      engine?.destroy();
+    };
+  }, []);
+
+  return <div ref={lens} className="header-glass" aria-hidden="true" />;
+}
+
 export default function Navigation() {
   const pathname = usePathname();
 
   return (
     <header className="site-header">
+      <HeaderGlass />
       <div className="site-brand">
         <Link
           href="/"

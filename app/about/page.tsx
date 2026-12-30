@@ -24,7 +24,7 @@ export default function AboutPage() {
         nodes={sectionPageNodes(
           profilePageNode,
           '/about/',
-          'About',
+          `About ${AUTHOR_NAME}`,
           ABOUT_DESCRIPTION,
         )}
       />

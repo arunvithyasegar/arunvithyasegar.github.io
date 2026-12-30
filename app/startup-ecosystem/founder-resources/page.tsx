@@ -83,6 +83,9 @@ export default function FounderResourcesPage() {
                 interviews. The library above organises its entries by decision
                 rather than by the original order.
               </p>
+              <Link href="/writing/yc-startup-school-notes/">
+                Open the interactive YC lecture course
+              </Link>
             </li>
             <li className="service-card">
               <h3>
@@ -122,6 +125,11 @@ export default function FounderResourcesPage() {
             local incubation opportunities and measurable progress.
           </p>
           <ul>
+            <li>
+              <Link href="/startup-ecosystem/incubator-application-readiness/">
+                Score your incubation application and pitch readiness
+              </Link>
+            </li>
             <li>
               <Link href="/startup-ecosystem/india-incubator-checklist/">
                 Compare Indian startup incubators

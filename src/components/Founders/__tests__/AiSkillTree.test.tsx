@@ -24,11 +24,25 @@ it('restores completed skills after remount and allows undo', () => {
   expect(screen.getByText('0 of 10 complete')).toBeTruthy();
 });
 it('keeps exercises usable with storage blocked', () => {
-  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-    throw new Error('blocked');
+  // Replace the window accessor, rather than mocking methods on jsdom's
+  // Storage proxy (which can leave own properties behind across tests).
+  const original = Object.getOwnPropertyDescriptor(window, 'localStorage');
+  if (!original) throw new Error('localStorage accessor not found');
+  Object.defineProperty(window, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error('blocked');
+      },
+    },
   });
-  render(<AiSkillTree />);
-  toggleBrief();
-  expect(screen.getByText(/Storage unavailable/)).toBeTruthy();
-  expect(screen.getByText('1 of 10 complete')).toBeTruthy();
+  try {
+    render(<AiSkillTree />);
+    toggleBrief();
+    expect(screen.getByText(/Storage unavailable/)).toBeTruthy();
+    expect(screen.getByText('1 of 10 complete')).toBeTruthy();
+  } finally {
+    Object.defineProperty(window, 'localStorage', original);
+  }
 });

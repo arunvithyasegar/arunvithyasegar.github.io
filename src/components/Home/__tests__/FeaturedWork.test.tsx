@@ -12,7 +12,10 @@ describe('Homepage research', () => {
     expect(within(region).queryAllByRole('img')).toHaveLength(0);
     expect(
       within(region).getByRole('link', { name: /Explore trade intelligence/ }),
-    ).toHaveAttribute('href', expect.stringMatching(/\/projects\/un-trade\/?$/));
+    ).toHaveAttribute(
+      'href',
+      expect.stringMatching(/\/projects\/un-trade\/?$/),
+    );
     expect(
       within(region).getByRole('link', { name: /Explore media intelligence/ }),
     ).toHaveAttribute(

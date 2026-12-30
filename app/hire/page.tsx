@@ -20,7 +20,7 @@ export const metadata = createPageMetadata({
 });
 export default function Page() {
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/hire/`}>
       <PageTrail path="/hire/" />
       <div className="consulting-page">
         <h1 className="page-title">Professional profile</h1>

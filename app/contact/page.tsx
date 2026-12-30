@@ -14,7 +14,7 @@ export const metadata = createPageMetadata({
 export default function Page() {
   const linkedin = contact.find((item) => item.id === 'linkedin');
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/contact/`}>
       <PageTrail path="/contact/" />
       <section className="contact-page consulting-contact portfolio-contact">
         <h1 className="page-title">Let’s connect</h1>

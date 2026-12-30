@@ -37,7 +37,7 @@ const checklist = [
 
 export default function Page() {
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/startup-ecosystem/pilot-to-purchase/`}>
       <PageTrail path="/startup-ecosystem/pilot-to-purchase/" />
       <article className="post-page pilot-sheet">
         <header className="post-header">

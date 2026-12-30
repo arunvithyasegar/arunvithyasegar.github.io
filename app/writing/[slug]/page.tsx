@@ -5,6 +5,7 @@ import PageWrapper from '@/components/Template/PageWrapper';
 import NoteConversion from '@/components/Writing/NoteConversion';
 import PostContent from '@/components/Writing/PostContent';
 import ReadingProgress from '@/components/Writing/ReadingProgress';
+import { Related } from '@/components/Writing/TopicLinks';
 import { snippets } from '@/data/search';
 import {
   type ImageSize,
@@ -167,7 +168,7 @@ export default async function PostPage({ params }: PageProps) {
   const articleImage = getArticleImage(post);
 
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/writing/${slug}/`}>
       <SchemaGraph
         nodes={[
           webPageNode({
@@ -205,6 +206,7 @@ export default async function PostPage({ params }: PageProps) {
         </div>
         <NoteConversion slug={post.slug} />
       </article>
+      <Related slug={slug} kind="writing" />
     </PageWrapper>
   );
 }

@@ -40,7 +40,7 @@ const topics = [
 ];
 export default function Page() {
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/speaking/`}>
       <PageTrail path="/speaking/" />
       <article className="consulting-page">
         <header className="consulting-intro">

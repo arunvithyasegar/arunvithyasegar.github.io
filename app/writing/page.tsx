@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import PublicationLink from '@/components/Writing/PublicationLink';
+import { TopicLinks } from '@/components/Writing/TopicLinks';
 import { readingGroups } from '@/data/reading';
 import { createPageMetadata } from '@/lib/metadata';
 import {
@@ -124,7 +125,7 @@ export default function WritingPage() {
   ];
 
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/writing/`}>
       <SchemaGraph
         nodes={[page, blogNode(latestDatedItem?.date), breadcrumb]}
       />
@@ -233,6 +234,10 @@ export default function WritingPage() {
           </p>
         </section>
         <PublicationLink />
+        <section className="consulting-section">
+          <h2>Explore by topic</h2>
+          <TopicLinks />
+        </section>
       </article>
     </PageWrapper>
   );

@@ -3,6 +3,7 @@ import { advisoryAreas } from '@/data/advisory';
 import { caseStudies } from '@/data/caseStudies';
 import { datasets } from '@/data/datasets';
 import routes from '@/data/routes';
+import { topicPath, topics } from '@/data/topics';
 import { modified } from '@/lib/modified';
 import { getAllPosts } from '@/lib/posts';
 import { canonicalPostUrl, SITE_URL } from '@/lib/utils';
@@ -44,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
   const detailPages: MetadataRoute.Sitemap = [
+    ...topics.map((t) => topicPath(t.slug)),
     '/perspectives/creator-economics/',
     '/startup-ecosystem/pilot-to-purchase/',
     '/startup-ecosystem/india-incubator-checklist/',

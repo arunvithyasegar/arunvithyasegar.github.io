@@ -21,7 +21,7 @@ export const metadata = createPageMetadata({ title, description, path });
 export default function FounderResourcesPage() {
   const url = `${SITE_URL}${path}`;
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/startup-ecosystem/founder-resources/`}>
       <SchemaGraph
         nodes={[
           webPageNode({ url, name: title, description, hasBreadcrumb: true }),

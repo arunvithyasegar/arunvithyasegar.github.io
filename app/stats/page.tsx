@@ -19,7 +19,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function StatsPage() {
   const snapshotAt = new Date().toISOString();
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/stats/`}>
       <PageTrail path="/stats/" />
       <section className="stats-page">
         <header className="stats-header">

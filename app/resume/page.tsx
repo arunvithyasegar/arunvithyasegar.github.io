@@ -63,7 +63,7 @@ export default function ResumePage() {
   const linkedin = contactLink('linkedin');
 
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/resume/`}>
       <PageTrail path="/resume/" />
       <section className="resume-page">
         <header className="resume-header">

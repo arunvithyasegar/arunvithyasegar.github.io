@@ -10,13 +10,15 @@ export function modified(path: string): string | undefined {
     projects: 'projects',
     services: 'advisory',
   };
-  const source = path.startsWith('/perspectives/')
-    ? 'public' + path + 'index.html'
-    : section === 'writing' && slug
-      ? 'content/writing/' + slug + '.md'
-      : slug && collections[section]
-        ? 'src/data/' + collections[section] + '.ts'
-        : 'app' + path + 'page.tsx';
+  const source = path.startsWith('/writing/topics/')
+    ? 'src/data/topics.ts'
+    : path.startsWith('/perspectives/')
+      ? 'public' + path + 'index.html'
+      : section === 'writing' && slug
+        ? 'content/writing/' + slug + '.md'
+        : slug && collections[section]
+          ? 'src/data/' + collections[section] + '.ts'
+          : 'app' + path + 'page.tsx';
   try {
     shallow ??=
       execFileSync('git', ['rev-parse', '--is-shallow-repository'], {

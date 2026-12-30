@@ -19,7 +19,7 @@ export const metadata = createPageMetadata({
 
 export default function Page() {
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/services/`}>
       <SchemaGraph
         nodes={sectionPageNodes(
           collectionPageNode,

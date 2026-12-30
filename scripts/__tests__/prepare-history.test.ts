@@ -33,14 +33,7 @@ function fixture() {
   const first = commit(origin, 'first.txt');
   const head = commit(origin, 'second.txt');
   const cwd = join(root, 'checkout');
-  git(
-    root,
-    'clone',
-    '--depth=1',
-    '--no-tags',
-    pathToFileURL(origin).href,
-    cwd,
-  );
+  git(root, 'clone', '--depth=1', '--no-tags', pathToFileURL(origin).href, cwd);
   // Simulate the remote advancing after the build selected its commit.
   commit(origin, 'newer.txt');
   return { root, cwd, first, head };

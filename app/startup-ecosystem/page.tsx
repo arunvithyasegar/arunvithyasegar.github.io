@@ -12,9 +12,9 @@ import profile from '@/data/profile.json';
 import { createPageMetadata } from '@/lib/metadata';
 import { sectionPageNodes, webPageNode } from '@/lib/schema';
 
-const title = 'Startup ecosystem in Tamil Nadu and India | Founder resources';
+const title = 'Tamil Nadu startup ecosystem and founder resources';
 const description =
-  'Arun Vithyasegar’s founder resource hub for Tamil Nadu startups: StartupTN, incubators, founder networks, startup blogs and practical exercises for starting up.';
+  'Find Tamil Nadu startup incubators, StartupTN resources and founder networks. Use Arun Vithyasegar’s practical guides to plan your next startup milestone.';
 export const metadata = createPageMetadata({
   title,
   description,
@@ -36,11 +36,10 @@ export default function Page() {
           <p className="eyebrow">
             Founder intelligence · Tamil Nadu &amp; India
           </p>
-          <h1 className="page-title">Build your next startup decision.</h1>
+          <h1 className="page-title">Tamil Nadu startup resources for founders</h1>
           <p className="page-subtitle">
-            A practical resource hub for founders exploring ideas, finding
-            incubation support, testing products and building evidence for
-            growth.
+            Build your next startup decision: validate an idea, find incubation
+            support, test a product and build evidence for growth.
           </p>
           <div className="expertise-actions">
             <Link
@@ -221,6 +220,43 @@ export default function Page() {
               </p>
             </li>
           </ul>
+          <h3>Start your local search in three steps</h3>
+          <ol className="advisory-list advisory-list--ordered">
+            <li>
+              <h4>Identify the support you need</h4>
+              <p>
+                Choose one milestone, such as a prototype test, first customer
+                or regulatory review. Note whether you need a lab, a specialist
+                mentor or an enterprise design partner.
+              </p>
+            </li>
+            <li>
+              <h4>Shortlist programmes near you</h4>
+              <p>
+                Use StartupTN and Catalyst to find candidates. For a Chennai
+                option, read{' '}
+                <a href="https://annaincubator.org/incubation/">
+                  Anna Incubator’s official incubation page
+                </a>
+                . Confirm actual access, eligibility, costs and current intake.
+              </p>
+            </li>
+            <li>
+              <h4>Prepare before you apply</h4>
+              <p>
+                Compare your shortlist with the{' '}
+                <Link href="/startup-ecosystem/india-incubator-checklist/">
+                  incubator comparison worksheet
+                </Link>{' '}
+                and assemble an{' '}
+                <Link href="/startup-ecosystem/incubator-application-readiness/">
+                  application evidence pack
+                </Link>
+                . Set a review date rather than waiting indefinitely for a
+                response.
+              </p>
+            </li>
+          </ol>
           <p>
             This is an independent educational resource by Arun Vithyasegar. It
             does not operate StartupTN or an official founders network. Verify

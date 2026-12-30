@@ -12,6 +12,10 @@
   --color-landscape-accent: #ffb277;
   --color-landscape-on-accent: #26180d;
 
+  /* Theme-neutral decorative 3D portrait orbit, projected into a static SVG. */
+  --color-landing-orbit-stroke: #a88b63;
+  --color-landing-orbit-dot: #c6a578;
+
   /* ===================
      CORE PALETTE
      --color-bg     = raised surface (cards, header)

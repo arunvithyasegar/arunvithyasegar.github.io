@@ -12,7 +12,7 @@
   },
   "scripts": {
     "dev": "next dev --turbopack",
-    "prebuild": "node scripts/prepare-history.mjs",
+    "prebuild": "node scripts/prepare-history.mjs && node scripts/generate-landing-orbit.mjs --check",
     "build": "next build --webpack",
     "lint": "biome check .",
     "type-check": "tsc --noEmit",

@@ -19,14 +19,14 @@
   text-wrap: balance;
   color: var(--color-fg-bold);
 }
-.premium-home :is(h2, h3) {
+.premium-home :is(.p-background h2, .p-contact h2, h3) {
   font-family: var(--font-body);
   font-weight: 500;
   letter-spacing: var(--tracking-tight);
   line-height: 1.15;
   color: var(--color-fg-bold);
 }
-.premium-home h2 {
+.premium-home :is(.p-background h2, .p-contact h2) {
   font-size: clamp(2rem, 4vw, 3.3rem);
 }
 .premium-home h3 {

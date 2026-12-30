@@ -1,0 +1,70 @@
+// Run after npm run build. jsdom parses the export without executing scripts.
+import { readdirSync, readFileSync } from 'node:fs';
+import { JSDOM } from 'jsdom';
+
+const origin = 'https://arunvithyasegar.in';
+const urls = new Set();
+let failed = false;
+function fail(file, message) {
+  failed = true;
+  console.error(file, message);
+}
+for (const file of readdirSync('out', { recursive: true })) {
+  if (!file.endsWith('.html') || file === 'googled8c5fbe88d27bbc9.html')
+    continue;
+  const dom = new JSDOM(readFileSync('out/' + file, 'utf8'));
+  const doc = dom.window.document;
+  const errorPage = [
+    '404.html',
+    '404/index.html',
+    '_not-found/index.html',
+  ].includes(file);
+  const redirect =
+    doc.querySelector('meta[http-equiv="refresh"]') &&
+    doc.querySelector('meta[name="robots"]')?.content.includes('noindex');
+  if (!doc.title.trim()) fail(file, 'Missing title');
+  const canonical = doc
+    .querySelector('link[rel="canonical"]')
+    ?.getAttribute('href');
+  if (!errorPage && !canonical) fail(file, 'Missing canonical');
+  if (!redirect) {
+    if (!doc.querySelector('meta[name="description"]')?.content.trim())
+      fail(file, 'Missing description');
+    const headings = doc.querySelectorAll('h1');
+    if (headings.length !== 1 || !headings[0].textContent.trim())
+      fail(file, 'Expected one nonempty H1');
+    const scripts = doc.querySelectorAll('script[type="application/ld+json"]');
+    if (!scripts.length) fail(file, 'Missing JSON-LD');
+    for (const script of scripts) {
+      try {
+        const data = JSON.parse(script.textContent);
+        const nodes = data['@graph'] ?? [data];
+        if (
+          !data['@context'] ||
+          !nodes.length ||
+          !nodes.every((node) => node['@type'])
+        )
+          fail(file, 'Expected JSON-LD context and typed nodes');
+      } catch {
+        fail(file, 'Invalid JSON-LD');
+      }
+    }
+    if (!errorPage) {
+      const expected = origin + '/' + file.replace(/index\.html$/, '');
+      if (canonical !== expected) fail(file, 'Incorrect canonical');
+      urls.add(expected);
+    }
+  }
+  dom.window.close();
+}
+const sitemap = readFileSync('out/sitemap.xml', 'utf8');
+const locations = new Set(
+  Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]),
+);
+if (!urls.size) fail('out', 'Empty export');
+for (const url of urls)
+  if (!locations.has(url)) fail(url, 'Missing from sitemap');
+for (const url of locations)
+  if (!urls.has(url)) fail(url, 'Missing from export');
+if (failed) process.exitCode = 1;
+else console.log('SEO checks passed for', urls.size, 'content pages');

@@ -102,6 +102,13 @@ export default function Page() {
               </li>
             ))}
           </ol>
+          <p>
+            Preparing your own application? Use the{' '}
+            <Link href="/startup-ecosystem/incubator-application-readiness/">
+              incubator application evaluation rubric
+            </Link>{' '}
+            to assess evidence, practise your pitch and plan your next milestone.
+          </p>
           <h2>Where to start your search in India</h2>
           <ul>
             <li>

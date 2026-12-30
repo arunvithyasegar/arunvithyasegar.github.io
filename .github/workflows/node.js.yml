@@ -168,6 +168,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Setup Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -222,6 +223,9 @@ jobs:
       # sitemap/RSS integrity. None of these are visible to component tests.
       - name: Verify export
         run: npm run verify-export
+
+      - name: Check search metadata and structured data
+        run: node scripts/seo-check.js
 
       - name: Verify production smoke checks against the export
         run: node scripts/verify-live.mjs --export-only

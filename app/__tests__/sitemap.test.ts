@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { modified } from '@/lib/modified';
 
 import { SITE_URL } from '@/lib/utils';
 import sitemap from '../sitemap';
@@ -17,13 +18,20 @@ describe('sitemap', () => {
       ),
     ).toHaveLength(1);
   });
-  it('does not invent modification dates for static pages', () => {
-    const staticEntries = sitemap().filter(
-      (entry) => !entry.url.startsWith(`${SITE_URL}/writing/`),
-    );
 
+  it('uses Git dates when known and omits unknown static dates', () => {
+    const entries = sitemap();
     expect(
-      staticEntries.every((entry) => entry.lastModified === undefined),
-    ).toBe(true);
+      entries.find((e) => e.url === SITE_URL + '/about/')?.lastModified,
+    ).toBe('2026-11-12T00:00:00Z');
+    expect(
+      entries.find((e) => e.url === SITE_URL + '/stats/')?.lastModified,
+    ).toBeUndefined();
+    expect(modified).toHaveBeenCalledWith('/writing/topics/idea-validation/');
   });
 });
+vi.mock('@/lib/modified', () => ({
+  modified: vi.fn((path: string) =>
+    path === '/about/' ? '2026-11-12T00:00:00Z' : undefined,
+  ),
+}));

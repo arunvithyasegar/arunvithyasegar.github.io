@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
+import { Related } from '@/components/Writing/TopicLinks';
 import { datasets } from '@/data/datasets';
 import { createPageMetadata } from '@/lib/metadata';
 import { breadcrumbNode, webPageNode } from '@/lib/schema';
@@ -27,7 +28,7 @@ export default async function Page({ params }: Props) {
   const item = datasets.find((entry) => entry.slug === slug);
   if (!item) notFound();
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/projects/${slug}/`}>
       <SchemaGraph
         nodes={[
           webPageNode({
@@ -81,6 +82,7 @@ export default async function Page({ params }: Props) {
             ))}
         </nav>
       </article>
+      <Related slug={slug} kind="projects" />
     </PageWrapper>
   );
 }

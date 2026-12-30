@@ -26,7 +26,7 @@ export const metadata = {
 export default function Page() {
   const data = buildAgentPortfolio();
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/agents/`}>
       <SchemaGraph
         nodes={sectionPageNodes(
           webPageNode,

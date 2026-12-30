@@ -49,7 +49,7 @@ const criteria = [
 export default function Page() {
   const url = `${SITE_URL}${path}`;
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/startup-ecosystem/india-incubator-checklist/`}>
       <SchemaGraph
         nodes={[
           webPageNode({ url, name: title, description, hasBreadcrumb: true }),

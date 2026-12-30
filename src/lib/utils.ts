@@ -37,7 +37,7 @@ export const SHARE_IMAGE_DIMENSIONS = {
 
 // Canonical one-line bio, shared across page metadata, OpenGraph, and JSON-LD.
 export const SITE_DESCRIPTION =
-  'Arun Vithyasegar (Arun V) works at Anna Incubator in Chennai, India. Explore startup screening, incubation analytics, innovation ecosystem research and founder resources.';
+  'Arun Vithyasegar works at Anna Incubator in Chennai, India. Explore startup screening, incubation analytics, ecosystem research and founder resources.';
 
 // Skill competency
 export const MAX_COMPETENCY = 5;

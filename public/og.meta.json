@@ -154,6 +154,29 @@
         }
       ],
       "imageDigest": "47e09485bfe6f05c6a3f4baa05852c0ded2d8a3891d3986ab27282a187173fc4"
+    },
+    {
+      "slug": "yc-startup-school-notes",
+      "path": "/og/writing/yc-startup-school-notes.png",
+      "title": "YC Startup School notes",
+      "description": "Watch 17 YC Startup School lectures, the application guide and the closing session. Explore the notes and 12 readings below.",
+      "date": "2022-05-30",
+      "dateLabel": "May 30, 2022",
+      "readout": [
+        {
+          "label": "Words",
+          "value": "423"
+        },
+        {
+          "label": "Unique external links",
+          "value": "33"
+        },
+        {
+          "label": "Reading time",
+          "value": "2 min"
+        }
+      ],
+      "imageDigest": "615819349c55d2b5e456936081594189bb65f27be1be430cfc81b6bf682b0e7c"
     }
   ]
 }

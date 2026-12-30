@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { decodeHtml } from './lib/html.mjs';
 
 const read = (path) => readFileSync(`out/${path}`, 'utf8');
 const data = JSON.parse(read('portfolio.json'));
@@ -26,7 +27,14 @@ for (const endpoint of [
 assert.ok(read('llms.txt').includes(data.name));
 for (const study of data.caseStudies)
   assert.ok(read('llms-full.txt').includes(study.outputAndLimits));
-assert.ok(read('sitemap.xml').includes('https://arunvithyasegar.in/agents/'));
+const agentLocation = new URL('agents/', data.canonicalUrl).href;
+const sitemapLocations = [
+  ...read('sitemap.xml').matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi),
+].map((match) => decodeHtml(match[1]));
+assert.ok(
+  sitemapLocations.includes(agentLocation),
+  'Missing exact agents guide URL in sitemap.xml',
+);
 console.log(
   'verify-agent-export: guide, canonical pages, JSON and Markdown sources OK',
 );

@@ -98,7 +98,7 @@ const READOUT = [
 ];
 
 const [FIRST_NAME, ...REST_OF_NAME] = profile.name.split(' ');
-const AUTHOR = profile.name.replace("'", '’');
+const AUTHOR = profile.name.replaceAll("'", '’');
 
 function readoutCell(cell, index) {
   return h(
@@ -213,7 +213,7 @@ function siteCard() {
         },
       },
       h('span', {}, FIRST_NAME),
-      h('span', {}, REST_OF_NAME.join(' ').replace("'", '’')),
+      h('span', {}, REST_OF_NAME.join(' ').replaceAll("'", '’')),
     ),
     h(
       'div',

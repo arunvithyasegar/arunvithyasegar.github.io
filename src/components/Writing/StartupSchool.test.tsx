@@ -1,9 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
+import lectures from '@/data/startupSchool.json';
 import StartupSchool from './StartupSchool';
 
 it('loads one video on demand and seeks to chapter and custom times', () => {
-  const { container } = render(<StartupSchool />);
+  const { container } = render(<StartupSchool lectures={lectures} />);
   const sessions = container.querySelectorAll('details');
   expect(sessions).toHaveLength(19);
   expect(container.querySelector('iframe')).toBeNull();
@@ -23,12 +24,12 @@ it('loads one video on demand and seeks to chapter and custom times', () => {
 });
 
 it('keeps completion across visits and finds topics in chapter titles', () => {
-  const first = render(<StartupSchool />);
+  const first = render(<StartupSchool lectures={lectures} />);
   fireEvent.click(
     first.container.querySelector('input[type=checkbox]') as HTMLInputElement,
   );
   first.unmount();
-  const second = render(<StartupSchool />);
+  const second = render(<StartupSchool lectures={lectures} />);
   expect(screen.getByText('1 of 19 completed')).toBeTruthy();
   fireEvent.change(screen.getByRole('searchbox'), {
     target: { value: 'Wufoo' },

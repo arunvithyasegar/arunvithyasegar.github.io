@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import lectures from '@/data/startupSchool.json';
+import type courseLectures from '@/data/startupSchool.json';
 
 const groups = [
   { name: 'From idea to launch', start: 0, end: 5 },
@@ -11,7 +11,7 @@ const groups = [
   { name: 'Application and closing talks', start: 17, end: 19 },
 ];
 const storageKey = 'yc-completed-v1';
-type Lesson = (typeof lectures)[number];
+type Lesson = (typeof courseLectures)[number];
 
 function Session({
   lesson,
@@ -141,7 +141,7 @@ function Session({
   );
 }
 
-export default function StartupSchool() {
+export default function StartupSchool({ lectures }: { lectures: Lesson[] }) {
   const [query, setQuery] = useState('');
   const [active, setActive] = useState('');
   const [completed, setCompleted] = useState<string[]>([]);
@@ -158,7 +158,7 @@ export default function StartupSchool() {
     } catch {
       setPersistent(false);
     }
-  }, []);
+  }, [lectures]);
   function toggle(id: string) {
     const next = completed.includes(id)
       ? completed.filter((v) => v !== id)

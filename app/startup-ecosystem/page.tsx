@@ -22,7 +22,7 @@ export const metadata = createPageMetadata({
 });
 export default function Page() {
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/startup-ecosystem/`}>
       <SchemaGraph
         nodes={sectionPageNodes(
           webPageNode,

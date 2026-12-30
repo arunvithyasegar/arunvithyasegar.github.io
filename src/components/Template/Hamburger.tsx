@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import routes from '../../data/routes';
-import { isActiveRoute } from '../../lib/routes';
+import { activeRoutePath } from '../../lib/routes';
 import { smartQuotes } from '../../lib/typography';
 import SlideMenu from './SlideMenu';
 
@@ -14,6 +14,7 @@ const MENU_ID = 'mobile-nav-menu';
 
 export default function Hamburger() {
   const pathname = usePathname();
+  const activePath = activeRoutePath(pathname, routes);
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -41,7 +42,7 @@ export default function Hamburger() {
           ...routes.filter((l) => l.primary !== false),
           ...routes.filter((l) => l.primary === false),
         ].map((l) => {
-          const active = isActiveRoute(pathname, l.path);
+          const active = activePath === l.path;
 
           return (
             <li

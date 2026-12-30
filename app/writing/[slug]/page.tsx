@@ -5,12 +5,15 @@ import PageWrapper from '@/components/Template/PageWrapper';
 import NoteConversion from '@/components/Writing/NoteConversion';
 import PostContent from '@/components/Writing/PostContent';
 import ReadingProgress from '@/components/Writing/ReadingProgress';
+import { Related } from '@/components/Writing/TopicLinks';
+import { snippets } from '@/data/search';
 import {
   type ImageSize,
   readImageSize,
   readPostImageSizes,
 } from '@/lib/imageSize';
 import { sharedOpenGraph, sharedTwitter } from '@/lib/metadata';
+import { modified } from '@/lib/modified';
 import { getPostBySlug, getPostSlugs, type Post } from '@/lib/posts';
 import {
   blogPostingNode,
@@ -98,6 +101,7 @@ export async function generateMetadata({
   }
 
   const url = canonicalPostUrl(post.slug);
+  const snippet = snippets['/writing/' + post.slug + '/'] ?? post;
   const image = getShareImage(post);
 
   // Built once and spread into both cards, so the two can never disagree about
@@ -119,16 +123,16 @@ export async function generateMetadata({
   // the inherited one, so anything omitted here — images, siteName, locale,
   // twitter:site — simply disappears from post pages.
   return {
-    title: post.title,
-    description: post.description,
+    title: snippet.title,
+    description: snippet.description,
     ...(post.draft
       ? { robots: { index: false, follow: false } }
       : { alternates: { canonical: url } }),
     openGraph: {
       ...sharedOpenGraph,
       type: 'article',
-      title: post.title,
-      description: post.description,
+      title: snippet.title,
+      description: snippet.description,
       ...(post.draft
         ? {}
         : {
@@ -140,8 +144,8 @@ export async function generateMetadata({
     },
     twitter: {
       ...sharedTwitter,
-      title: post.title,
-      description: post.description,
+      title: snippet.title,
+      description: snippet.description,
       ...shareImage,
     },
   };
@@ -164,7 +168,7 @@ export default async function PostPage({ params }: PageProps) {
   const articleImage = getArticleImage(post);
 
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/writing/${slug}/`}>
       <SchemaGraph
         nodes={[
           webPageNode({
@@ -173,7 +177,10 @@ export default async function PostPage({ params }: PageProps) {
             description: post.description,
             hasBreadcrumb: true,
           }),
-          blogPostingNode(post, articleImage),
+          {
+            ...blogPostingNode(post, articleImage),
+            dateModified: modified('/writing/' + post.slug + '/') ?? post.date,
+          },
           breadcrumbNode(postUrl, [
             { name: 'Home', url: HOME_URL },
             { name: 'Writing', url: writingUrl },
@@ -199,6 +206,7 @@ export default async function PostPage({ params }: PageProps) {
         </div>
         <NoteConversion slug={post.slug} />
       </article>
+      <Related slug={slug} kind="writing" />
     </PageWrapper>
   );
 }

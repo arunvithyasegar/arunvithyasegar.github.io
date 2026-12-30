@@ -30,7 +30,7 @@ export default async function AdvisoryPage({ params }: Props) {
   if (!area) notFound();
   const url = `${SITE_URL}/services/${area.slug}/`;
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/services/${slug}/`}>
       <SchemaGraph
         nodes={[
           {

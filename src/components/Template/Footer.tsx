@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import ContactIcons from '@/components/Contact/ContactIcons';
 import work from '@/data/resume/work';
-import routes from '@/data/routes';
+import routes, { FOUNDER_RESOURCES_PATH } from '@/data/routes';
 import { currentPosition } from '@/lib/career';
 import { SOURCE_REPOSITORY } from '@/lib/telemetry';
 import { smartQuotes } from '@/lib/typography';
@@ -10,14 +10,34 @@ import { AUTHOR_NAME } from '@/lib/utils';
 const groups = [
   {
     title: 'Explore',
-    paths: ['/projects', '/services', '/case-studies', '/writing'],
+    paths: [
+      '/case-studies',
+      FOUNDER_RESOURCES_PATH,
+      '/startup-ecosystem',
+      '/projects',
+      '/writing',
+    ],
   },
-  { title: 'Background', paths: ['/about', '/resume', '/hire', '/contact'] },
-  {
-    title: 'More',
-    paths: ['/startup-ecosystem', '/speaking', '/stats', '/agents'],
-  },
+  { title: 'Connect', paths: ['/resume', '/contact'] },
 ];
+
+const additionalPaths = [
+  '/about',
+  '/hire',
+  '/services',
+  '/speaking',
+  '/stats',
+  '/agents',
+];
+
+function FooterRoute({ path }: { path: string }) {
+  const route = routes.find((item) => item.path === path);
+  return route ? (
+    <li>
+      <Link href={route.path}>{route.label}</Link>
+    </li>
+  ) : null;
+}
 
 export default function Footer() {
   const current = currentPosition(work);
@@ -36,34 +56,35 @@ export default function Footer() {
             {current ? (
               <p className="footer-role">{`${current.position} at ${current.name}`}</p>
             ) : null}
-            <ContactIcons />
+            <ContactIcons ids={['linkedin', 'github', 'email']} />
           </div>
           <nav className="footer-links" aria-label="Site">
             {groups.map((group) => (
               <div key={group.title}>
                 <h2>{group.title}</h2>
                 <ul>
-                  {group.paths.map((path) => {
-                    const route = routes.find((item) => item.path === path);
-                    return route ? (
-                      <li key={path}>
-                        <Link href={route.path}>{route.label}</Link>
-                      </li>
-                    ) : null;
-                  })}
+                  {group.paths.map((path) => (
+                    <FooterRoute path={path} key={path} />
+                  ))}
                   {group.title === 'Explore' && (
                     <li>
                       <Link href="/writing/#reading-list">Reading list</Link>
                     </li>
                   )}
-                  {group.title === 'More' && (
-                    <li>
-                      <a href="/feed.xml">RSS feed</a>
-                    </li>
-                  )}
                 </ul>
               </div>
             ))}
+            <details className="footer-more">
+              <summary>More pages</summary>
+              <ul>
+                {additionalPaths.map((path) => (
+                  <FooterRoute path={path} key={path} />
+                ))}
+                <li>
+                  <a href="/feed.xml">RSS feed</a>
+                </li>
+              </ul>
+            </details>
           </nav>
         </div>
         <div className="footer-bottom">

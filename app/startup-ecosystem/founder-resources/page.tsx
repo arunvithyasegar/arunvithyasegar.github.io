@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AiSkillTree from '@/components/Founders/AiSkillTree';
 import ResourceExplorer from '@/components/Founders/ResourceExplorer';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
@@ -21,7 +22,7 @@ export const metadata = createPageMetadata({ title, description, path });
 export default function FounderResourcesPage() {
   const url = `${SITE_URL}${path}`;
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/startup-ecosystem/founder-resources/`}>
       <SchemaGraph
         nodes={[
           webPageNode({ url, name: title, description, hasBreadcrumb: true }),
@@ -54,6 +55,9 @@ export default function FounderResourcesPage() {
             <a className="button" href="#strategy-library">
               Find a strategy topic →
             </a>
+            <a className="button button-secondary" href="#ai-skill-tree">
+              AI skill tree
+            </a>
             <Link
               className="button button-secondary"
               href="/startup-ecosystem/"
@@ -62,40 +66,8 @@ export default function FounderResourcesPage() {
             </Link>
           </div>
         </header>
-        <section
-          className="consulting-section"
-          aria-labelledby="venture-capital-ai"
-        >
-          <p className="eyebrow">Market intelligence · external reading</p>
-          <h2 id="venture-capital-ai">Venture capital &amp; AI</h2>
-          <ul className="service-grid founder-source-grid">
-            <li className="service-card">
-              <h3>
-                <a
-                  href="https://tinyurl.com/AVCJAnuvratJain"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  AI consumes Asia’s VC industry
-                  <span aria-hidden="true"> ↗</span>
-                </a>
-              </h3>
-              <p>
-                AVCJ · 16 December 2026 · External PDF via Google Drive. Access
-                may require sign-in or permission from the file owner.
-              </p>
-              <p>
-                Founder prompt: What evidence of durable customer demand,
-                defensibility and unit economics would strengthen your next
-                investor conversation?
-              </p>
-              <a href="#capital">
-                Explore capital strategy &amp; investor readiness
-              </a>
-            </li>
-          </ul>
-        </section>
         <ResourceExplorer />
+        <AiSkillTree />
         <section
           className="consulting-section"
           aria-labelledby="original-sources"

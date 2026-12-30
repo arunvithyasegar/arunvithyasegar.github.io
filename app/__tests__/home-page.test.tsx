@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import ResearchProjects from '@/components/Projects/ResearchProjects';
 import { founderNoteCount, founderTopics } from '@/data/founder-resources';
 import profile from '@/data/profile.json';
 import { FOUNDER_RESOURCES_PATH } from '@/data/routes';
@@ -100,15 +101,16 @@ describe('portfolio homepage', () => {
     ).toBeInTheDocument();
     expect(screen.queryByText('Workflow overview')).not.toBeInTheDocument();
   });
-  it('takes public work examples directly to the work, in a new tab', () => {
-    render(<HomePage />);
-    const example = screen.getByRole('link', {
-      name: /Open News Sentiment Analysis using NLP dashboard/,
-    });
-    expect(example).toHaveAttribute(
-      'href',
+  it('keeps the full research dashboards available on the work index', () => {
+    render(<ResearchProjects />);
+    const dashboards = screen.getAllByRole('link', { name: /Dashboard demo/ });
+    expect(dashboards).toHaveLength(2);
+    expect(dashboards.map((link) => link.getAttribute('href'))).toContain(
       'https://newssentimentanalysis.streamlit.app/',
     );
-    expect(example).toHaveAttribute('rel', 'noopener noreferrer');
+    for (const dashboard of dashboards) {
+      expect(dashboard).toHaveAttribute('target', '_blank');
+      expect(dashboard).toHaveAttribute('rel', 'noopener noreferrer');
+    }
   });
 });

@@ -89,9 +89,9 @@ describe.each(workflows)(
           } else {
             expect(Object.values(permissions ?? {})).not.toContain('write');
           }
-          expect(JSON.stringify([workflow.env, job.env, job.steps])).not.toMatch(
-            /\$\{\{\s*(?:secrets[.\[]|github\.token)/,
-          );
+          expect(
+            JSON.stringify([workflow.env, job.env, job.steps]),
+          ).not.toMatch(/\$\{\{\s*(?:secrets[.\[]|github\.token)/);
         }
       }
     });
@@ -132,7 +132,10 @@ describe.each(workflows.filter(({ name }) => name !== 'codeql.yml'))(
         step.uses?.startsWith('actions/download-artifact@'),
       );
       expect(download).toBeGreaterThanOrEqual(0);
-      expect(steps[download].with).toEqual({ name: 'build-output', path: 'out' });
+      expect(steps[download].with).toEqual({
+        name: 'build-output',
+        path: 'out',
+      });
       expect(steps[download + 1].run).toBe('node scripts/verify-live.mjs');
     });
 

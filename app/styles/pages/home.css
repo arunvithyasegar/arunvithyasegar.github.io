@@ -480,7 +480,7 @@
   --color-fg-light: var(--color-landing-scene-muted);
   --color-accent: var(--color-landing-scene-accent);
   --color-border: var(--color-landing-scene-line);
-  --color-control-border: var(--color-landing-scene-line);
+  --color-control-border: var(--color-landing-scene-control);
   --color-bg: var(--color-landing-scene-surface);
   --color-accent-fill: var(--color-landing-scene-accent);
   --color-accent-fill-hover: var(--color-landing-orbit-dot);

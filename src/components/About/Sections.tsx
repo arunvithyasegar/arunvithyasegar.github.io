@@ -101,6 +101,7 @@ interface ParsedAboutSection {
  * that is derived case-insensitively, so the deep links hold.
  */
 const sectionVariants: Record<string, string> = {
+  'Professional biography': 'about-section--compact',
   'Some history': LOG_VARIANT,
   'Public work and writing': 'about-section--compact',
   'How I work': 'about-section--compact',

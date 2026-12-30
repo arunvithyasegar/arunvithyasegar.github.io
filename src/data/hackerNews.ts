@@ -14,4 +14,5 @@ export const feeds = {
     prompt:
       'What unmet need appears here, and what customer interview could test it?',
   },
+  archive: { label: 'Recent archive', prompt: 'Search all saved headlines.' },
 } as const;

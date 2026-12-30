@@ -13,9 +13,9 @@ import {
 export default function HackerNewsInsights({
   feeds,
 }: {
-  feeds: Record<Feed, { label: string; prompt: string }>;
+  feeds: Record<Feed | 'archive', { label: string; prompt: string }>;
 }) {
-  const [feed, setFeed] = useState<Feed>('topstories');
+  const [feed, setFeed] = useState<Feed | 'archive'>('topstories');
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState(0);
@@ -24,23 +24,17 @@ export default function HackerNewsInsights({
   useEffect(() => {
     const id = Number(new URLSearchParams(window.location.search).get('hn'));
     setSelected(Number.isSafeInteger(id) && id > 0 ? id : 0);
-    const controller = new AbortController();
     let current = true;
-    const timeout = setTimeout(() => controller.abort(), 15000);
-    loadHackerNews(controller.signal)
-      .then((result) => {
+    loadHackerNews(AbortSignal.timeout(15000)).then(
+      (result) => {
         if (current) setSnapshot(result);
-      })
-      .catch(() => {
+      },
+      () => {
         if (current) setFailed(true);
-      })
-      .finally(() => {
-        clearTimeout(timeout);
-      });
+      },
+    );
     return () => {
       current = false;
-      clearTimeout(timeout);
-      controller.abort();
     };
   }, []);
 
@@ -49,15 +43,14 @@ export default function HackerNewsInsights({
   const stories = snapshot?.stories ?? [];
   const preview = stories.find((story) => story.id === selected);
   const articleUrl = safeArticleUrl(preview?.url);
-  const currentIds = snapshot?.feeds[feed] ?? [];
-  const currentStories = currentIds.flatMap((id) =>
-    stories.filter((story) => story.id === id),
-  );
-  const archive = stories.filter(
-    (story) =>
-      !currentIds.includes(story.id) &&
-      story.title.toLowerCase().includes(query.trim().toLowerCase()),
-  );
+  const currentStories =
+    feed === 'archive'
+      ? stories.filter((story) =>
+          story.title.toLowerCase().includes(query.trim().toLowerCase()),
+        )
+      : (snapshot?.feeds[feed] ?? []).flatMap((id) =>
+          stories.filter((story) => story.id === id),
+        );
 
   return (
     <>
@@ -67,7 +60,9 @@ export default function HackerNewsInsights({
           <select
             id="hn-feed"
             value={feed}
-            onChange={(event) => setFeed(event.target.value as Feed)}
+            onChange={(event) =>
+              setFeed(event.target.value as Feed | 'archive')
+            }
           >
             {Object.entries(feeds).map(([key, item]) => (
               <option key={key} value={key}>
@@ -76,28 +71,21 @@ export default function HackerNewsInsights({
             ))}
           </select>
         </div>
-        <button
-          className="button button-secondary"
-          type="button"
-          disabled={busy}
-          onClick={() => window.location.reload()}
-        >
-          {busy ? 'Loading…' : 'Check for updates'}
-        </button>
+        <a className="button button-secondary" href="?#hacker-news-insights">
+          Check for updates
+        </a>
       </div>
       <p>{feeds[feed].prompt}</p>
       <p role="status">
         {busy
           ? 'Loading saved news…'
           : failed
-            ? 'Could not load the news snapshot. Try again or open Hacker News.'
-            : snapshot
-              ? `Source checked ${snapshot.fetchedAt.slice(0, 16).replace('T', ' ')} UTC · ${stories.length} saved stories.`
-              : 'No news snapshot available.'}
+            ? 'News unavailable. Open the source or reload.'
+            : `Source checked ${snapshot?.fetchedAt.slice(0, 16).replace('T', ' ')} UTC · ${stories.length} saved stories.`}
       </p>
       {snapshot &&
         Date.now() - Date.parse(snapshot.fetchedAt) > 2 * 3600000 && (
-          <p>News refresh delayed. Showing the last saved snapshot.</p>
+          <p>News refresh delayed.</p>
         )}
       {selected > 0 && (
         <article
@@ -105,7 +93,7 @@ export default function HackerNewsInsights({
           className="consulting-section"
         >
           <a href="?#hacker-news-insights">Back to news</a>
-          <p className="eyebrow">Story preview · public metadata</p>
+          <p className="eyebrow">Story preview</p>
           {preview ? (
             <>
               <h3 id="hn-preview-title">{preview.title}</h3>
@@ -133,7 +121,7 @@ export default function HackerNewsInsights({
             </>
           ) : (
             <h3 id="hn-preview-title">
-              {busy ? 'Loading story…' : 'Story outside the current archive'}
+              {busy ? 'Loading story…' : 'Story outside the archive'}
             </h3>
           )}
           <p>
@@ -146,6 +134,18 @@ export default function HackerNewsInsights({
             </a>
           </p>
         </article>
+      )}
+      {selected === 0 && feed === 'archive' && (
+        <div>
+          <label htmlFor="hn-search">Search saved headlines</label>
+          <input
+            id="hn-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <p>{currentStories.length} matching stories</p>
+        </div>
       )}
       {selected === 0 && currentStories.length > 0 && (
         <ul className="advisory-list">
@@ -160,26 +160,6 @@ export default function HackerNewsInsights({
             </li>
           ))}
         </ul>
-      )}
-      {selected === 0 && stories.length > currentIds.length && (
-        <details>
-          <summary>Explore recent archive</summary>
-          <label htmlFor="hn-search">Search saved headlines</label>
-          <input
-            id="hn-search"
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-          <p>{archive.length} matching stories</p>
-          <ul>
-            {archive.map((story) => (
-              <li key={story.id}>
-                <a href={storyPreviewUrl(story.id)}>{story.title}</a>
-              </li>
-            ))}
-          </ul>
-        </details>
       )}
     </>
   );

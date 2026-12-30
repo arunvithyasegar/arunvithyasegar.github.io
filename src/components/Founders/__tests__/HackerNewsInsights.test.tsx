@@ -37,6 +37,19 @@ describe('Hacker News insight lens', () => {
     });
     const story = await screen.findByRole('link', { name: 'Startup demo' });
     expect(story).toHaveAttribute('href', '?hn=42#hacker-news-insights');
+    fireEvent.change(screen.getByRole('combobox', { name: 'Insight lens' }), {
+      target: { value: 'archive' },
+    });
+    fireEvent.change(
+      screen.getByRole('searchbox', { name: 'Search saved headlines' }),
+      { target: { value: 'demo' } },
+    );
+    expect(
+      screen.getByRole('link', { name: 'Startup demo' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: 'Top discussion' }),
+    ).not.toBeInTheDocument();
     expect(request).toHaveBeenCalledTimes(1);
   });
   it('loads an individual story preview from its shareable URL', async () => {
@@ -57,11 +70,9 @@ describe('Hacker News insight lens', () => {
   it('keeps the source link when a snapshot fails', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Offline')));
     render(<HackerNewsInsights feeds={feeds} />);
-    await screen.findByText(
-      'Could not load the news snapshot. Try again or open Hacker News.',
-    );
+    await screen.findByText('News unavailable. Open the source or reload.');
     expect(
-      screen.getByRole('button', { name: 'Check for updates' }),
-    ).toBeEnabled();
+      screen.getByRole('link', { name: 'Check for updates' }),
+    ).toHaveAttribute('href', '?#hacker-news-insights');
   });
 });

@@ -1,25 +1,7 @@
 export const NEWS_DATA_URL =
   'https://raw.githubusercontent.com/arunvithyasegar/arunvithyasegar.github.io/news-data/data/hacker-news.json';
 
-export const feeds = {
-  topstories: {
-    label: 'Top discussions',
-    prompt:
-      'Which recurring problem or emerging technology deserves further research?',
-  },
-  showstories: {
-    label: 'Show HN · Products and demos',
-    prompt:
-      'What problem is the builder solving, and how could you test a similar idea?',
-  },
-  askstories: {
-    label: 'Ask HN · Community questions',
-    prompt:
-      'What unmet need appears here, and what customer interview could test it?',
-  },
-} as const;
-
-export type Feed = keyof typeof feeds;
+export type Feed = 'topstories' | 'showstories' | 'askstories';
 export type Story = {
   id: number;
   title: string;
@@ -71,32 +53,19 @@ export function parseSnapshot(value: unknown): Snapshot {
   ) {
     throw new Error('Invalid news snapshot');
   }
-  const stories = data.stories
-    .filter(
-      (story) =>
-        story &&
-        isStoryId(story.id) &&
-        typeof story.title === 'string' &&
-        story.title.length <= 200 &&
-        validDate(story.lastSeen),
-    )
-    .map((story) => ({
-      id: story.id,
-      title: story.title,
-      lastSeen: story.lastSeen,
-      ...(Number.isSafeInteger(story.score) && (story.score ?? -1) >= 0
-        ? { score: story.score }
-        : {}),
-      ...(Number.isSafeInteger(story.comments) && (story.comments ?? -1) >= 0
-        ? { comments: story.comments }
-        : {}),
-      ...(validDate(story.publishedAt)
-        ? { publishedAt: story.publishedAt }
-        : {}),
-      ...(safeArticleUrl(story.url) ? { url: safeArticleUrl(story.url) } : {}),
-    }));
+  const stories = data.stories.filter(
+    (story) =>
+      story &&
+      isStoryId(story.id) &&
+      typeof story.title === 'string' &&
+      story.title.length <= 200 &&
+      validDate(story.lastSeen) &&
+      (story.score === undefined || Number.isSafeInteger(story.score)) &&
+      (story.comments === undefined || Number.isSafeInteger(story.comments)) &&
+      (story.publishedAt === undefined || validDate(story.publishedAt)),
+  );
   const ids = new Set(stories.map((story) => story.id));
-  for (const feed of Object.keys(feeds) as Feed[]) {
+  for (const feed of ['topstories', 'showstories', 'askstories'] as const) {
     if (
       !Array.isArray(data.feeds[feed]) ||
       data.feeds[feed].length > 6 ||

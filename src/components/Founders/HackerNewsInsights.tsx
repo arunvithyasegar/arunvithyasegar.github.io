@@ -4,37 +4,28 @@ import { useEffect, useState } from 'react';
 import {
   discussionUrl,
   type Feed,
-  feeds,
   loadHackerNews,
   type Snapshot,
   safeArticleUrl,
   storyPreviewUrl,
 } from '@/lib/hackerNews';
 
-export default function HackerNewsInsights() {
+export default function HackerNewsInsights({
+  feeds,
+}: {
+  feeds: Record<Feed, { label: string; prompt: string }>;
+}) {
   const [feed, setFeed] = useState<Feed>('topstories');
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
-  const [busy, setBusy] = useState(true);
   const [failed, setFailed] = useState(false);
-  const [revision, setRevision] = useState(0);
   const [selected, setSelected] = useState(0);
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    const read = () => {
-      const id = Number(new URLSearchParams(window.location.search).get('hn'));
-      setSelected(Number.isSafeInteger(id) && id > 0 ? id : 0);
-    };
-    read();
-    window.addEventListener('popstate', read);
-    return () => window.removeEventListener('popstate', read);
-  }, []);
-
-  useEffect(() => {
+    const id = Number(new URLSearchParams(window.location.search).get('hn'));
+    setSelected(Number.isSafeInteger(id) && id > 0 ? id : 0);
     const controller = new AbortController();
     let current = true;
-    setBusy(true);
-    setFailed(false);
     const timeout = setTimeout(() => controller.abort(), 15000);
     loadHackerNews(controller.signal)
       .then((result) => {
@@ -45,14 +36,15 @@ export default function HackerNewsInsights() {
       })
       .finally(() => {
         clearTimeout(timeout);
-        if (current) setBusy(false);
       });
     return () => {
       current = false;
       clearTimeout(timeout);
       controller.abort();
     };
-  }, [revision]);
+  }, []);
+
+  const busy = !snapshot && !failed;
 
   const stories = snapshot?.stories ?? [];
   const preview = stories.find((story) => story.id === selected);
@@ -67,29 +59,8 @@ export default function HackerNewsInsights() {
       story.title.toLowerCase().includes(query.trim().toLowerCase()),
   );
 
-  function selectStory(id: number) {
-    setSelected(id);
-    const url = new URL(window.location.href);
-    if (id) url.searchParams.set('hn', String(id));
-    else url.searchParams.delete('hn');
-    url.hash = 'hacker-news-insights';
-    window.history.pushState(null, '', url);
-  }
-
   return (
-    <section
-      className="consulting-section"
-      id="hacker-news-insights"
-      aria-labelledby="hn-insights-title"
-    >
-      <p className="eyebrow">Community intelligence · Hacker News</p>
-      <h2 id="hn-insights-title">Startup and technology signals</h2>
-      <p>
-        Discover products, technical discussions and questions from the{' '}
-        <a href="https://news.ycombinator.com/">Hacker News community</a>. Use
-        engagement as a reading signal, not evidence of market size, product
-        quality or investment performance.
-      </p>
+    <>
       <div className="founder-search">
         <div>
           <label htmlFor="hn-feed">Insight lens</label>
@@ -109,7 +80,7 @@ export default function HackerNewsInsights() {
           className="button button-secondary"
           type="button"
           disabled={busy}
-          onClick={() => setRevision((value) => value + 1)}
+          onClick={() => window.location.reload()}
         >
           {busy ? 'Loading…' : 'Check for updates'}
         </button>
@@ -119,9 +90,7 @@ export default function HackerNewsInsights() {
         {busy
           ? 'Loading saved news…'
           : failed
-            ? snapshot
-              ? 'Could not refresh. Showing the last successful results.'
-              : 'Could not load the news snapshot. Try again or open Hacker News.'
+            ? 'Could not load the news snapshot. Try again or open Hacker News.'
             : snapshot
               ? `Source checked ${snapshot.fetchedAt.slice(0, 16).replace('T', ' ')} UTC · ${stories.length} saved stories.`
               : 'No news snapshot available.'}
@@ -135,13 +104,7 @@ export default function HackerNewsInsights() {
           aria-labelledby="hn-preview-title"
           className="consulting-section"
         >
-          <button
-            type="button"
-            className="button button-secondary"
-            onClick={() => selectStory(0)}
-          >
-            Back to news
-          </button>
+          <a href="?#hacker-news-insights">Back to news</a>
           <p className="eyebrow">Story preview · public metadata</p>
           {preview ? (
             <>
@@ -154,8 +117,7 @@ export default function HackerNewsInsights() {
                 <p>Published {preview.publishedAt.slice(0, 10)} UTC</p>
               )}
               <p>
-                Founder question: What evidence about the problem or customer
-                need would you validate before acting on this signal?
+                Founder question: What customer evidence would you validate?
               </p>
               {articleUrl && (
                 <p>
@@ -190,22 +152,7 @@ export default function HackerNewsInsights() {
           {currentStories.map((story) => (
             <li key={story.id}>
               <h3>
-                <a
-                  href={storyPreviewUrl(story.id)}
-                  onClick={(event) => {
-                    if (
-                      !event.ctrlKey &&
-                      !event.metaKey &&
-                      !event.shiftKey &&
-                      !event.altKey
-                    ) {
-                      event.preventDefault();
-                      selectStory(story.id);
-                    }
-                  }}
-                >
-                  {story.title}
-                </a>
+                <a href={storyPreviewUrl(story.id)}>{story.title}</a>
               </h3>
               <p>
                 {story.score ?? '—'} points · {story.comments ?? '—'} comments
@@ -234,14 +181,6 @@ export default function HackerNewsInsights() {
           </ul>
         </details>
       )}
-      <p>
-        Source:{' '}
-        <a href="https://github.com/HackerNews/API">official Hacker News API</a>
-        . GitHub imports public story metadata hourly; each successful import is
-        saved in version history. The site reads the latest snapshot on visit.
-        The recent archive holds up to 300 stories from the last 14 days.
-        Previews link to original sources rather than reproducing articles.
-      </p>
-    </section>
+    </>
   );
 }

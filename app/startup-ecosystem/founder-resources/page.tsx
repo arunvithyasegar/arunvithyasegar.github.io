@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import AiSkillTree from '@/components/Founders/AiSkillTree';
+import HackerNewsInsights from '@/components/Founders/HackerNewsInsights';
 import ResourceExplorer from '@/components/Founders/ResourceExplorer';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import { founderNoteCount, founderTopics } from '@/data/founder-resources';
+import { feeds } from '@/data/hackerNews';
 import { createPageMetadata } from '@/lib/metadata';
 import { breadcrumbNode, webPageNode } from '@/lib/schema';
 import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
@@ -79,8 +81,34 @@ export default function FounderResourcesPage() {
           <Link href="/writing/a-board-ready-arr-and-kpi-dashboard/">
             Track startup KPIs
           </Link>
+          <a href="#hacker-news-insights">Hacker News insights</a>
         </nav>
         <ResourceExplorer />
+        <section
+          className="consulting-section"
+          id="hacker-news-insights"
+          aria-labelledby="hn-insights-title"
+        >
+          <p className="eyebrow">Community intelligence · Hacker News</p>
+          <h2 id="hn-insights-title">Startup and technology signals</h2>
+          <p>
+            Discover public discussions, products and questions from the{' '}
+            <a href="https://news.ycombinator.com/">Hacker News community</a>.
+            Engagement is a reading signal, not evidence of market size or
+            investment performance.
+          </p>
+          <HackerNewsInsights feeds={feeds} />
+          <p>
+            Source:{' '}
+            <a href="https://github.com/HackerNews/API">
+              official Hacker News API
+            </a>
+            . GitHub imports metadata hourly and preserves successful snapshots
+            in version history. The recent archive holds up to 300 stories from
+            14 days. Previews link to original sources rather than reproducing
+            articles.
+          </p>
+        </section>
         <AiSkillTree />
         <section
           className="consulting-section"

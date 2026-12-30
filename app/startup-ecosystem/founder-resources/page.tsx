@@ -11,7 +11,7 @@ import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
 const path = '/startup-ecosystem/founder-resources/';
 const title = 'Founder resource library: startup strategy and execution';
 const description =
-  'Arun Vithyasegar’s topic-wise founder resources: YC Startup School notes, Stanford First 100 Days lectures and practical startup strategy exercises for India and beyond.';
+  'Find YC Startup School notes, Stanford lectures, an AI skill tree and practical founder guides for incubator applications, pilots and startup KPIs.';
 const notesUrl =
   'https://app.notion.com/p/YC-Startup-School-Notes-60c4d4e32c5f415c90c6f35e6d6f51ee?source=copy_link';
 const playlistUrl =
@@ -60,12 +60,26 @@ export default function FounderResourcesPage() {
             </a>
             <Link
               className="button button-secondary"
-              href="/startup-ecosystem/"
+              href="/startup-ecosystem/#tamil-nadu-founders"
             >
-              Back to founder hub
+              Find Tamil Nadu resources
             </Link>
           </div>
         </header>
+        <nav className="expertise-jumps" aria-label="Practical founder guides">
+          <Link href="/startup-ecosystem/india-incubator-checklist/">
+            Compare incubators
+          </Link>
+          <Link href="/startup-ecosystem/incubator-application-readiness/">
+            Prepare an application
+          </Link>
+          <Link href="/startup-ecosystem/pilot-to-purchase/">
+            Plan a B2B pilot
+          </Link>
+          <Link href="/writing/a-board-ready-arr-and-kpi-dashboard/">
+            Track startup KPIs
+          </Link>
+        </nav>
         <ResourceExplorer />
         <AiSkillTree />
         <section

@@ -9,6 +9,9 @@ export default function Hero() {
   return (
     <section id="intro" className="p-hero" aria-labelledby="home-headline">
       <div className="p-hero-copy">
+        <p className="p-scene-index" aria-hidden="true">
+          01 <span /> Introduction
+        </p>
         <p className="p-overline">Portfolio · {profile.currentCity}</p>
         <div className="p-hero-identity">
           <h1 id="home-headline">{profile.name}</h1>

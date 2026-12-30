@@ -486,3 +486,165 @@
     background: transparent;
   }
 }
+
+/* Cinematic intro: an authored scene, not a whole-page theme override. */
+.page-main.premium-home {
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+.premium-home .p-hero {
+  --color-fg: var(--color-landing-scene-text);
+  --color-fg-bold: var(--color-landing-scene-text);
+  --color-fg-light: var(--color-landing-scene-muted);
+  --color-accent: var(--color-landing-scene-accent);
+  --color-border: var(--color-landing-scene-line);
+  --color-control-border: var(--color-landing-scene-line);
+  --color-bg: var(--color-landing-scene-surface);
+  --color-accent-fill: var(--color-landing-scene-accent);
+  --color-accent-fill-hover: var(--color-landing-orbit-dot);
+  --color-on-accent: var(--color-landing-scene-on-accent);
+  --color-focus-ring: var(--color-landing-scene-accent);
+  --color-focus-ring-fill: var(--color-landing-scene-text);
+  position: relative;
+  isolation: isolate;
+  color: var(--color-fg);
+  background:
+    radial-gradient(ellipse at 86% 35%, var(--color-landing-scene-surface), transparent 58%),
+    var(--color-landing-scene);
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  min-height: min(44rem, 83svh);
+  padding: clamp(2rem, 5vw, 4.25rem);
+  gap: clamp(2.5rem, 4vw, 4.25rem);
+}
+.premium-home .p-hero::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0.75rem;
+  border: 1px solid var(--color-border);
+  clip-path: polygon(
+    0 0,
+    12% 0,
+    12% 1px,
+    88% 1px,
+    88% 0,
+    100% 0,
+    100% 12%,
+    calc(100% - 1px) 12%,
+    calc(100% - 1px) 88%,
+    100% 88%,
+    100% 100%,
+    88% 100%,
+    88% calc(100% - 1px),
+    12% calc(100% - 1px),
+    12% 100%,
+    0 100%,
+    0 88%,
+    1px 88%,
+    1px 12%,
+    0 12%
+  );
+  border-radius: 0.6rem;
+  opacity: 0.8;
+}
+.premium-home .p-scene-index {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: var(--text-xs)/1.5 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.p-scene-index span {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+}
+.premium-home .p-hero .p-overline {
+  color: var(--color-fg-light);
+}
+.premium-home .p-hero h1 {
+  font-size: clamp(2.65rem, 5.4vw, 5.1rem);
+}
+.premium-home .p-hero-tagline {
+  color: var(--color-fg-bold);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+}
+.premium-home .p-hero .p-button {
+  border-radius: 0.35rem;
+}
+.premium-home .p-hero .p-button:not(.p-primary):hover {
+  background: var(--color-landing-scene-surface);
+}
+.premium-home .p-portrait-stage {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--color-accent) 9%, transparent),
+    transparent 70%
+  );
+}
+.premium-home .p-portrait-stage .theme-portrait img {
+  box-shadow: 0 0 3rem color-mix(in srgb, var(--color-accent) 15%, transparent);
+}
+.premium-home .p-explore {
+  padding-block: 1.3rem;
+}
+.p-chapter-no {
+  font: var(--text-xs) var(--font-mono);
+  color: var(--color-fg-light);
+}
+@media (max-width: 1080px) {
+  .premium-home .p-hero {
+    min-height: auto;
+  }
+}
+@media (max-width: 735px) {
+  .page-main.premium-home {
+    padding-top: 1.25rem;
+    padding-inline: 1rem;
+  }
+  .premium-home .p-hero {
+    padding: 2rem 1.5rem;
+    gap: 2rem;
+  }
+  .premium-home .p-hero::before {
+    inset: 0.5rem;
+  }
+  .premium-home .p-hero h1 {
+    font-size: clamp(2.45rem, 9vw, 3.6rem);
+  }
+  .premium-home .p-hero-tagline {
+    font-size: clamp(1.65rem, 6vw, 2.15rem);
+  }
+  .premium-home .p-profile-card {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+  .premium-home .p-explore {
+    gap: 0.1rem 0.9rem;
+  }
+}
+@media (forced-colors: active), print {
+  .premium-home .p-hero {
+    --color-fg: CanvasText;
+    --color-fg-bold: CanvasText;
+    --color-fg-light: CanvasText;
+    --color-accent: LinkText;
+    --color-border: CanvasText;
+    --color-control-border: ButtonText;
+    --color-bg: Canvas;
+    --color-accent-fill: ButtonFace;
+    --color-accent-fill-hover: ButtonFace;
+    --color-on-accent: ButtonText;
+    color: var(--color-fg);
+    background: transparent;
+    border: none;
+    min-height: auto;
+    padding: 1.5rem 0;
+  }
+  .premium-home .p-hero::before {
+    display: none;
+  }
+}

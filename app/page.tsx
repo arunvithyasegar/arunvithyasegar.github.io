@@ -24,14 +24,23 @@ export default function HomePage() {
       />
       <Hero />
       <nav className="p-explore" aria-label="Explore the portfolio">
-        <span>On this page</span>
+        <span>Explore the story</span>
         <a href="#selected-work">
+          <span aria-hidden="true" className="p-chapter-no">
+            02
+          </span>{' '}
           Case studies <span aria-hidden="true">↓</span>
         </a>
         <a href="#public-projects">
+          <span aria-hidden="true" className="p-chapter-no">
+            03
+          </span>{' '}
           Market research <span aria-hidden="true">↓</span>
         </a>
         <a href="#latest-writing">
+          <span aria-hidden="true" className="p-chapter-no">
+            04
+          </span>{' '}
           Writing <span aria-hidden="true">↓</span>
         </a>
       </nav>

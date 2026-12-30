@@ -12,6 +12,18 @@
   --color-landscape-accent: #ffb277;
   --color-landscape-on-accent: #26180d;
 
+  /* Cinematic landing scene, fixed midnight palette in either page theme. */
+  --color-landing-scene: #07101d;
+  --color-landing-scene-surface: #102136;
+  --color-landing-scene-text: #eff4fc;
+  --color-landing-scene-muted: #a9b9d1;
+  --color-landing-scene-line: #31435e;
+  --color-landing-scene-control: #7891af;
+  --color-landing-scene-accent: #b7d2ff;
+  --color-landing-scene-on-accent: #07101d;
+  --color-landing-orbit-stroke: #7696c4;
+  --color-landing-orbit-dot: #d0e1ff;
+
   /* ===================
      CORE PALETTE
      --color-bg     = raised surface (cards, header)

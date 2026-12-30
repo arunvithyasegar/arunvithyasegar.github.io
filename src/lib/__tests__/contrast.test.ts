@@ -72,6 +72,9 @@ function resolve(theme: Map<string, string>, name: string): string {
 }
 
 const PAPER = ['--color-bg', '--color-bg-alt'];
+// The cinematic scene is independent of the surrounding page theme. Check
+// both extremes of its gradient and the raised hover surface.
+const SCENE = ['--color-landing-scene', '--color-landing-scene-surface'];
 
 /** Foreground, the backdrops it must read against, and the floor. */
 const PAIRINGS: [string, string[], number][] = [
@@ -98,6 +101,16 @@ const PAIRINGS: [string, string[], number][] = [
   // The hero uses this pair in both directions: pale on blue, and blue on the
   // pale button at rest and on hover.
   ['--color-hero', ['--color-on-hero', '--color-on-hero-hover'], AA_TEXT],
+  ['--color-landing-scene-text', SCENE, AA_TEXT],
+  ['--color-landing-scene-muted', SCENE, AA_TEXT],
+  ['--color-landing-scene-accent', SCENE, AA_TEXT],
+  ['--color-landing-scene-control', SCENE, AA_NON_TEXT],
+  // Scene text and accent checks above also cover its offset focus rings.
+  [
+    '--color-landing-scene-on-accent',
+    ['--color-landing-scene-accent', '--color-landing-orbit-dot'],
+    AA_TEXT,
+  ],
 ];
 
 describe('token contrast', () => {

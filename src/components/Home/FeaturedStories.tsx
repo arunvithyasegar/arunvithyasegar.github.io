@@ -17,8 +17,7 @@ export default function FeaturedStories() {
         </Link>
       </div>
       <p className="p-section-intro">
-        Three projects: incubation performance, company intelligence and
-        institutional impact reporting.
+        Three examples of turning complex evidence into clearer decisions.
       </p>
       <div className="p-story-list">
         {featuredCaseStudies.map((study, index) => (
@@ -44,7 +43,7 @@ export default function FeaturedStories() {
                 <p className="p-story-status">{study.status}</p>
               </div>
               <div className="p-story-bottom">
-                <span className="p-story-status">Read the case study</span>
+                <span className="p-story-status">Read case study</span>
                 <span className="p-story-arrow" aria-hidden="true">
                   →
                 </span>

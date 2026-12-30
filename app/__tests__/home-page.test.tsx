@@ -50,9 +50,13 @@ describe('portfolio homepage', () => {
     }
     expect(
       screen.getByRole('heading', {
-        name: /From agriculture to startup ecosystems/i,
+        name: profile.name,
         level: 1,
       }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(
+      screen.getByText('From agriculture to startup ecosystems.'),
     ).toBeInTheDocument();
   });
   it('provides the founder library directly from the hero and footer', () => {

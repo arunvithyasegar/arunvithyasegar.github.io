@@ -80,6 +80,18 @@
   color: var(--color-fg-bold);
 }
 
+.post-byline {
+  color: var(--color-fg-light);
+  font-size: var(--text-sm);
+  margin: 0 0 0.75rem;
+}
+
+.post-byline a {
+  color: var(--color-fg-bold);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .post-description {
   font-size: var(--text-md);
   color: var(--color-fg-light);

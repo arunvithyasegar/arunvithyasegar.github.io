@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
@@ -197,6 +198,9 @@ export default async function PostPage({ params }: PageProps) {
             {formatDate(post.date)}
           </time>
           <h1 className="post-title">{smartQuotes(post.title)}</h1>
+          <p className="post-byline">
+            By <Link href="/about/">{AUTHOR_NAME}</Link>
+          </p>
           <p className="post-description">{smartQuotes(post.description)}</p>
         </header>
         {/* Keep the course content out of every article's client JavaScript. */}

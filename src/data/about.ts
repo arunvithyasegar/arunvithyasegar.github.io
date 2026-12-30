@@ -4,6 +4,8 @@ I am Arun Vithyasegar (Arun V), a startup incubation and analytics professional 
 
 At [Anna Incubator](https://annaincubator.org/), I have improved enquiry and application trackers, developed monthly dashboards and supported startup screening and the 11th Incubation Committee Meeting. My October–November 2026 work also includes preparing the ETM impact report, structuring NIRF startup data collection and developing a Python/Colab MCA company-discovery workflow.
 
+My role is listed on the [Anna Incubator team page](https://www.annaincubator.org/people/).
+
 I designed a phased roadmap for incubation data management, including persistent identifiers, validation, audit trails and access controls. This remains architecture and planning work; I do not describe the database or portal as deployed.
 
 With a B.Sc. (Hons.) Agriculture from Tamil Nadu Agricultural University and hands-on experience in Power BI, SQL, Python and Excel, I bring both sector understanding and analytical skills to my work.

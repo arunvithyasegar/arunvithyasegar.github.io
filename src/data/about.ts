@@ -10,6 +10,14 @@ I designed a phased roadmap for incubation data management, including persistent
 
 With a B.Sc. (Hons.) Agriculture from Tamil Nadu Agricultural University and hands-on experience in Power BI, SQL, Python and Excel, I bring both sector understanding and analytical skills to my work.
 
+# Professional biography
+
+Arun Vithyasegar (Arun V) is an Indian startup incubation and business analytics professional based in Chennai, Tamil Nadu. He joined AIC–Anna University Incubation Foundation in October 2026 and is listed on its [official team page](https://annaincubator.org/people/) as Senior Incubation Associate, Startup Application & Monitoring.
+
+Arun studied agriculture at Tamil Nadu Agricultural University. His previous business analysis work spans agricultural supply chains and digital health. His current work includes startup screening, programme operations, application tracking and impact reporting. He publishes [founder resources](/startup-ecosystem/founder-resources/), analytics case studies and practical strategy notes on this personal website.
+
+[View professional résumé](/resume/) · [Explore selected work](/case-studies/) · [Contact Arun](/contact/)
+
 # Some history
 
 - In 2022, I began a Business Analyst internship at StartupTN.

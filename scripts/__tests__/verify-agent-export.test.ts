@@ -55,7 +55,9 @@ function runVerifier(sitemap: string) {
 
 describe('agent guide sitemap validation', () => {
   it('accepts the exact canonical guide location', () => {
-    const result = runVerifier(`<urlset><url><loc>${guide}</loc></url></urlset>`);
+    const result = runVerifier(
+      `<urlset><url><loc>${guide}</loc></url></urlset>`,
+    );
     expect(result.status).toBe(0);
   });
 

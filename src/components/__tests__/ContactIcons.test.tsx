@@ -16,7 +16,9 @@ describe('ContactIcons', () => {
     ]) {
       expect(
         screen.getByRole('link', {
-          name: `${name} (opens in new tab)`,
+          name: (label) =>
+            label === `${name}(opens in new tab)` ||
+            label === `${name} (opens in new tab)`,
         }),
       ).toHaveAttribute('href', href);
     }

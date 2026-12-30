@@ -45,8 +45,9 @@ resume and work actions remain immediately visible. A short jump-link row
 leads to professional case studies, public data projects, writing and startup
 resources. The primary case study has an explanatory workflow and clearly
 labelled scope, while two supporting studies offer quick ways to explore.
-Projects show genuine saved notebook figures; method, limitations, dashboard
-and source links remain accessible. Writing previews lead directly to full
+Homepage research cards lead with the decision, evidence and limitations,
+not chart screenshots. Saved notebook figures, methodology, dashboard and
+source links remain available on the work index and project detail pages. Writing previews lead directly to full
 articles and models. A compact personal background and contact panel end the
 page without a second decorative hero.
 

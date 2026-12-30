@@ -51,6 +51,21 @@
   gap: var(--spacing-5);
   min-width: 0;
 }
+.p-hero-identity {
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+}
+.p-hero-identity h1 {
+  overflow-wrap: anywhere;
+}
+.premium-home .p-hero-tagline {
+  font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--color-fg-bold);
+  text-wrap: balance;
+}
 .premium-home .p-intro {
   max-width: 52ch;
   color: var(--color-fg-light);

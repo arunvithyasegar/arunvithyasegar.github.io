@@ -20,6 +20,7 @@ import {
   websiteNode,
 } from '@/lib/schema';
 import {
+  AUTHOR_NAME,
   SHARE_IMAGE_DIMENSIONS,
   SHARE_IMAGE_PATH,
   SITE_IMAGE_DIMENSIONS,
@@ -80,7 +81,12 @@ describe('schema nodes', () => {
       blogPostingNode(mockPost),
       {
         ...ref(`${POST_URL}#blogposting`),
-        author: ref(PERSON_ID),
+        author: {
+          '@type': 'Person',
+          ...ref(PERSON_ID),
+          name: AUTHOR_NAME,
+          url: ABOUT_URL,
+        },
         publisher: ref(PERSON_ID),
         isPartOf: ref(BLOG_ID),
         mainEntityOfPage: ref(`${POST_URL}#webpage`),

@@ -10,10 +10,15 @@ export default function Hero() {
     <section id="intro" className="p-hero" aria-labelledby="home-headline">
       <div className="p-hero-copy">
         <p className="p-overline">Portfolio · {profile.currentCity}</p>
-        <h1 id="home-headline">From agriculture to startup ecosystems.</h1>
+        <div className="p-hero-identity">
+          <h1 id="home-headline">{profile.name}</h1>
+          <p className="p-hero-tagline">
+            From agriculture to startup ecosystems.
+          </p>
+        </div>
         <p className="p-intro">
-          I’m {profile.name}. I turn sector research, business analytics and
-          startup operations into evidence founders and teams can act on.
+          I turn sector research, business analytics and startup operations into
+          evidence founders and teams can act on.
         </p>
         <div className="p-actions">
           <Link className="p-button p-primary" href="#selected-work">

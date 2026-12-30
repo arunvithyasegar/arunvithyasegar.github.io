@@ -80,16 +80,13 @@ export function personNode(): SchemaNode {
 
   const currentJob = currentPosition(work);
 
-  const [givenName, ...familyParts] = AUTHOR_NAME.split(' ');
-  const familyName = familyParts.join(' ');
-
   return {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: AUTHOR_NAME,
     alternateName: [AUTHOR_HANDLE, 'Arun V', 'Arun V.'],
-    givenName,
-    familyName,
+    // The display name does not establish a family name.
+    givenName: 'Arun',
     url: HOME_URL,
     image: portraitImage('person-image'),
     description: SITE_DESCRIPTION,

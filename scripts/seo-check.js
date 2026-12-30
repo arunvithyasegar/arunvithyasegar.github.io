@@ -9,7 +9,8 @@ function fail(file, message) {
   failed = true;
   console.error(file, message);
 }
-for (const file of readdirSync('out', { recursive: true })) {
+for (const entry of readdirSync('out', { recursive: true })) {
+  const file = entry.replaceAll('\\', '/');
   if (!file.endsWith('.html') || file === 'googled8c5fbe88d27bbc9.html')
     continue;
   const dom = new JSDOM(readFileSync('out/' + file, 'utf8'));

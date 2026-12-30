@@ -29,39 +29,6 @@ export default function ResourceExplorer() {
   return (
     <>
       <section
-        className="consulting-section"
-        aria-labelledby="venture-capital-ai"
-      >
-        <p className="eyebrow">Market intelligence · external reading</p>
-        <h2 id="venture-capital-ai">Venture capital &amp; AI</h2>
-        <ul className="service-grid founder-source-grid">
-          <li className="service-card">
-            <h3>
-              <a
-                href="https://tinyurl.com/AVCJAnuvratJain"
-                target="_blank"
-                rel="noreferrer"
-              >
-                AI consumes Asia’s VC industry
-                <span aria-hidden="true"> ↗</span>
-              </a>
-            </h3>
-            <p>
-              AVCJ · 16 December 2026 · External PDF via Google Drive. Access
-              may require sign-in or permission from the file owner.
-            </p>
-            <p>
-              Founder prompt: What evidence of durable customer demand,
-              defensibility and unit economics would strengthen your next
-              investor conversation?
-            </p>
-            <a href="#capital" onClick={() => flushSync(reset)}>
-              Explore capital strategy &amp; investor readiness
-            </a>
-          </li>
-        </ul>
-      </section>
-      <section
         id="strategy-library"
         className="consulting-section"
         aria-labelledby="strategy-title"
@@ -155,6 +122,39 @@ export default function ResourceExplorer() {
             </section>
           ))}
         </div>
+      </section>
+      <section
+        className="consulting-section"
+        aria-labelledby="venture-capital-ai"
+      >
+        <p className="eyebrow">Market intelligence · external reading</p>
+        <h2 id="venture-capital-ai">Venture capital &amp; AI</h2>
+        <ul className="service-grid founder-source-grid">
+          <li className="service-card">
+            <h3>
+              <a
+                href="https://tinyurl.com/AVCJAnuvratJain"
+                target="_blank"
+                rel="noreferrer"
+              >
+                AI consumes Asia’s VC industry
+                <span aria-hidden="true"> ↗</span>
+              </a>
+            </h3>
+            <p>
+              AVCJ · 16 December 2026 · External PDF via Google Drive. Access
+              may require sign-in or permission from the file owner.
+            </p>
+            <p>
+              Founder prompt: What evidence of durable customer demand,
+              defensibility and unit economics would strengthen your next
+              investor conversation?
+            </p>
+            <a href="#capital" onClick={() => flushSync(reset)}>
+              Explore capital strategy &amp; investor readiness
+            </a>
+          </li>
+        </ul>
       </section>
     </>
   );

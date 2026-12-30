@@ -5,7 +5,7 @@
 .page-main.premium-home {
   box-sizing: border-box;
   min-width: 0;
-  padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem);
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem);
   color: var(--color-fg);
   font: 1rem/1.65 var(--font-display);
 }
@@ -13,7 +13,7 @@
   margin: 0;
 }
 .premium-home h1 {
-  font: 500 clamp(2.8rem, 6.3vw, 5.8rem)/1 var(--font-display);
+  font: 500 clamp(2.65rem, 5.4vw, 5.1rem)/1 var(--font-display);
   letter-spacing: -0.055em;
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -45,8 +45,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
   align-items: center;
-  gap: clamp(3rem, 6vw, 6rem);
-  padding-bottom: clamp(3rem, 7vw, 6rem);
 }
 .p-hero-copy,
 .p-hero-identity {
@@ -60,7 +58,7 @@
   gap: 0.85rem;
 }
 .p-hero-tagline {
-  font: clamp(1.85rem, 3.7vw, 3.2rem)/1.1 var(--font-body);
+  font: clamp(1.8rem, 3.5vw, 3rem)/1.1 var(--font-body);
   letter-spacing: -0.03em;
   color: var(--color-fg-bold);
   max-width: 18ch;
@@ -83,7 +81,7 @@
   justify-content: center;
   min-height: 48px;
   border: 1px solid var(--color-control-border);
-  border-radius: 0.6rem;
+  border-radius: 0.35rem;
   padding: 0.75rem 1.15rem;
   color: var(--color-fg-bold);
   font-size: var(--text-sm);
@@ -171,11 +169,6 @@
   place-items: center;
   isolation: isolate;
   position: relative;
-  background: radial-gradient(
-    ellipse at center,
-    color-mix(in srgb, var(--color-accent) 10%, transparent),
-    transparent 70%
-  );
 }
 /* Projected by Three.js at asset-generation time; no GPU or runtime library
    is needed in the browser. Motion exists only on pointer hover. */
@@ -208,7 +201,6 @@
   border-radius: 50%;
   border: 1px solid var(--color-border);
   background: var(--color-bg);
-  box-shadow: 0 1.5rem 4rem color-mix(in srgb, var(--color-fg) 12%, transparent);
 }
 .p-profile-copy {
   display: grid;
@@ -233,7 +225,7 @@
   gap: 0.5rem 1.5rem;
   flex-wrap: wrap;
   border-bottom: 1px solid var(--color-border);
-  padding-block: 0.6rem;
+  padding-block: 1.3rem;
 }
 .p-explore > span {
   margin-right: auto;
@@ -434,20 +426,14 @@
 }
 @media (max-width: 735px) {
   .page-main.premium-home {
-    padding-inline: 1.5rem;
-    padding-top: 2.75rem;
-  }
-  .p-hero {
-    gap: 2.25rem;
+    padding-inline: 1rem;
+    padding-top: 1.25rem;
   }
   .p-profile-card {
-    grid-template-columns: 7rem minmax(0, 1fr);
+    grid-template-columns: 6rem minmax(0, 1fr);
   }
   .p-actions > a {
     flex: 1 1 100%;
-  }
-  .p-explore {
-    gap: 0.1rem 1rem;
   }
   .p-explore > span {
     flex-basis: 100%;
@@ -488,9 +474,6 @@
 }
 
 /* Cinematic intro: an authored scene, not a whole-page theme override. */
-.page-main.premium-home {
-  padding-top: clamp(1.5rem, 4vw, 3rem);
-}
 .premium-home .p-hero {
   --color-fg: var(--color-landing-scene-text);
   --color-fg-bold: var(--color-landing-scene-text);
@@ -523,58 +506,18 @@
   z-index: -1;
   inset: 0.75rem;
   border: 1px solid var(--color-border);
-  clip-path: polygon(
-    0 0,
-    12% 0,
-    12% 1px,
-    88% 1px,
-    88% 0,
-    100% 0,
-    100% 12%,
-    calc(100% - 1px) 12%,
-    calc(100% - 1px) 88%,
-    100% 88%,
-    100% 100%,
-    88% 100%,
-    88% calc(100% - 1px),
-    12% calc(100% - 1px),
-    12% 100%,
-    0 100%,
-    0 88%,
-    1px 88%,
-    1px 12%,
-    0 12%
-  );
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 92% 100%, 0 100%);
   border-radius: 0.6rem;
   opacity: 0.8;
 }
 .premium-home .p-scene-index {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   font: var(--text-xs)/1.5 var(--font-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-accent);
 }
-.p-scene-index span {
-  display: inline-block;
-  width: 1.75rem;
-  height: 1px;
-  background: currentColor;
-}
 .premium-home .p-hero .p-overline {
   color: var(--color-fg-light);
-}
-.premium-home .p-hero h1 {
-  font-size: clamp(2.65rem, 5.4vw, 5.1rem);
-}
-.premium-home .p-hero-tagline {
-  color: var(--color-fg-bold);
-  font-size: clamp(1.8rem, 3.5vw, 3rem);
-}
-.premium-home .p-hero .p-button {
-  border-radius: 0.35rem;
 }
 .premium-home .p-hero .p-button:not(.p-primary):hover {
   background: var(--color-landing-scene-surface);
@@ -589,9 +532,6 @@
 .premium-home .p-portrait-stage .theme-portrait img {
   box-shadow: 0 0 3rem color-mix(in srgb, var(--color-accent) 15%, transparent);
 }
-.premium-home .p-explore {
-  padding-block: 1.3rem;
-}
 .p-chapter-no {
   font: var(--text-xs) var(--font-mono);
   color: var(--color-fg-light);
@@ -602,10 +542,6 @@
   }
 }
 @media (max-width: 735px) {
-  .page-main.premium-home {
-    padding-top: 1.25rem;
-    padding-inline: 1rem;
-  }
   .premium-home .p-hero {
     padding: 2rem 1.5rem;
     gap: 2rem;
@@ -618,12 +554,6 @@
   }
   .premium-home .p-hero-tagline {
     font-size: clamp(1.65rem, 6vw, 2.15rem);
-  }
-  .premium-home .p-profile-card {
-    grid-template-columns: 6rem minmax(0, 1fr);
-  }
-  .premium-home .p-explore {
-    gap: 0.1rem 0.9rem;
   }
 }
 @media (forced-colors: active), print {

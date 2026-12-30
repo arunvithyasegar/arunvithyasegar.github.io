@@ -126,6 +126,11 @@ export default function FounderResourcesPage() {
           </p>
           <ul>
             <li>
+              <Link href="/startup-ecosystem/incubator-application-readiness/">
+                Score your incubation application and pitch readiness
+              </Link>
+            </li>
+            <li>
               <Link href="/startup-ecosystem/india-incubator-checklist/">
                 Compare Indian startup incubators
               </Link>

@@ -34,29 +34,34 @@ migration.
 
 ## Visual design
 
-The approved portfolio pairs a charcoal-and-mint dark theme with a clean
-paper-and-green light theme. Respect the visitor’s existing theme choice and
-system preference. Shared CSS tokens keep navigation, content, social cards,
-icons, browser chrome, and controls consistent.
+The portfolio uses warm paper, ink and cobalt accents in light mode, with
+charcoal surfaces and copper accents in dark mode. Respect the visitor’s theme
+choice and system preference. Shared tokens align typography, navigation,
+social cards, browser chrome and controls.
 
-The homepage is a quiet, editorial workspace: a decision-focused introduction,
-current role and focus, two public projects, writing, ways to help, a four-step
-workflow, and an open invitation to talk. The portrait caption and Stats page show a live, eleven-decimal age based on the confirmed 6 August 1999, 06:54 IST birth instant. Inter sets the homepage type; long-form
-writing and the résumé retain the reading-focused typography. The header keeps
-Work, Writing, About, and Contact; additional destinations remain in the footer.
+The homepage is an editorial introduction rather than a landing-page effects
+demo. A concise identity statement and real portrait introduce the author;
+resume and work actions remain immediately visible. A short jump-link row
+leads to professional case studies, public data projects, writing and startup
+resources. The primary case study has an explanatory workflow and clearly
+labelled scope, while two supporting studies offer quick ways to explore.
+Projects show genuine saved notebook figures; method, limitations, dashboard
+and source links remain accessible. Writing previews lead directly to full
+articles and models. A compact personal background and contact panel end the
+page without a second decorative hero.
 
-Project previews are genuine figures from the owner’s saved public notebook outputs, with source links and access to full-sized images. They are labelled saved notebook outputs, not live dashboard screenshots. Actual dashboards and code remain one click away.
-Writing uses real published content and reading-time estimates from its word
-count. Do not invent client results or credentials to fill visual space.
+The work index uses progressive disclosure: summaries and public evidence links
+are visible, while methodology, workflow details and limitations are available
+in native expandable sections. Case-study and project detail pages have clear
+return routes and links to another relevant example. No content or public URL
+is removed. Navigation retains Work, Writing, About, Resume and Contact;
+Expertise remains accessible from the homepage, mobile menu and footer.
 
-The workflow highlights Question → Evidence → Insight → Decision once on entry,
-with an optional replay. Content remains readable without JavaScript. Reduced
-motion bypasses animation. A visible email link remains available. At the owner’s request, normal page selection, context menus, and copy actions are restored. Client-side blocking is not scraping prevention. Mobile Work and Contact links stay visible, and the menu includes secondary routes. The continuously updating age remains present but visually quiet on the homepage.
-
-The design was approved in chat before production implementation. The live
-implementation preserves the static export, existing routes, profile/schema
-identity, GTM container, and optional publication configuration. The latest
-owner-supplied brief updates the profile location to Chennai, India.
+Use the same accessible reading surfaces in either theme, preserve responsive
+navigation, keep controls keyboard reachable, and avoid gratuitous motion.
+The live age clock remains on Stats, not the homepage. No engagement metrics
+or client outcomes are invented; evaluate actual traffic and exploration
+through the existing analytics integration after deployment.
 
 The implementation lives in `src/components/Home/`, `src/components/Template/Hero.tsx`,
 and `app/styles/pages/home.css` with shared theme tokens.

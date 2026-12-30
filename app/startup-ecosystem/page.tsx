@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import ProfessionalWork from '@/components/Home/ProfessionalWork';
+import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
+import { founderNoteCount } from '@/data/founder-resources';
 import {
   aboutParagraphs,
   careerInterests,
@@ -8,24 +10,112 @@ import {
 } from '@/data/professional';
 import profile from '@/data/profile.json';
 import { createPageMetadata } from '@/lib/metadata';
+import { sectionPageNodes, webPageNode } from '@/lib/schema';
+
+const title = 'Startup ecosystem in Tamil Nadu and India | Founder resources';
+const description =
+  'Arun Vithyasegar’s founder resource hub for Tamil Nadu startups: StartupTN, incubators, founder networks, startup blogs and practical exercises for starting up.';
 export const metadata = createPageMetadata({
-  title: 'Startup ecosystem and programme operations',
-  description:
-    'Startup programme operations in Tamil Nadu, with Arun Vithyasegar’s founder learning guide, practical exercises and attributed external references.',
+  title,
+  description,
   path: '/startup-ecosystem/',
 });
 export default function Page() {
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/startup-ecosystem/`}>
+      <SchemaGraph
+        nodes={sectionPageNodes(
+          webPageNode,
+          '/startup-ecosystem/',
+          title,
+          description,
+        )}
+      />
       <div className="consulting-page">
         <header className="consulting-intro">
-          <h1 className="page-title">
-            Startup ecosystem and programme operations
-          </h1>
-          <p className="page-subtitle">
-            {profile.role} at {profile.employer}, Chennai.
+          <p className="eyebrow">
+            Founder intelligence · Tamil Nadu &amp; India
           </p>
+          <h1 className="page-title">Build your next startup decision.</h1>
+          <p className="page-subtitle">
+            A practical resource hub for founders exploring ideas, finding
+            incubation support, testing products and building evidence for
+            growth.
+          </p>
+          <div className="expertise-actions">
+            <Link
+              className="button"
+              href="/startup-ecosystem/founder-resources/"
+            >
+              Browse {founderNoteCount} founder notes →
+            </Link>
+            <Link
+              className="button button-secondary"
+              href="/startup-ecosystem/india-incubator-checklist/"
+            >
+              Compare incubators
+            </Link>
+          </div>
         </header>
+        <section
+          className="consulting-section founder-pathways"
+          aria-labelledby="pathways-title"
+        >
+          <p className="eyebrow">Choose a starting point</p>
+          <h2 id="pathways-title">What are you working on?</h2>
+          <div className="service-grid engagement-grid">
+            <article className="service-card">
+              <p className="eyebrow">01 · Start</p>
+              <h3>Validate an idea</h3>
+              <p>
+                Choose your problem, speak to users and find the right support.
+              </p>
+              <Link href="/startup-ecosystem/founder-resources/#direction">
+                Idea and market strategy →
+              </Link>
+              <Link href="/startup-ecosystem/india-incubator-checklist/">
+                Incubator checklist →
+              </Link>
+              <a href="#tamil-nadu-founders">Tamil Nadu resources →</a>
+            </article>
+            <article className="service-card">
+              <p className="eyebrow">02 · Build</p>
+              <h3>Find your first customer</h3>
+              <p>
+                Turn an experiment into a product, pilot or customer commitment.
+              </p>
+              <Link href="/startup-ecosystem/founder-resources/#product">
+                Product &amp; customer discovery →
+              </Link>
+              <Link href="/startup-ecosystem/pilot-to-purchase/">
+                Pilot-to-Purchase Checklist →
+              </Link>
+              <Link href="/startup-ecosystem/founder-resources/#launch">
+                Go-to-market and sales →
+              </Link>
+            </article>
+            <article className="service-card">
+              <p className="eyebrow">03 · Grow</p>
+              <h3>Build an investable business</h3>
+              <p>
+                Connect traction, pricing, cash and KPIs to your next milestone.
+              </p>
+              <Link href="/startup-ecosystem/founder-resources/#growth">
+                Pricing and growth →
+              </Link>
+              <Link href="/writing/a-board-ready-arr-and-kpi-dashboard/">
+                ARR and KPI guide →
+              </Link>
+              <Link href="/writing/a-pitch-deck-is-a-chain-of-evidence/">
+                Pitch evidence checklist →
+              </Link>
+            </article>
+          </div>
+        </section>
+        <p className="eyebrow">
+          Curated by {profile.name} ({profile.displayName}) · {profile.role} at{' '}
+          {profile.employer}, Chennai, India.
+        </p>
         <p>{aboutParagraphs[1]}</p>
         <p>
           This is a personal professional portfolio. For incubation applications
@@ -40,10 +130,116 @@ export default function Page() {
           aria-label="Startup ecosystem sections"
         >
           <a href="#selected-work">Selected work</a>
+          <Link href="/startup-ecosystem/founder-resources/">
+            Founder resource library
+          </Link>
           <a href="#founder-learning">Founder learning guide</a>
+          <a href="#tamil-nadu-founders">Tamil Nadu founder resources</a>
           <a href="#regional-focus">Regional focus</a>
         </nav>
-        <ProfessionalWork />
+        <section
+          className="consulting-section"
+          aria-labelledby="incubator-guide-link"
+        >
+          <h2 id="incubator-guide-link">
+            Choosing a startup incubator in India
+          </h2>
+          <p>
+            Before applying, compare the support you need, programme terms,
+            technical facilities and the evidence required for your next
+            milestone. I’ve put together a practical checklist for founders in
+            India, including official resources in Tamil Nadu.
+          </p>
+          <Link
+            className="button button-secondary"
+            href="/startup-ecosystem/india-incubator-checklist/"
+          >
+            Read the founder checklist →
+          </Link>
+        </section>
+        <section
+          id="tamil-nadu-founders"
+          className="consulting-section"
+          aria-labelledby="tamil-nadu-founders-title"
+        >
+          <h2 id="tamil-nadu-founders-title">
+            Tamil Nadu startups and founder networks
+          </h2>
+          <p>
+            Starting up in Tamil Nadu? Use this personal resource hub to plan
+            your first tests, find an incubator and discover platforms for
+            founders. The following official resources are a starting point, not
+            a promise of admission, funding or introductions.
+          </p>
+          <ul className="advisory-list">
+            <li>
+              <h3>StartupTN and regional support</h3>
+              <p>
+                <a href="https://www.startuptn.in/">StartupTN</a> is the state
+                nodal agency for startups and innovation. Explore its regional
+                hubs and programmes, and use{' '}
+                <a href="https://catalyst.startuptn.in/">StartupTN Catalyst</a>{' '}
+                to discover incubators across Tamil Nadu. Check each centre’s
+                sector focus, eligibility and current application process.
+              </p>
+            </li>
+            <li>
+              <h3>Founder networks and startup platforms</h3>
+              <p>
+                Explore{' '}
+                <a href="https://www.startupindia.gov.in/bhaskar/home">
+                  BHASKAR
+                </a>{' '}
+                for a national ecosystem network connecting founders, mentors,
+                investors and other stakeholders. For startup recognition,
+                consult the{' '}
+                <a href="https://www.startupindia.gov.in/">
+                  official Startup India portal
+                </a>
+                . Before joining a network, decide which specific customer,
+                mentor or technical collaborator you need to reach.
+              </p>
+            </li>
+            <li>
+              <h3>Startup blogs and practical founder tools</h3>
+              <p>
+                Start with the{' '}
+                <Link href="/writing/">startup and analytics blog</Link>, then
+                use the{' '}
+                <Link href="/startup-ecosystem/india-incubator-checklist/">
+                  incubator comparison checklist
+                </Link>{' '}
+                and the{' '}
+                <Link href="/startup-ecosystem/pilot-to-purchase/">
+                  Pilot-to-Purchase Checklist
+                </Link>
+                . Connect each reading to your next experiment or customer
+                conversation rather than collecting resources without action.
+              </p>
+            </li>
+          </ul>
+          <p>
+            This is an independent educational resource by Arun Vithyasegar. It
+            does not operate StartupTN or an official founders network. Verify
+            programme details directly with the organisation.
+          </p>
+        </section>
+        <section
+          className="consulting-section"
+          aria-labelledby="founder-library"
+        >
+          <h2 id="founder-library">Founder strategy library</h2>
+          <p>
+            Explore YC Startup School notes by topic, Stanford’s First 100 Days
+            lectures and practical exercises for each startup decision.
+          </p>
+          <Link
+            className="button button-secondary"
+            href="/startup-ecosystem/founder-resources/"
+          >
+            Explore founder resources →
+          </Link>
+        </section>
         <section
           id="founder-learning"
           className="consulting-section founder-guide"
@@ -176,6 +372,7 @@ export default function Page() {
             <Link href="/contact/">Get in touch →</Link>
           </p>
         </section>
+        <ProfessionalWork />
         <section id="regional-focus" className="consulting-section">
           <h2>Regional focus and interests</h2>
           <p>{careerInterests}</p>

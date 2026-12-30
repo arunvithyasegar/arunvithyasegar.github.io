@@ -61,7 +61,7 @@
 }
 .footer-links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 1.5rem;
 }
 .footer-links h2 {
@@ -92,6 +92,30 @@
 .footer-links a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.footer-more {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--color-border);
+  min-width: 0;
+}
+.footer-more summary {
+  min-height: 44px;
+  padding-block: 0.65rem;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-fg-bold);
+}
+.footer-more ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+.footer-more li + li {
+  margin-top: 0;
+}
+.footer-more a {
+  overflow-wrap: anywhere;
 }
 .footer-bottom {
   border-top: 1px solid var(--color-border);
@@ -145,9 +169,6 @@
   .footer-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem 1rem;
-  }
-  .footer-links > div:last-child {
-    grid-column: 1 / -1;
   }
   .footer-art {
     height: 19rem;

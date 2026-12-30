@@ -23,7 +23,7 @@ export default function ProjectPreview({ trade = false }: { trade?: boolean }) {
           decoding="async"
           alt={
             trade
-              ? 'Saved notebook chart of electrical machinery exports for Armenia, India, and Bosnia Herzegovina from 2016 to 2024.'
+              ? 'India’s electrical machinery exports rose from about USD 8 billion in 2016 to nearly USD 40 billion in 2024, with a dip in 2020. Armenia and Bosnia Herzegovina stayed below USD 1 billion.'
               : 'Saved news sentiment analysis: 14 neutral headlines, 4 negative, and 2 positive in this sample.'
           }
         />
@@ -31,7 +31,7 @@ export default function ProjectPreview({ trade = false }: { trade?: boolean }) {
       <figcaption>
         Saved notebook output{' '}
         <a href={notebook} target="_blank" rel="noopener noreferrer">
-          Source notebook <span aria-hidden="true">→</span>
+          Source notebook <span aria-hidden="true">↗</span>
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </figcaption>

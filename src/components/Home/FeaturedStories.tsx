@@ -16,8 +16,12 @@ export default function FeaturedStories() {
           All case studies <span aria-hidden="true">→</span>
         </Link>
       </div>
+      <p className="p-section-intro">
+        Three projects: incubation performance, company intelligence and
+        institutional impact reporting.
+      </p>
       <div className="p-story-list">
-        {featuredCaseStudies.map((study) => (
+        {featuredCaseStudies.map((study, index) => (
           <article className="p-story" key={study.slug}>
             <Link
               className="p-story-link"
@@ -25,16 +29,26 @@ export default function FeaturedStories() {
               aria-labelledby={`home-story-${study.slug}`}
             >
               <div className="p-story-meta">
-                <p className="p-tag">{study.label}</p>
-                <p className="p-story-status">{study.status}</p>
+                <span className="p-tag">{study.label}</span>
+                <span className="p-story-index" aria-hidden="true">
+                  0{index + 1}
+                </span>
               </div>
               <div className="p-story-copy">
                 <h3 id={`home-story-${study.slug}`}>{study.title}</h3>
                 <p>{study.summary}</p>
               </div>
-              <span className="p-story-arrow" aria-hidden="true">
-                →
-              </span>
+              <div className="p-story-evidence">
+                <p className="p-evidence-label">Documented scope</p>
+                <p className="p-evidence-value">{study.scope}</p>
+                <p className="p-story-status">{study.status}</p>
+              </div>
+              <div className="p-story-bottom">
+                <span className="p-story-status">Read the case study</span>
+                <span className="p-story-arrow" aria-hidden="true">
+                  →
+                </span>
+              </div>
             </Link>
           </article>
         ))}

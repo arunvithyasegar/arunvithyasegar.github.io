@@ -1,6 +1,11 @@
 import Link from 'next/link';
-import type { CaseStudyRecord } from '@/data/caseStudies';
+import { type CaseStudyRecord, caseStudies } from '@/data/caseStudies';
 export default function CaseStudy({ study }: { study: CaseStudyRecord }) {
+  const published = caseStudies.filter(
+    (item) => item.status !== 'In development',
+  );
+  const currentIndex = published.findIndex((item) => item.slug === study.slug);
+  const nextStudy = published[(currentIndex + 1) % published.length];
   const sections = [
     ['Context', study.problem],
     ['My contribution', study.role],
@@ -10,7 +15,10 @@ export default function CaseStudy({ study }: { study: CaseStudyRecord }) {
     ['Next step', study.next],
   ];
   return (
-    <article className="consulting-page">
+    <article className="consulting-page case-reading">
+      <Link className="case-back" href="/case-studies/">
+        ← All case studies
+      </Link>
       <header className="consulting-intro">
         <p className="eyebrow">
           {study.label} · {study.status}
@@ -47,6 +55,14 @@ export default function CaseStudy({ study }: { study: CaseStudyRecord }) {
         <Link href="/case-studies/">All case studies</Link> ·{' '}
         <Link href="/contact/">Get in touch</Link>
       </p>
+      {nextStudy && (
+        <nav className="case-next" aria-label="Continue exploring">
+          <p className="eyebrow">Explore another case study</p>
+          <Link href={`/case-studies/${nextStudy.slug}/`}>
+            {nextStudy.title} <span aria-hidden="true">→</span>
+          </Link>
+        </nav>
+      )}
     </article>
   );
 }

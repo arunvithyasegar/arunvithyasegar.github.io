@@ -1,40 +1,21 @@
 import Link from 'next/link';
 import { RESUME_PDF_PATH } from '@/data/conversion';
+import { founderNoteCount, founderTopics } from '@/data/founder-resources';
 import profile from '@/data/profile.json';
-import ParticleField from './ParticleField';
+import { FOUNDER_RESOURCES_PATH } from '@/data/routes';
+import ThemePortrait from './ThemePortrait';
 
 export default function Hero() {
   return (
-    <section
-      id="intro"
-      className="p-hero p-hero--landscape"
-      aria-labelledby="home-headline"
-    >
-      {/* biome-ignore lint/performance/noImgElement: Static full-bleed WebP avoids an image runtime; the hero is the eager LCP candidate. */}
-      <img
-        className="p-desert-image"
-        src="/images/hero/desert-dusk.webp"
-        width={1774}
-        height={887}
-        alt=""
-        fetchPriority="high"
-        loading="eager"
-        decoding="async"
-      />
-      <ParticleField />
-      <div className="p-landscape-copy">
-        <p className="p-overline p-entrance">
-          {profile.name} · {profile.currentCity}
+    <section id="intro" className="p-hero" aria-labelledby="home-headline">
+      <div className="p-hero-copy">
+        <p className="p-overline">Portfolio · {profile.currentCity}</p>
+        <h1 id="home-headline">From agriculture to startup ecosystems.</h1>
+        <p className="p-intro">
+          I’m {profile.name}. I turn sector research, business analytics and
+          startup operations into evidence founders and teams can act on.
         </p>
-        <h1 id="home-headline" className="p-entrance p-delay-one">
-          Startup data for better decisions.
-        </h1>
-        <p className="p-intro p-entrance p-delay-two">
-          I help incubation teams track applications, review ventures and plan
-          follow-ups through dashboards, evaluation workflows and impact
-          reports.
-        </p>
-        <div className="p-actions p-entrance p-delay-three">
+        <div className="p-actions">
           <Link className="p-button p-primary" href="#selected-work">
             Explore selected work
           </Link>
@@ -47,20 +28,27 @@ export default function Hero() {
             Download resume
           </Link>
         </div>
-        <p className="p-hero-note">
-          {profile.role}
-          <br />
-          {profile.employer}
-        </p>
-        <p className="p-hero-note">
-          <Link href="/hire/">View professional profile</Link>
-        </p>
+        <div className="p-founder-entry">
+          <Link className="p-founder-link" href={FOUNDER_RESOURCES_PATH}>
+            Explore founder resources <span aria-hidden="true">→</span>
+          </Link>
+          <p>
+            {founderNoteCount} linked notes across {founderTopics.length}{' '}
+            strategy topics, from idea validation to growth and funding.
+          </p>
+        </div>
       </div>
-      <div className="p-landscape-disciplines" aria-label="Focus areas">
-        <span>Incubation operations</span>
-        <span>Startup analytics</span>
-        <span>Digital process design</span>
-      </div>
+      <aside className="p-profile-card" aria-label="Current role">
+        <ThemePortrait width={1024} height={1024} priority />
+        <div className="p-profile-copy">
+          <p className="p-overline">Currently</p>
+          <p className="p-profile-role">{profile.role}</p>
+          <p>{profile.employer}</p>
+          <Link href="/hire/">
+            Professional profile <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </aside>
     </section>
   );
 }

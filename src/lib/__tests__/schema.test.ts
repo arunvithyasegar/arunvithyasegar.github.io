@@ -114,6 +114,18 @@ describe('schema nodes', () => {
     });
   });
 
+  it('disambiguates Arun’s public identity and Indian startup ecosystem context', () => {
+    const person = personNode();
+    expect(person.alternateName).toEqual(
+      expect.arrayContaining(['Arun V', 'arunvithyasegar']),
+    );
+    expect(person.homeLocation).toMatchObject({
+      address: { addressLocality: 'Chennai', addressCountry: 'IN' },
+    });
+    expect(person.sameAs).toContain('https://www.kaggle.com/arunvithyasegar');
+    expect(person.knowsAbout).toContain('Indian startup ecosystem');
+  });
+
   it('mirrors the share image on a post unless given an article image', () => {
     expect(blogPostingNode(mockPost).image).toMatchObject({
       url: `${SITE_URL}${SHARE_IMAGE_PATH}`,

@@ -242,9 +242,24 @@
   color: var(--color-fg-light);
 }
 @media (max-width: 735px) {
+  .site-brand {
+    min-width: 44px;
+  }
   .nav-actions {
     gap: 0.25rem;
     margin-left: 0.5rem;
+  }
+}
+/* Preserve all three quick links without crowding 320px screens. */
+@media (max-width: 380px) {
+  .site-header {
+    padding-inline: 1rem;
+  }
+  .mobile-quick-links {
+    gap: 0.5rem;
+  }
+  .nav-actions {
+    margin-left: 0.25rem;
   }
 }
 @media (min-width: 736px) {

@@ -25,7 +25,7 @@ import { metadata as writingMetadata } from '../writing/page';
  * Next replaces a route's `openGraph`, `twitter`, and `alternates` objects
  * rather than merging them, so anything a route omits vanishes from that page.
  */
-const sharedFields = { siteName: sharedOpenGraph?.siteName, locale: 'en_US' };
+const sharedFields = { siteName: sharedOpenGraph?.siteName, locale: 'en_IN' };
 const sharedTwitterFields = {
   card: 'summary_large_image',
   site: TWITTER_HANDLE,

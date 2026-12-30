@@ -1,8 +1,20 @@
 // Run after npm run build. jsdom parses the export without executing scripts.
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { relative, resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
+import {
+  exportLayout,
+  readSiteConfig,
+  toUrlPath,
+  walkFiles,
+} from './lib/site.mjs';
 
-const origin = 'https://arunvithyasegar.in';
+const ROOT = process.cwd();
+const OUT = resolve(ROOT, 'out');
+const { routeForHtml, siteUrlForRoute } = exportLayout({
+  outDir: OUT,
+  ...readSiteConfig(ROOT, 'seo-check'),
+});
 const urls = new Set();
 const titles = new Set();
 const descriptions = new Set();
@@ -11,11 +23,17 @@ function fail(file, message) {
   failed = true;
   console.error(file, message);
 }
-for (const entry of readdirSync('out', { recursive: true })) {
-  const file = entry.replaceAll('\\', '/');
-  if (!file.endsWith('.html') || file === 'googled8c5fbe88d27bbc9.html')
+for (const entry of walkFiles(OUT)) {
+  const file = toUrlPath(relative(OUT, entry));
+  if (!file.endsWith('.html')) continue;
+  const html = readFileSync(entry, 'utf8');
+  // Only genuine root-level Google verification artifacts are not pages.
+  if (
+    /^google[0-9a-f]{16}\.html$/.test(file) &&
+    html.trim() === `google-site-verification: ${file}`
+  )
     continue;
-  const dom = new JSDOM(readFileSync('out/' + file, 'utf8'));
+  const dom = new JSDOM(html);
   const doc = dom.window.document;
   const errorPage = [
     '404.html',
@@ -55,7 +73,7 @@ for (const entry of readdirSync('out', { recursive: true })) {
       }
     }
     if (!errorPage) {
-      const expected = origin + '/' + file.replace(/index\.html$/, '');
+      const expected = siteUrlForRoute(routeForHtml(file));
       if (canonical !== expected) fail(file, 'Incorrect canonical');
       const description = doc
         .querySelector('meta[name="description"]')
@@ -82,7 +100,7 @@ for (const entry of readdirSync('out', { recursive: true })) {
   }
   dom.window.close();
 }
-const sitemap = readFileSync('out/sitemap.xml', 'utf8');
+const sitemap = readFileSync(resolve(OUT, 'sitemap.xml'), 'utf8');
 const locations = new Set(
   Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]),
 );

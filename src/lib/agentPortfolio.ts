@@ -56,6 +56,12 @@ export const evidenceGuide = [
       'A practical comparison checklist for Indian founders, including programme terms, resources, eligibility and milestones. Verify details with the original operator.',
   },
   {
+    title: 'Incubator application evaluation rubric',
+    href: '/startup-ecosystem/incubator-application-readiness/',
+    detail:
+      'An independent founder readiness worksheet, evidence scoring example and cohort tracker fields. Not official selection criteria or a record of real applicants.',
+  },
+  {
     title: 'Reading list',
     href: '/writing/#reading-list',
     detail:

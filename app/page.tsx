@@ -24,7 +24,7 @@ export default function HomePage() {
       />
       <Hero />
       <nav className="p-explore" aria-label="Explore the portfolio">
-        <span>On this page</span>
+        <span>Explore at your own pace</span>
         <a href="#selected-work">
           Case studies <span aria-hidden="true">↓</span>
         </a>

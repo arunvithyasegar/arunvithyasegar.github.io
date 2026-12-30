@@ -44,7 +44,9 @@ export default function Hero() {
         </div>
       </div>
       <aside className="p-profile-card" aria-label="Current role">
-        <ThemePortrait width={1024} height={1024} priority />
+        <div className="p-portrait-stage">
+          <ThemePortrait width={1024} height={1024} priority />
+        </div>
         <div className="p-profile-copy">
           <p className="p-overline">Currently</p>
           <p className="p-profile-role">{profile.role}</p>

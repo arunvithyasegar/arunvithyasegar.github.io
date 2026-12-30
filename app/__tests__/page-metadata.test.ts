@@ -16,6 +16,7 @@ import { metadata as notFoundMetadata } from '../not-found';
 import { metadata as projectsMetadata } from '../projects/page';
 import { metadata as resumeMetadata } from '../resume/page';
 import { metadata as speakingMetadata } from '../speaking/page';
+import { metadata as readinessMetadata } from '../startup-ecosystem/incubator-application-readiness/page';
 import { metadata as ecosystemMetadata } from '../startup-ecosystem/page';
 import { metadata as statsMetadata } from '../stats/page';
 import { generateMetadata as generatePostMetadata } from '../writing/[slug]/page';
@@ -41,6 +42,11 @@ describe('page metadata', () => {
     ['speaking', speakingMetadata, '/speaking/'],
     ['stats', statsMetadata, '/stats/'],
     ['startup ecosystem', ecosystemMetadata, '/startup-ecosystem/'],
+    [
+      'incubator application',
+      readinessMetadata,
+      '/startup-ecosystem/incubator-application-readiness/',
+    ],
     ['writing', writingMetadata, '/writing/'],
     ['404', notFoundMetadata, undefined],
   ])('%s restates what a replacing object drops', (_, metadata, path) => {

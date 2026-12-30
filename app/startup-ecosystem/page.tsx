@@ -36,7 +36,9 @@ export default function Page() {
           <p className="eyebrow">
             Founder intelligence · Tamil Nadu &amp; India
           </p>
-          <h1 className="page-title">Tamil Nadu startup resources for founders</h1>
+          <h1 className="page-title">
+            Tamil Nadu startup resources for founders
+          </h1>
           <p className="page-subtitle">
             Build your next startup decision: validate an idea, find incubation
             support, test a product and build evidence for growth.

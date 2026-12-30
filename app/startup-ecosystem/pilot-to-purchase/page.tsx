@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PageTrail } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import { createPageMetadata } from '@/lib/metadata';
 
@@ -37,6 +38,7 @@ const checklist = [
 export default function Page() {
   return (
     <PageWrapper>
+      <PageTrail path="/startup-ecosystem/pilot-to-purchase/" />
       <article className="post-page pilot-sheet">
         <header className="post-header">
           <p className="eyebrow">Founder worksheet · Arun Vithyasegar</p>

@@ -89,7 +89,7 @@ export default function ResearchProjects() {
                     decoding="async"
                     alt={
                       dataset.slug === 'un-trade'
-                        ? 'Saved electrical machinery export trends for selected countries, 2016–2024.'
+                        ? 'India’s electrical machinery exports dipped in 2020 before rising to nearly USD 40 billion in 2024, above Armenia and Bosnia Herzegovina.'
                         : 'Saved sentiment classification: 14 neutral, 4 negative and 2 positive headlines.'
                     }
                   />

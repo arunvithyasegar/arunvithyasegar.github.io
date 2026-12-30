@@ -1,4 +1,5 @@
 import ContactIcons from '@/components/Contact/ContactIcons';
+import { PageTrail } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import contact from '@/data/contact';
 import { contactInvitation } from '@/data/professional';
@@ -14,6 +15,7 @@ export default function Page() {
   const linkedin = contact.find((item) => item.id === 'linkedin');
   return (
     <PageWrapper>
+      <PageTrail path="/contact/" />
       <section className="contact-page consulting-contact portfolio-contact">
         <h1 className="page-title">Let’s connect</h1>
         <p className="page-prose contact-lede">{contactInvitation}</p>

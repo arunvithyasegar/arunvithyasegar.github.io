@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-
 import Certifications from '@/components/Resume/Certifications';
 import Education from '@/components/Resume/Education';
 import Experience from '@/components/Resume/Experience';
 import PrintButton from '@/components/Resume/PrintButton';
 import ResumeNav from '@/components/Resume/ResumeNav';
 import Skills from '@/components/Resume/Skills';
+import { PageTrail } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import contact, { type ContactId } from '@/data/contact';
 import profile from '@/data/profile.json';
@@ -64,6 +64,7 @@ export default function ResumePage() {
 
   return (
     <PageWrapper>
+      <PageTrail path="/resume/" />
       <section className="resume-page">
         <header className="resume-header">
           <div className="resume-header-row">

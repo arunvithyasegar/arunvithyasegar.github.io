@@ -3,6 +3,7 @@ import { advisoryAreas } from '@/data/advisory';
 import { caseStudies } from '@/data/caseStudies';
 import { datasets } from '@/data/datasets';
 import routes from '@/data/routes';
+import { modified } from '@/lib/modified';
 import { getAllPosts } from '@/lib/posts';
 import { canonicalPostUrl, SITE_URL } from '@/lib/utils';
 
@@ -42,12 +43,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly',
     priority: 0.8,
   }));
-  const detailPages = [
+  const detailPages: MetadataRoute.Sitemap = [
     '/perspectives/creator-economics/',
     '/startup-ecosystem/pilot-to-purchase/',
     '/startup-ecosystem/india-incubator-checklist/',
     ...caseStudies.map(({ slug }) => `/case-studies/${slug}/`),
     ...datasets.map(({ slug }) => `/projects/${slug}/`),
   ].map((path) => ({ url: `${SITE_URL}${path}` }));
-  return [...pages, ...advisory, ...posts, ...detailPages];
+  const entries: MetadataRoute.Sitemap = [
+    ...pages,
+    ...advisory,
+    ...posts,
+    ...detailPages,
+  ];
+  return entries.map((entry) => ({
+    ...entry,
+    lastModified: modified(new URL(entry.url).pathname) ?? entry.lastModified,
+  }));
 }

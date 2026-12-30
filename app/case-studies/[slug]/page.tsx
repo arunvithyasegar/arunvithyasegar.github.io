@@ -30,6 +30,15 @@ export default async function Page({ params }: Props) {
     <PageWrapper>
       <SchemaGraph
         nodes={[
+          {
+            '@type': 'Article',
+            headline: study.title,
+            description: study.summary,
+            about: study.label,
+            keywords: study.skills,
+            author: { '@id': SITE_URL + '/#person' },
+            mainEntityOfPage: SITE_URL + '/case-studies/' + slug + '/',
+          },
           webPageNode({
             url: `${SITE_URL}/case-studies/${slug}/`,
             name: study.title,

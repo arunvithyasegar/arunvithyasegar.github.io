@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { PageTrail } from '@/components/Schema';
 import Activity from '@/components/Stats/Activity';
 import LiveAge from '@/components/Stats/LiveAge';
 import Personal from '@/components/Stats/Personal';
@@ -19,6 +20,7 @@ export default function StatsPage() {
   const snapshotAt = new Date().toISOString();
   return (
     <PageWrapper>
+      <PageTrail path="/stats/" />
       <section className="stats-page">
         <header className="stats-header">
           <p className="stats-source-label">

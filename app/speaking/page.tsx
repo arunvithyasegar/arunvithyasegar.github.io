@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PageTrail } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import { createPageMetadata } from '@/lib/metadata';
 export const metadata = createPageMetadata({
@@ -40,6 +41,7 @@ const topics = [
 export default function Page() {
   return (
     <PageWrapper>
+      <PageTrail path="/speaking/" />
       <article className="consulting-page">
         <header className="consulting-intro">
           <h1 className="page-title">Ideas worth working through together.</h1>

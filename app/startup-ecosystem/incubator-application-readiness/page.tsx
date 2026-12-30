@@ -8,7 +8,7 @@ import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
 const path = '/startup-ecosystem/incubator-application-readiness/';
 const title = 'Startup incubator application: evaluation rubric and checklist';
 const description =
-  'A practical startup incubation application scorecard for founders and programme teams in India: five evidence criteria, pitch readiness, selection decisions and cohort tracking.';
+  'Prepare an incubation application with a five-area evidence scorecard, pitch readiness checklist, selection decision and cohort tracker fields.';
 
 export const metadata = createPageMetadata({ title, description, path });
 

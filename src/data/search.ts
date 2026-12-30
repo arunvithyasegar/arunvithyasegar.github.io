@@ -1,5 +1,10 @@
 export const snippets: Record<string, { title: string; description: string }> =
   {
+    '/writing/yc-startup-school-notes/': {
+      title: 'YC Startup School Notes for Founders',
+      description:
+        'Explore 17 YC Startup School lectures and 12 readings. Learn how to interview users, choose features for a first release and prepare a startup application.',
+    },
     '/about/': {
       title: 'Incubation and Analytics in Chennai',
       description:

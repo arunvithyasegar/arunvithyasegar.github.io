@@ -79,3 +79,17 @@ References:
 
 - https://developers.cloudflare.com/workers/static-assets/binding/
 - https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/
+
+## Search readiness
+
+The production sitemap previously listed 38 URLs but only four dates. A shallow checkout cannot reliably identify the commit that changed each source. The npm prebuild step checks for Cloudflare Workers Builds or Pages and retrieves ancestors of the exact checked-out commit when necessary. If Git history cannot be retrieved, deployment can continue with publication dates for notes and no guessed timestamps. Keep the build command as `npm run build`. Compare the number of loc and lastmod elements in the deployed sitemap after release.
+
+### Restore the www hostname
+
+Both the root and /about/ returned 522 on www during review. In the Cloudflare zone for arunvithyasegar.in, confirm the www record is proxied and the edge certificate covers www. Check existing redirect rules for conflicts. Use a Single Redirect matching only `http.host eq "www.arunvithyasegar.in"` with a dynamic destination of `concat("https://arunvithyasegar.in", http.request.uri.path)`. Preserve the query string and use status 301. Leave the apex and email records unchanged.
+
+Test both HTTP and HTTPS on www, including `https://www.arunvithyasegar.in/about/?source=check`. Expect one redirect to the same path and query on the HTTPS apex followed by a 200. An HTML redirect at the origin cannot handle a timeout before the request arrives.
+
+### Confirm ownership
+
+Open the HTTPS URL-prefix property in [Google Search Console](https://search.google.com/search-console) and check Settings → Ownership verification. The Google verification file was reachable through a redirect. If file verification fails, use the DNS method or build-time tag described in [measurement](seo-measurement.md). In [Bing Webmaster Tools](https://www.bing.com/webmasters/), check site access or import the verified Google property. Record sitemap processing status in each dashboard.

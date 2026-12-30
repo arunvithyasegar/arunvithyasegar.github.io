@@ -110,6 +110,11 @@ export const snippets: Record<string, { title: string; description: string }> =
       description:
         'Compare Indian incubators on stage fit, infrastructure, mentoring, funding and programme terms. Use the checklist to prepare questions before applying.',
     },
+    '/startup-ecosystem/incubator-application-readiness/': {
+      title: 'Startup incubator application: evaluation rubric and checklist',
+      description:
+        'Prepare an incubation application with a five-area evidence scorecard, pitch readiness checklist, selection decision and cohort tracker fields.',
+    },
     '/startup-ecosystem/pilot-to-purchase/': {
       title: 'B2B Pilot-to-Purchase Checklist',
       description:

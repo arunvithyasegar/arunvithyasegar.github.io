@@ -10,6 +10,15 @@ describe('sitemap', () => {
       `${SITE_URL}/startup-ecosystem/india-incubator-checklist/`,
     );
   });
+  it('includes the application readiness rubric exactly once', () => {
+    expect(
+      sitemap().filter(
+        (entry) =>
+          entry.url ===
+          `${SITE_URL}/startup-ecosystem/incubator-application-readiness/`,
+      ),
+    ).toHaveLength(1);
+  });
   it('includes the founder resource library', () => {
     expect(
       sitemap().filter(

@@ -49,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/perspectives/creator-economics/',
     '/startup-ecosystem/pilot-to-purchase/',
     '/startup-ecosystem/india-incubator-checklist/',
+    '/startup-ecosystem/incubator-application-readiness/',
     ...caseStudies.map(({ slug }) => `/case-studies/${slug}/`),
     ...datasets.map(({ slug }) => `/projects/${slug}/`),
   ].map((path) => ({ url: `${SITE_URL}${path}` }));

@@ -33,6 +33,20 @@ function sectionNav() {
 }
 
 describe('AboutContent', () => {
+  it('makes the professional biography shareable with verified links', () => {
+    const { container } = render(<AboutContent markdown={aboutMarkdown} />);
+    const biography = container.querySelector('#professional-biography');
+    expect(biography).toBeInTheDocument();
+    const section = biography?.closest('section');
+    expect(section).not.toBeNull();
+    if (!section) throw new Error('Biography section not found');
+    expect(
+      within(section).getByRole('link', { name: 'official team page' }),
+    ).toHaveAttribute('href', 'https://annaincubator.org/people/');
+    expect(
+      within(section).getByRole('link', { name: 'View professional résumé' }),
+    ).toHaveAttribute('href', '/resume/');
+  });
   it('preserves legacy topic fragments after the career rewrite', () => {
     const { container } = render(<AboutContent markdown={aboutMarkdown} />);
     for (const id of [

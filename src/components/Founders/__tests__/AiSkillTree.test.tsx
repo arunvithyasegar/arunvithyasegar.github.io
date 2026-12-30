@@ -16,6 +16,7 @@ it('restores completed skills after remount and allows undo', () => {
   const { unmount } = render(<AiSkillTree />);
   toggleBrief();
   expect(screen.getByText('1 of 10 complete')).toBeTruthy();
+  expect(window.localStorage.getItem('founder-ai-skills-v1')).toBe('["brief"]');
   unmount();
   render(<AiSkillTree />);
   expect(screen.getByText('1 of 10 complete')).toBeTruthy();
@@ -23,7 +24,7 @@ it('restores completed skills after remount and allows undo', () => {
   expect(screen.getByText('0 of 10 complete')).toBeTruthy();
 });
 it('keeps exercises usable with storage blocked', () => {
-  vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
     throw new Error('blocked');
   });
   render(<AiSkillTree />);

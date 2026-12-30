@@ -95,15 +95,17 @@ export default function Page() {
           <h2>2. Score five evidence areas</h2>
           <p>
             Use a common scoring scale from 0 to 4. Agree what constitutes
-            appropriate evidence for the applicant’s stage before reviewing.
-            A pre-product venture should not need revenue simply to demonstrate
-            a well-supported problem and credible validation plan.
+            appropriate evidence for the applicant’s stage before reviewing. A
+            pre-product venture should not need revenue simply to demonstrate a
+            well-supported problem and credible validation plan.
           </p>
           <ul>
             <li>0 — No evidence available.</li>
             <li>1 — Claim or assumption only.</li>
             <li>2 — One relevant observation or initial test.</li>
-            <li>3 — Multiple consistent observations or a well-defined test.</li>
+            <li>
+              3 — Multiple consistent observations or a well-defined test.
+            </li>
             <li>4 — Strong, corroborated evidence appropriate to the stage.</li>
           </ul>
           <ol>
@@ -120,11 +122,11 @@ export default function Page() {
             ))}
           </ol>
           <p>
-            <strong>Example calculation:</strong> Each area has equal weight
-            (20 points). Multiply each 0–4 score by five and add the results.
-            A hypothetical set of scores of 3, 2, 3, 1 and 2 yields 55 out of
-            100. The lowest score identifies where a conversation may be useful;
-            the total is not an admission cutoff.
+            <strong>Example calculation:</strong> Each area has equal weight (20
+            points). Multiply each 0–4 score by five and add the results. A
+            hypothetical set of scores of 3, 2, 3, 1 and 2 yields 55 out of 100.
+            The lowest score identifies where a conversation may be useful; the
+            total is not an admission cutoff.
           </p>
           <h2>3. Turn the scorecard into a pitch</h2>
           <p>
@@ -161,7 +163,8 @@ export default function Page() {
             have reviewers assess independently, declare conflicts of interest
             and discuss differences using evidence. If the programme needs
             different weights, set and disclose them before scoring. Do not
-            compare scores across different stages or programmes without context.
+            compare scores across different stages or programmes without
+            context.
           </p>
           <p>
             Keep one restricted-access record per application. A decision such
@@ -177,8 +180,8 @@ export default function Page() {
               status, reviewer, evidence reference and scores.
             </li>
             <li>
-              Decision, decision reason, decision date, follow-up owner,
-              next action and due date.
+              Decision, decision reason, decision date, follow-up owner, next
+              action and due date.
             </li>
             <li>
               For admitted startups: cohort ID, onboarding date, baseline,
@@ -239,7 +242,8 @@ export default function Page() {
           <p>
             Source pages checked 30 December 2026. The scoring scale, example,
             worksheet and tracker fields above are original illustrative
-            guidance, not official criteria or information about real applicants.
+            guidance, not official criteria or information about real
+            applicants.
           </p>
           <p>
             <Link href="/startup-ecosystem/founder-resources/">

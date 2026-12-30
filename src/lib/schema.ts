@@ -29,7 +29,7 @@ export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const BLOG_ID = `${SITE_URL}/writing/#blog`;
 
-const SITE_LANGUAGE = 'en-US';
+const SITE_LANGUAGE = 'en-IN';
 const SITE_IMAGE = `${SITE_URL}${SITE_IMAGE_PATH}`;
 export const HOME_URL = `${SITE_URL}/`;
 
@@ -96,6 +96,12 @@ export function personNode(): SchemaNode {
     ...(currentJob && { jobTitle: currentJob.position }),
     ...(email && { email }),
     sameAs: [...socialLinks, 'https://www.kaggle.com/arunvithyasegar'],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Chennai',
+      addressRegion: 'Tamil Nadu',
+      addressCountry: 'IN',
+    },
     homeLocation: {
       '@type': 'Place',
       address: {

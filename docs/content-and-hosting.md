@@ -4,7 +4,7 @@ Updated 12 November 2026 from the repository owner's uploaded portfolio analyses
 
 - Current appointment: Senior Associate, Anna Incubator, joined 5 October 2026 (confirmed in chat).
 - Domain: arunvithyasegar.in (confirmed in chat).
-- Public email: arun7582@outlook.com (the uploaded README identifies this as the newer personalised address).
+- Public email: hi@arunvithyasegar.in
 - Older employment, education, certifications, and project links come from the owner's pre-template portfolio and the uploaded page analyses.
 - Agathium's end date has not been confirmed. Its entry preserves the recorded start date; do not invent an end date or treat it as the primary current role.
 - Percentage impact claims and prediction accuracy were removed where the supplied record did not provide a measurement method.

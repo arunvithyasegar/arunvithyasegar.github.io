@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PageTrail } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import { featuredCaseStudies } from '@/data/caseStudies';
 import { RESUME_PDF_PATH } from '@/data/conversion';
@@ -19,7 +20,8 @@ export const metadata = createPageMetadata({
 });
 export default function Page() {
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/hire/`}>
+      <PageTrail path="/hire/" />
       <div className="consulting-page">
         <h1 className="page-title">Professional profile</h1>
         <p className="page-subtitle">

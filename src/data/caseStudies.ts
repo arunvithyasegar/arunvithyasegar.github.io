@@ -19,12 +19,12 @@ export interface CaseStudyRecord {
 export const caseStudies: CaseStudyRecord[] = [
   {
     slug: 'startup-kpi-dashboard',
-    title: 'Making the incubation pipeline review-ready',
+    title: 'Tracking incubation applications against a 30-day SLA',
     label: 'Workflow & dashboard',
     status: 'Developed · ongoing operations',
     summary:
-      'Enquiries, applications and follow-ups in one structured reporting workflow.',
-    scope: '30-day SLA monitoring',
+      'Deadline indicators, application owners and next actions in a monthly reporting workflow.',
+    scope: '30-day SLA target',
     role: 'Improved Excel trackers and developed monthly dashboards; supported evaluation notes and review preparation.',
     problem:
       'Enquiries, applications, deck references and follow-ups needed consistent records so staff could see the next action and prepare for reviews.',
@@ -46,11 +46,11 @@ export const caseStudies: CaseStudyRecord[] = [
   },
   {
     slug: 'mca-startup-intelligence',
-    title: 'Turning company records into a research pipeline',
+    title: 'Company intelligence across 309 sector folders',
     label: 'Research workflow',
     status: 'Developed · enrichment in development',
     summary:
-      'A Python/Colab workflow for company discovery, sector segmentation and CRM-ready preparation.',
+      'Structured company discovery, programme-fit fields and outreach preparation with missing contacts kept visible.',
     scope: '309 sector folders',
     role: 'Developed the MCA-data workflow, structured company and lead fields, and prepared sector-level outreach drafts.',
     problem:
@@ -73,11 +73,11 @@ export const caseStudies: CaseStudyRecord[] = [
   },
   {
     slug: 'programme-impact-reporting',
-    title: 'From event feedback to a useful follow-up record',
+    title: 'Turning ETM 2026 feedback into evidence for follow-up',
     label: 'Impact report & data collection',
     status: 'Report prepared · collection structured',
     summary:
-      'ETM 2026 reporting and NIRF collection that distinguish evidence, potential opportunities and missing information.',
+      'An ETM impact report and NIRF collection that distinguish verified evidence from potential opportunities.',
     scope: 'ETM 2026 & NIRF',
     role: 'Prepared the ETM impact report and structured NIRF startup information collection, including conditional FDI questions.',
     problem:

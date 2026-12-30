@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AiSkillTree from '@/components/Founders/AiSkillTree';
 import ResourceExplorer from '@/components/Founders/ResourceExplorer';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
@@ -21,7 +22,7 @@ export const metadata = createPageMetadata({ title, description, path });
 export default function FounderResourcesPage() {
   const url = `${SITE_URL}${path}`;
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/startup-ecosystem/founder-resources/`}>
       <SchemaGraph
         nodes={[
           webPageNode({ url, name: title, description, hasBreadcrumb: true }),
@@ -54,6 +55,9 @@ export default function FounderResourcesPage() {
             <a className="button" href="#strategy-library">
               Find a strategy topic →
             </a>
+            <a className="button button-secondary" href="#ai-skill-tree">
+              AI skill tree
+            </a>
             <Link
               className="button button-secondary"
               href="/startup-ecosystem/"
@@ -63,6 +67,7 @@ export default function FounderResourcesPage() {
           </div>
         </header>
         <ResourceExplorer />
+        <AiSkillTree />
         <section
           className="consulting-section"
           aria-labelledby="original-sources"

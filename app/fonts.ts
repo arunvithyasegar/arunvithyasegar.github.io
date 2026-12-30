@@ -29,6 +29,7 @@ export const newsreader = localFont({
 });
 
 export const jetbrainsMono = localFont({
+  preload: false,
   src: '../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2',
   variable: '--font-jetbrains',
   weight: '100 800',

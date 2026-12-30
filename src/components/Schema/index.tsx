@@ -1,4 +1,11 @@
-import { buildGraph, personNode, websiteNode } from '@/lib/schema';
+import { snippets } from '@/data/search';
+import {
+  breadcrumbNode,
+  buildGraph,
+  personNode,
+  websiteNode,
+} from '@/lib/schema';
+import { SITE_URL } from '@/lib/utils';
 
 /**
  * Renders an array of schema.org nodes as a single JSON-LD `@graph` document.
@@ -23,4 +30,26 @@ export function SchemaGraph({ nodes }: { nodes: Record<string, unknown>[] }) {
  */
 export function SiteSchema() {
   return <SchemaGraph nodes={[websiteNode(), personNode()]} />;
+}
+
+export function PageTrail({ path }: { path: string }) {
+  const url = SITE_URL + path;
+  return (
+    <SchemaGraph
+      nodes={[
+        breadcrumbNode(url, [
+          { name: 'Home', url: SITE_URL + '/' },
+          ...(path.startsWith('/startup-ecosystem/')
+            ? [
+                {
+                  name: 'Startup ecosystem',
+                  url: SITE_URL + '/startup-ecosystem/',
+                },
+              ]
+            : []),
+          { name: snippets[path].title, url },
+        ]),
+      ]}
+    />
+  );
 }

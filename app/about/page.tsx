@@ -19,7 +19,7 @@ export const metadata: Metadata = createPageMetadata({
 
 export default function AboutPage() {
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/about/`}>
       <SchemaGraph
         nodes={sectionPageNodes(
           profilePageNode,

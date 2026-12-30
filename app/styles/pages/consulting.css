@@ -542,6 +542,140 @@ a.service-card:hover {
   padding: 0;
 }
 
+.ai-tree {
+  scroll-margin-top: 6rem;
+  --twig: color-mix(in srgb, var(--color-accent) 55%, var(--color-border));
+}
+.ai-status {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-block: 1.25rem;
+  font: 500 var(--text-ui) var(--font-display);
+}
+.ai-status progress {
+  flex: 1;
+  min-width: 0;
+  height: 0.7rem;
+  accent-color: var(--color-accent);
+}
+.ai-node {
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  padding-inline: 0.85rem;
+  background: var(--color-bg);
+  font: 500 var(--text-ui)/1.5 var(--font-display);
+}
+.ai-node:is([open], [data-complete='true']) {
+  border-color: var(--twig);
+  background: color-mix(in srgb, var(--color-accent) 5%, var(--color-bg));
+}
+.ai-node summary,
+.ai-node label {
+  cursor: pointer;
+  padding-block: 0.85rem;
+}
+.ai-node summary::marker,
+.ai-node summary span:first-child {
+  color: var(--color-accent);
+}
+.ai-node label {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+.ai-node input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-accent);
+}
+.ai-tree .ai-node p {
+  margin: 0;
+  font: 400 1rem/1.55 var(--font-body);
+}
+.ai-tree > .ai-node {
+  max-width: 22rem;
+  margin-inline: auto;
+}
+.ai-branches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.25rem;
+  position: relative;
+}
+.ai-branches::before,
+.ai-branch::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 1.25rem;
+  border-left: 1px solid var(--twig);
+}
+.ai-branch {
+  position: relative;
+  padding-top: 1.25rem;
+}
+.ai-branch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -0.5rem;
+  right: -0.5rem;
+  border-top: 1px solid var(--twig);
+}
+.ai-branch:first-child::after {
+  left: 50%;
+}
+.ai-branch:last-child::after {
+  right: 50%;
+}
+.ai-tree .ai-branch h3 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.1rem;
+}
+.ai-branch .ai-node {
+  position: relative;
+  margin-top: 1rem;
+}
+.ai-branch .ai-node::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: 1rem;
+  border-left: 1px solid var(--twig);
+}
+.ai-tree .ai-credit {
+  font: 400 var(--text-ui)/1.6 var(--font-display);
+  margin-top: 1.5rem;
+}
+@media (max-width: 760px) {
+  .ai-branches {
+    display: block;
+    border-left: 1px solid var(--twig);
+    padding: 0 0 0 1rem;
+    margin-left: 0.5rem;
+  }
+  .ai-branches::before,
+  .ai-branch::before {
+    display: none;
+  }
+  .ai-branches .ai-branch::after {
+    left: -1rem;
+    right: calc(100% + 0.25rem);
+    top: 2.05rem;
+  }
+  .ai-tree .ai-branch h3 {
+    text-align: left;
+  }
+  .ai-tree > .ai-node {
+    max-width: none;
+  }
+}
+
 /* Evidence-first cards retain native headings and links without JavaScript. */
 .case-evidence-grid {
   display: grid;

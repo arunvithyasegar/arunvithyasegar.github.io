@@ -1,18 +1,24 @@
-import data, { DISCORD_HANDLE } from '@/data/contact';
+import data, { type ContactId, DISCORD_HANDLE } from '@/data/contact';
 
 interface ContactIconsProps {
   includeEmail?: boolean;
+  /** Optional ordered subset for compact professional navigation. */
+  ids?: ContactId[];
   /** Name each profile beside its mark, for a page where they are the content. */
   labelled?: boolean;
 }
 
 export default function ContactIcons({
   includeEmail = true,
+  ids,
   labelled = false,
 }: ContactIconsProps) {
+  const profiles = ids
+    ? ids.flatMap((id) => data.filter((item) => item.id === id))
+    : data;
   return (
     <ul className={labelled ? 'icons icons--labelled' : 'icons'}>
-      {data
+      {profiles
         .filter((item) => includeEmail || !item.link.startsWith('mailto:'))
         .map((s) => {
           // A mailto: hands off to a mail client, so it neither opens a tab nor

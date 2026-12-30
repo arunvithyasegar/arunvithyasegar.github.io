@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 export default function ProjectsPage() {
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/projects/`}>
       <SchemaGraph
         nodes={sectionPageNodes(
           collectionPageNode,

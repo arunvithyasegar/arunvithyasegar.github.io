@@ -114,6 +114,21 @@ describe('theme', () => {
     },
   );
 
+  it.each(['light', 'dark'] as const)(
+    'serializes the %s chrome color safely inside inline script markup',
+    (theme) => {
+      const color = 'quote" </script><script>void 0</script> \u2028\u2029';
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+      const script = themeInitScript({ ...CHROME_COLORS, [theme]: color });
+
+      expect(script).not.toMatch(/<\/script/i);
+      expect(script).not.toMatch(/[\u2028\u2029]/);
+      new Function(script)();
+
+      expect(chromeColors()).toEqual([color]);
+    },
+  );
+
   it('still resolves a theme when storage throws', () => {
     // Reaching into it throws, as blocked site data does.
     vi.stubGlobal('localStorage', null);

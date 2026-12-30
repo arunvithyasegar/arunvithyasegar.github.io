@@ -230,11 +230,16 @@ export function syncThemeColor(doc: Document): void {
  * function. The colours are passed in rather
  * than read here: they come from `readColorToken`, which reads the filesystem
  * and must not reach the client bundle. They are embedded through
- * `JSON.stringify` so a value can never break out of the string literal.
+ * JSON string serialization and additional escaping of HTML-sensitive
+ * characters, so the value cannot end an enclosing script element.
  */
 export function themeInitScript(colors: ThemeColors): string {
-  const light = JSON.stringify(colors.light);
-  const dark = JSON.stringify(colors.dark);
+  const scriptString = (value: string): string =>
+    JSON.stringify(value).replace(/[<>\u2028\u2029]/g, (character) =>
+      `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`,
+    );
+  const light = scriptString(colors.light);
+  const dark = scriptString(colors.dark);
 
   return `(function(){var c='system';try{var s=window.localStorage.getItem('${THEME_STORAGE_KEY}');if(s==='light'||s==='dark'){c=s}}catch(e){}var r=document.documentElement;r.setAttribute('${THEME_CHOICE_ATTRIBUTE}',c);var t=c;if(c==='system'){t='light';try{if(window.matchMedia('${DARK_SCHEME_QUERY}').matches){t='dark'}}catch(e){}}r.setAttribute('${THEME_ATTRIBUTE}',t);var m=document.createElement('meta');m.setAttribute('name','theme-color');m.setAttribute('${RESOLVED_THEME_COLOR_ATTRIBUTE}','');m.setAttribute('content',t==='dark'?${dark}:${light});document.head.prepend(m)})();`;
 }

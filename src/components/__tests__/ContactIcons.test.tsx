@@ -6,14 +6,17 @@ import ContactIcons from '../Contact/ContactIcons';
 describe('ContactIcons', () => {
   it('links the owner-supplied social handles', () => {
     render(<ContactIcons labelled />);
-    for (const [name, href] of [
-      ['X', 'https://x.com/arunvith'],
-      ['Instagram', 'https://www.instagram.com/thearunvith/'],
-      ['Bluesky', 'https://bsky.app/profile/arunvithyasegar.bsky.social'],
+    for (const { name, href } of [
+      { name: 'X', href: 'https://x.com/arunvith' },
+      { name: 'Instagram', href: 'https://www.instagram.com/thearunvith/' },
+      {
+        name: 'Bluesky',
+        href: 'https://bsky.app/profile/arunvithyasegar.bsky.social',
+      },
     ]) {
       expect(
         screen.getByRole('link', {
-          name: new RegExp(`^${name}\\s*\\(opens in new tab\\)$`),
+          name: `${name} (opens in new tab)`,
         }),
       ).toHaveAttribute('href', href);
     }
@@ -26,7 +29,7 @@ describe('ContactIcons', () => {
     expect(githubLink).toBeInTheDocument();
     expect(githubLink).toHaveAttribute(
       'href',
-      expect.stringContaining('github.com'),
+      'https://github.com/arunvithyasegar',
     );
 
     // Check if email link is present

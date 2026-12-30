@@ -8,7 +8,7 @@ import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
 const path = '/startup-ecosystem/india-incubator-checklist/';
 const title = 'How to choose a startup incubator in India';
 const description =
-  'Arun Vithyasegar’s practical founder checklist for comparing Indian startup incubators: stage fit, infrastructure, mentoring, funding, programme terms and milestones.';
+  'Shortlist Indian startup incubators by stage, mentoring, facilities, funding and terms. Use a practical comparison worksheet before you apply.';
 
 export const metadata = createPageMetadata({ title, description, path });
 
@@ -109,6 +109,37 @@ export default function Page() {
             </Link>{' '}
             to assess evidence, practise your pitch and plan your next
             milestone.
+          </p>
+          <h2>Make a shortlist you can act on</h2>
+          <p>
+            Create one row for each candidate in a spreadsheet. Use the same
+            next milestone for all candidates so your comparison is fair. Keep
+            the official programme link and the date you checked it.
+          </p>
+          <ul>
+            <li>Programme, location, sector and stage eligibility</li>
+            <li>
+              Required facility or mentor, confirmed availability and evidence
+            </li>
+            <li>Fees, equity, IP terms, duration and reporting requirements</li>
+            <li>Current intake, application route and unanswered questions</li>
+            <li>Next action, owner and review date</li>
+          </ul>
+          <h3>Worked example: an early-stage agritech founder</h3>
+          <p>
+            Imagine a team testing a soil-monitoring prototype. Its next
+            milestone is to test readings in a field against a reference
+            measurement. Programme A offers a relevant testing facility but has
+            not confirmed access; programme B offers investor introductions but
+            no testing support. Record both as hypothetical options. Ask A for
+            access conditions and a technical mentor; keep B for later
+            fundraising discussions. Do not mark either as confirmed until the
+            programme provides written details.
+          </p>
+          <p>
+            A shortlist is ready when you can explain why each programme helps
+            the next milestone, what remains unverified and which conversation
+            you will arrange first.
           </p>
           <h2>Where to start your search in India</h2>
           <ul>

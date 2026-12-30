@@ -23,6 +23,13 @@ describe('Founder resource explorer', () => {
     expect(note).toHaveAttribute('rel', 'noreferrer');
   });
 
+  it('puts the searchable strategy library before external reading', () => {
+    render(<ResourceExplorer />);
+    const headings = screen.getAllByRole('heading', { level: 2 });
+    expect(headings[0]).toHaveTextContent('Explore the strategy library');
+    expect(headings[1]).toHaveTextContent('Venture capital & AI');
+  });
+
   it('searches individual notes and resets cleanly', () => {
     render(<ResourceExplorer />);
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search notes' }), {

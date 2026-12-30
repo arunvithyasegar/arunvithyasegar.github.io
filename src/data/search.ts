@@ -98,17 +98,17 @@ export const snippets: Record<string, { title: string; description: string }> =
     '/startup-ecosystem/founder-resources/': {
       title: 'Founder Resources and AI Skill Tree',
       description:
-        'Practise AI skills for customer research, product experiments and analytics. Explore YC Startup School notes and Stanford lectures for startup founders.',
+        'Find YC Startup School notes, Stanford lectures, an AI skill tree and practical founder guides for incubator applications, pilots and startup KPIs.',
     },
     '/startup-ecosystem/': {
       title: 'Tamil Nadu Startup Ecosystem Guide',
       description:
-        'Arun Vithyasegar’s founder resource hub for Tamil Nadu startups: StartupTN, incubators, founder networks, startup blogs and practical exercises for starting up.',
+        'Find Tamil Nadu startup incubators, StartupTN resources and founder networks. Use Arun Vithyasegar’s practical guides to plan your next startup milestone.',
     },
     '/startup-ecosystem/india-incubator-checklist/': {
       title: 'Choosing a Startup Incubator in India',
       description:
-        'Compare Indian incubators on stage fit, infrastructure, mentoring, funding and programme terms. Use the checklist to prepare questions before applying.',
+        'Shortlist Indian startup incubators by stage, mentoring, facilities, funding and terms. Use a practical comparison worksheet before you apply.',
     },
     '/startup-ecosystem/incubator-application-readiness/': {
       title: 'Startup incubator application: evaluation rubric and checklist',

@@ -29,7 +29,7 @@ export default function HomePage() {
           Case studies <span aria-hidden="true">↓</span>
         </a>
         <a href="#public-projects">
-          Data projects <span aria-hidden="true">↓</span>
+          Market research <span aria-hidden="true">↓</span>
         </a>
         <a href="#latest-writing">
           Writing <span aria-hidden="true">↓</span>

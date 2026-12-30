@@ -1,56 +1,47 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { discussionUrl, loadHackerNews } from '../hackerNews';
+import {
+  discussionUrl,
+  loadHackerNews,
+  parseSnapshot,
+  safeArticleUrl,
+  storyPreviewUrl,
+} from '../hackerNews';
 
 afterEach(() => vi.unstubAllGlobals());
 
-const json = (value: unknown) => ({
-  ok: true,
-  json: async () => value,
-});
+const snapshot = {
+  fetchedAt: '2026-12-30T15:00:00Z',
+  feeds: { topstories: [42], showstories: [42], askstories: [42] },
+  stories: [{ id: 42, title: 'A story', lastSeen: '2026-12-30T15:00:00Z' }],
+};
 
-describe('Hacker News source', () => {
-  it('bounds requests and skips invalid or non-story data', async () => {
-    const ids = Array.from({ length: 20 }, (_, i) => i + 1);
-    const request = vi.fn(async (url: string) => {
-      if (url.endsWith('topstories.json')) {
-        return json([0, '1', -5, 1, 1, ...ids]);
-      }
-      const id = Number(url.match(/item\/(\d+)\.json$/)?.[1]);
-      if (id === 1) return json({ id, type: 'job', title: 'Job' });
-      if (id === 2) return json({ id, type: 'story', dead: true });
-      if (id === 3) throw new Error('Unavailable item');
-      return json({
-        id,
-        type: 'story',
-        title: `Story ${id}`,
-        score: 0,
-        descendants: 2,
-        url: 'javascript:alert(1)',
-      });
-    });
+describe('GitHub-backed news', () => {
+  it('uses a single cached public snapshot across lenses', async () => {
+    const request = vi
+      .fn()
+      .mockResolvedValue({ ok: true, json: async () => snapshot });
     vi.stubGlobal('fetch', request);
-    const signal = new AbortController().signal;
-    const stories = await loadHackerNews('topstories', signal);
-    expect(stories.map((story) => story.id)).toEqual([4, 5, 6, 7, 8, 9]);
-    expect(stories[0]).toEqual({
-      id: 4,
-      title: 'Story 4',
-      score: 0,
-      comments: 2,
-    });
-    expect(request).toHaveBeenCalledTimes(13);
-    expect(request).toHaveBeenNthCalledWith(
-      1,
-      'https://hacker-news.firebaseio.com/v0/topstories.json',
-      { signal, credentials: 'omit', referrerPolicy: 'no-referrer' },
+    await expect(loadHackerNews(new AbortController().signal)).resolves.toEqual(
+      snapshot,
     );
-    expect(discussionUrl(4)).toBe('https://news.ycombinator.com/item?id=4');
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(request.mock.calls[0][0]).toContain(
+      '/news-data/data/hacker-news.json',
+    );
   });
-
-  it('rejects malformed list data instead of inventing stories', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json(null)));
-    await expect(
-      loadHackerNews('showstories', new AbortController().signal),
-    ).rejects.toThrow('Unexpected Hacker News response');
+  it('rejects incorrect feed references and unsafe article URLs', () => {
+    expect(() =>
+      parseSnapshot({
+        ...snapshot,
+        feeds: { ...snapshot.feeds, askstories: [99] },
+      }),
+    ).toThrow('Invalid news feed');
+    expect(safeArticleUrl('javascript:alert(1)')).toBeUndefined();
+    expect(safeArticleUrl('https://user:secret@example.com/a')).toBeUndefined();
+    expect(safeArticleUrl('https://example.com/article')).toBe(
+      'https://example.com/article',
+    );
+    expect(discussionUrl(42)).toBe('https://news.ycombinator.com/item?id=42');
+    expect(storyPreviewUrl(42)).toBe('?hn=42#hacker-news-insights');
   });
 });

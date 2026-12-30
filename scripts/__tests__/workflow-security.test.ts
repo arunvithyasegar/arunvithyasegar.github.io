@@ -67,6 +67,11 @@ describe.each(workflows)(
               /^actions\/(?:download-artifact|upload-pages-artifact|deploy-pages|github-script)@/,
             );
           }
+        } else if (name === 'news-refresh.yml' && id === 'publish-news') {
+          expect(permissions).toEqual({ contents: 'write' });
+          expect(job.steps).toHaveLength(1);
+          expect(job.steps?.[0].uses).toMatch(/^actions\/github-script@/);
+          expect(job.steps?.[0].run).toBeUndefined();
         } else {
           if (name === 'codeql.yml' && id === 'analyze') {
             // CodeQL requires security-events: write to publish SARIF results.

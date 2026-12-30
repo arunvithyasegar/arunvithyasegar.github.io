@@ -36,88 +36,131 @@ const workflows = readdirSync(directory)
 const stepsOf = (workflow: Workflow) =>
   Object.values(workflow.jobs).flatMap((job) => job.steps ?? []);
 
-describe.each(workflows)('$name credential boundaries', ({ workflow }) => {
-  it('pins every external action to a full commit SHA', () => {
-    for (const { uses } of stepsOf(workflow)) {
-      if (uses) expect(uses).toMatch(/^[\w./-]+@[a-f0-9]{40}$/);
-    }
-  });
-
-  it('removes checkout authentication before repository code executes', () => {
-    for (const step of stepsOf(workflow)) {
-      if (step.uses?.startsWith('actions/checkout@')) {
-        expect(step.with?.['persist-credentials']).toBe(false);
+describe.each(workflows)(
+  '$name credential boundaries',
+  ({ name, workflow }) => {
+    it('pins every external action to a full commit SHA', () => {
+      for (const { uses } of stepsOf(workflow)) {
+        if (uses) expect(uses).toMatch(/^[\w./-]+@[a-f0-9]{40}$/);
       }
-    }
-  });
+    });
 
-  it('keeps write permissions confined to deployment without repository code', () => {
-    expect(workflow.permissions).toEqual({ contents: 'read' });
-    for (const [id, job] of Object.entries(workflow.jobs)) {
-      const permissions = job.permissions ?? workflow.permissions;
-      expect(typeof permissions).toBe('object');
-      if (id === 'deploy') {
-        // Privileged deployment consumes the validated artifact; it must not
-        // check out the repository or execute its scripts/dependencies.
-        for (const step of job.steps ?? []) {
-          expect(step.run).toBeUndefined();
-          expect(step.uses).toMatch(
-            /^actions\/(?:download-artifact|upload-pages-artifact|deploy-pages|github-script)@/,
+    it('removes checkout authentication before repository code executes', () => {
+      for (const step of stepsOf(workflow)) {
+        if (step.uses?.startsWith('actions/checkout@')) {
+          expect(step.with?.['persist-credentials']).toBe(false);
+        }
+      }
+    });
+
+    it('confines write permissions to deployment and CodeQL analysis', () => {
+      expect(workflow.permissions).toEqual({ contents: 'read' });
+      for (const [id, job] of Object.entries(workflow.jobs)) {
+        const permissions = job.permissions ?? workflow.permissions;
+        expect(typeof permissions).toBe('object');
+        if (name !== 'codeql.yml' && id === 'deploy') {
+          // Privileged deployment consumes the validated artifact; it must not
+          // check out the repository or execute its scripts/dependencies.
+          for (const step of job.steps ?? []) {
+            expect(step.run).toBeUndefined();
+            expect(step.uses).toMatch(
+              /^actions\/(?:download-artifact|upload-pages-artifact|deploy-pages|github-script)@/,
+            );
+          }
+        } else {
+          if (name === 'codeql.yml' && id === 'analyze') {
+            // CodeQL requires security-events: write to publish SARIF results.
+            // Only trusted pinned actions may execute with that permission.
+            expect(permissions).toEqual({
+              'security-events': 'write',
+              packages: 'read',
+              actions: 'read',
+              contents: 'read',
+            });
+            const actions = job.steps?.map((step) => step.uses?.split('@')[0]);
+            expect(actions).toEqual([
+              'actions/checkout',
+              'github/codeql-action/init',
+              'github/codeql-action/analyze',
+            ]);
+            for (const step of job.steps ?? []) {
+              expect(step.run).toBeUndefined();
+            }
+          } else {
+            expect(Object.values(permissions ?? {})).not.toContain('write');
+          }
+          expect(JSON.stringify([workflow.env, job.env, job.steps])).not.toMatch(
+            /\$\{\{\s*(?:secrets[.\[]|github\.token)/,
           );
         }
-      } else {
-        expect(Object.values(permissions ?? {})).not.toContain('write');
-        expect(JSON.stringify([workflow.env, job.env, job.steps])).not.toMatch(
-          /\$\{\{\s*(?:secrets[.\[]|github\.token)/,
-        );
       }
-    }
-  });
-
-  it('installs dependencies when a consumer cache is unavailable', () => {
-    for (const id of ['code-quality', 'test']) {
-      const steps = workflow.jobs[id].steps ?? [];
-      const cacheIndex = steps.findIndex(
-        (step) => step.id === 'cache-node-modules',
-      );
-      expect(cacheIndex).toBeGreaterThanOrEqual(0);
-      expect(steps[cacheIndex].uses).toMatch(/^actions\/cache\/restore@/);
-      expect(steps[cacheIndex + 1]).toMatchObject({
-        if: "steps.cache-node-modules.outputs.cache-hit != 'true'",
-        run: 'npm ci',
-      });
-    }
-  });
-
-  it('checks production smoke assertions offline before publishing', () => {
-    expect(
-      workflow.jobs.build.steps?.some(
-        (step) => step.run === 'node scripts/verify-live.mjs --export-only',
-      ),
-    ).toBe(true);
-  });
-
-  it('checks live routing against the same validated build without write access', () => {
-    const smoke = workflow.jobs['verify-live'];
-    expect(smoke.permissions).toEqual({ contents: 'read', actions: 'read' });
-    const steps = smoke.steps ?? [];
-    const download = steps.findIndex((step) =>
-      step.uses?.startsWith('actions/download-artifact@'),
-    );
-    expect(download).toBeGreaterThanOrEqual(0);
-    expect(steps[download].with).toEqual({ name: 'build-output', path: 'out' });
-    expect(steps[download + 1].run).toBe('node scripts/verify-live.mjs');
-  });
-
-  it('configures the existing Pages site without enabling or changing it', () => {
-    const build = workflow.jobs.build;
-    expect(build.permissions).toEqual({ contents: 'read', pages: 'read' });
-    const configure = build.steps?.find((step) =>
-      step.uses?.startsWith('actions/configure-pages@'),
-    );
-    expect(configure?.with).toMatchObject({
-      static_site_generator: 'next',
-      enablement: false,
     });
+  },
+);
+
+describe.each(workflows.filter(({ name }) => name !== 'codeql.yml'))(
+  '$name deployment safeguards',
+  ({ workflow }) => {
+    it('installs dependencies when a consumer cache is unavailable', () => {
+      for (const id of ['code-quality', 'test']) {
+        const steps = workflow.jobs[id].steps ?? [];
+        const cacheIndex = steps.findIndex(
+          (step) => step.id === 'cache-node-modules',
+        );
+        expect(cacheIndex).toBeGreaterThanOrEqual(0);
+        expect(steps[cacheIndex].uses).toMatch(/^actions\/cache\/restore@/);
+        expect(steps[cacheIndex + 1]).toMatchObject({
+          if: "steps.cache-node-modules.outputs.cache-hit != 'true'",
+          run: 'npm ci',
+        });
+      }
+    });
+
+    it('checks production smoke assertions offline before publishing', () => {
+      expect(
+        workflow.jobs.build.steps?.some(
+          (step) => step.run === 'node scripts/verify-live.mjs --export-only',
+        ),
+      ).toBe(true);
+    });
+
+    it('checks live routing against the same validated build without write access', () => {
+      const smoke = workflow.jobs['verify-live'];
+      expect(smoke.permissions).toEqual({ contents: 'read', actions: 'read' });
+      const steps = smoke.steps ?? [];
+      const download = steps.findIndex((step) =>
+        step.uses?.startsWith('actions/download-artifact@'),
+      );
+      expect(download).toBeGreaterThanOrEqual(0);
+      expect(steps[download].with).toEqual({ name: 'build-output', path: 'out' });
+      expect(steps[download + 1].run).toBe('node scripts/verify-live.mjs');
+    });
+
+    it('configures the existing Pages site without enabling or changing it', () => {
+      const build = workflow.jobs.build;
+      expect(build.permissions).toEqual({ contents: 'read', pages: 'read' });
+      const configure = build.steps?.find((step) =>
+        step.uses?.startsWith('actions/configure-pages@'),
+      );
+      expect(configure?.with).toMatchObject({
+        static_site_generator: 'next',
+        enablement: false,
+      });
+    });
+  },
+);
+
+describe('CodeQL scanning safeguards', () => {
+  it('retains the advanced analysis and read-only source detection jobs', () => {
+    const codeql = workflows.find(({ name }) => name === 'codeql.yml');
+    expect(codeql?.workflow.jobs.analyze).toBeDefined();
+    expect(codeql?.workflow.jobs['detect-languages']).toBeDefined();
+    const detection = codeql?.workflow.jobs['detect-languages'];
+    expect(detection?.permissions ?? codeql?.workflow.permissions).toEqual({
+      contents: 'read',
+    });
+    expect(
+      detection?.steps?.some((step) => step.run?.includes('git ls-files')),
+    ).toBe(true);
   });
 });

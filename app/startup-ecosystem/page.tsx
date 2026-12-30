@@ -280,6 +280,13 @@ export default function Page() {
           >
             Explore founder resources →
           </Link>
+          <p>
+            Explore{' '}
+            <Link href="/startup-ecosystem/founder-resources/#hacker-news-insights">
+              Hacker News startup and technology signals
+            </Link>{' '}
+            to discover discussions and products worth investigating.
+          </p>
         </section>
         <section
           id="founder-learning"

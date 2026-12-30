@@ -113,8 +113,8 @@ export default function Page() {
           <h2>Make a shortlist you can act on</h2>
           <p>
             Create one row for each candidate in a spreadsheet. Use the same
-            next milestone for all candidates so your comparison is fair.
-            Keep the official programme link and the date you checked it.
+            next milestone for all candidates so your comparison is fair. Keep
+            the official programme link and the date you checked it.
           </p>
           <ul>
             <li>Programme, location, sector and stage eligibility</li>
@@ -129,12 +129,12 @@ export default function Page() {
           <p>
             Imagine a team testing a soil-monitoring prototype. Its next
             milestone is to test readings in a field against a reference
-            measurement. Programme A offers a relevant testing facility but
-            has not confirmed access; programme B offers investor introductions
-            but no testing support. Record both as hypothetical options.
-            Ask A for access conditions and a technical mentor; keep B for
-            later fundraising discussions. Do not mark either as confirmed
-            until the programme provides written details.
+            measurement. Programme A offers a relevant testing facility but has
+            not confirmed access; programme B offers investor introductions but
+            no testing support. Record both as hypothetical options. Ask A for
+            access conditions and a technical mentor; keep B for later
+            fundraising discussions. Do not mark either as confirmed until the
+            programme provides written details.
           </p>
           <p>
             A shortlist is ready when you can explain why each programme helps

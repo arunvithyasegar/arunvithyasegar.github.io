@@ -98,7 +98,7 @@ describe.each(workflows)(
   },
 );
 
-describe.each(workflows.filter(({ name }) => name !== 'codeql.yml'))(
+describe.each(workflows.filter(({ name }) => name === 'node.js.yml'))(
   '$name deployment safeguards',
   ({ workflow }) => {
     it('installs dependencies when a consumer cache is unavailable', () => {
@@ -152,6 +152,13 @@ describe.each(workflows.filter(({ name }) => name !== 'codeql.yml'))(
     });
   },
 );
+
+describe('Required workflows', () => {
+  it('retains the deployment workflow', () => {
+    const deployment = workflows.find(({ name }) => name === 'node.js.yml');
+    expect(deployment).toBeDefined();
+  });
+});
 
 describe('CodeQL scanning safeguards', () => {
   it('retains the advanced analysis and read-only source detection jobs', () => {

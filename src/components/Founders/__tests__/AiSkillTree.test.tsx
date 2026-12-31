@@ -12,7 +12,7 @@ function toggleBrief() {
   );
   fireEvent.click(screen.getByRole('checkbox', { name: /safe AI brief/ }));
 }
-it('links to the independent external roadmap without replacing local exercises', () => {
+it('links to the external roadmap and preserves local progress', () => {
   render(<AiSkillTree />);
   expect(
     screen.getByRole('link', { name: 'AI Skill Tree 2027' }).getAttribute('href'),

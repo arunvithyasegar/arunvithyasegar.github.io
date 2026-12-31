@@ -578,3 +578,47 @@
     display: none;
   }
 }
+
+/* Layered sky and living-field light, using the actual portfolio portrait and
+   original orbital asset rather than an external product's imagery. */
+.p-hero-tagline {
+  font-style: italic;
+}
+.p-portrait-stage {
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 80%, var(--color-sky-spot), transparent 68%);
+}
+:root {
+  --color-sky-spot: #d4eaff;
+}
+[data-theme='dark'] {
+  --color-sky-spot: #10263e;
+}
+.p-portrait-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--hero-x, 50%) var(--hero-y, 50%),
+    #8fba69,
+    transparent 38%
+  );
+  transition: opacity 450ms ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .p-portrait-stage:hover::after {
+    opacity: 0.55;
+  }
+}
+@media (forced-colors: active), print {
+  .p-portrait-stage {
+    background: transparent;
+  }
+  .p-portrait-stage::after {
+    display: none;
+  }
+}

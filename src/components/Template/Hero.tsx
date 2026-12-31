@@ -3,6 +3,8 @@ import { RESUME_PDF_PATH } from '@/data/conversion';
 import { founderNoteCount, founderTopics } from '@/data/founder-resources';
 import profile from '@/data/profile.json';
 import { FOUNDER_RESOURCES_PATH } from '@/data/routes';
+import HeroAtmosphere from './HeroAtmosphere';
+import LightModeControl from './LightModeControl';
 import ThemePortrait from './ThemePortrait';
 
 export default function Hero() {
@@ -47,9 +49,9 @@ export default function Hero() {
         </div>
       </div>
       <aside className="p-profile-card" aria-label="Current role">
-        <div className="p-portrait-stage">
+        <HeroAtmosphere>
           <ThemePortrait width={1024} height={1024} priority />
-        </div>
+        </HeroAtmosphere>
         <div className="p-profile-copy">
           <p className="p-overline">Currently</p>
           <p className="p-profile-role">{profile.role}</p>
@@ -57,6 +59,7 @@ export default function Hero() {
           <Link href="/hire/">
             Professional profile <span aria-hidden="true">→</span>
           </Link>
+          <LightModeControl />
         </div>
       </aside>
     </section>

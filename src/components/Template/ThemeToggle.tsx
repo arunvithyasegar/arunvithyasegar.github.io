@@ -5,6 +5,13 @@ import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import { Icon, MoonIcon, SunIcon } from '@/components/Icons';
 import usePrefersColorScheme from '@/hooks/usePrefersColorScheme';
 import {
+  clearLightMode,
+  isLightMode,
+  LIGHT_MODE_EVENT,
+  lightModeTheme,
+  readLightMode,
+} from '@/lib/light-modes';
+import {
   nextThemeChoice,
   type ResolvedTheme,
   readStoredThemeChoice,
@@ -98,6 +105,18 @@ export default function ThemeToggle() {
     setChoice((pressed) => pressed ?? readStoredThemeChoice());
     // A visitor who arrives on an explicit choice is part-way round already.
     setLapScheme(readSystemScheme());
+    const saved = readLightMode();
+    if (saved && lightModeTheme(saved) === readStoredThemeChoice()) {
+      document.documentElement.setAttribute('data-light-mode', saved);
+    }
+    const onLightMode = (event: Event) => {
+      const mode = (event as CustomEvent<unknown>).detail;
+      if (!isLightMode(mode)) return;
+      setChoice(lightModeTheme(mode));
+      setLapScheme(readSystemScheme());
+    };
+    window.addEventListener(LIGHT_MODE_EVENT, onLightMode);
+    return () => window.removeEventListener(LIGHT_MODE_EVENT, onLightMode);
   }, []);
 
   useEffect(() => {
@@ -143,6 +162,7 @@ export default function ThemeToggle() {
     const scheme = next === null ? readSystemScheme() : orderScheme;
     const to = next ?? nextThemeChoice(readStoredThemeChoice(), scheme);
 
+    clearLightMode();
     storeThemeChoice(to);
     setChoice(to);
     setLapScheme(scheme);

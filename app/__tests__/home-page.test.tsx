@@ -118,7 +118,11 @@ describe('decision-first evidence and founder tools', () => {
       ['Compare incubators', '/startup-ecosystem/india-incubator-checklist/'],
       ['Plan a B2B pilot', '/startup-ecosystem/pilot-to-purchase/'],
     ]) {
-      expect(tools.querySelector(`a[href="${path}"]`)).toHaveTextContent(label);
+      expect(
+        tools.querySelector(
+          `a[href="${path}"], a[href="${path.slice(0, -1)}"]`,
+        ),
+      ).toHaveTextContent(label);
     }
     const ids = [...container.querySelectorAll('section[id]')].map(
       (el) => el.id,

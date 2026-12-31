@@ -130,9 +130,10 @@ export default function AiSkillTree() {
       </p>
       <p>
         External learning resource:{' '}
-        <a href="https://aiskilltree.xyz/">AI Skill Tree 2027</a> by @unicodef1wn.
-        Explore its wider AI learning roadmap, with free lessons, projects and
-        a separate progress tracker. It inspired the founder exercises below.
+        <a href="https://aiskilltree.xyz/">AI Skill Tree 2027</a> by
+        @unicodef1wn. Explore its wider AI learning roadmap, with free lessons,
+        projects and a separate progress tracker. It inspired the founder
+        exercises below.
       </p>
       <div className="ai-status" aria-live="polite">
         <progress

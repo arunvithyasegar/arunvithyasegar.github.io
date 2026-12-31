@@ -60,7 +60,7 @@ describe('portfolio homepage', () => {
     ).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(
-      screen.getByText('From agriculture to startup ecosystems.'),
+      screen.getByText('Better decisions. Stronger startups.'),
     ).toBeInTheDocument();
   });
   it('provides the founder library directly from the hero and footer', () => {

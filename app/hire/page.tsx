@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { PageTrail } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
-import { featuredCaseStudies } from '@/data/caseStudies';
 import { RESUME_PDF_PATH } from '@/data/conversion';
 import {
   careerInterests,
@@ -23,7 +22,7 @@ export default function Page() {
     <PageWrapper trail={`/hire/`}>
       <PageTrail path="/hire/" />
       <div className="consulting-page">
-        <h1 className="page-title">Professional profile</h1>
+        <h1 className="page-title">Recruiter brief</h1>
         <p className="page-subtitle">
           Incubation Operations | Startup Analytics | Digital Process Design
         </p>
@@ -45,21 +44,12 @@ export default function Page() {
           </Link>
         </div>
         <section className="consulting-section">
-          <h2>Selected evidence</h2>
-          <div className="service-grid">
-            {featuredCaseStudies.map((study) => (
-              <Link
-                key={study.slug}
-                className="service-card"
-                href={`/case-studies/${study.slug}/`}
-              >
-                <span className="eyebrow">{study.scope}</span>
-                <h3>{study.title}</h3>
-                <p>{study.summary}</p>
-                <span>{study.status}</span>
-              </Link>
-            ))}
-          </div>
+          <h2>For hiring teams</h2>
+          <p>
+            Review the work examples for evidence of delivery, or the resume for
+            dates and qualifications.
+          </p>
+          <Link href="/projects/">See work and case studies →</Link>
         </section>
         <section className="consulting-section">
           <h2>What I bring</h2>

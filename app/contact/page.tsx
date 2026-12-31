@@ -47,7 +47,11 @@ export default function Page() {
           confidential founder or company records out of an initial enquiry.
         </p>
         <h2 className="contact-profile-heading">Elsewhere on the web</h2>
-        <ContactIcons includeEmail={false} labelled />
+        <ContactIcons
+          includeEmail={false}
+          ids={['github', 'wellfound', 'x', 'bluesky', 'instagram']}
+          labelled
+        />
       </section>
     </PageWrapper>
   );

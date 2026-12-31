@@ -113,4 +113,4 @@ export const careerInterests =
 export const regionalInterest =
   'My regional focus connects evidence, industry needs and enterprise growth in Tamil Nadu.';
 export const contactInvitation =
-  'For conversations about analytics, incubation operations or enterprise development, get in touch. Share the context and what you would like to explore.';
+  'Hiring teams: discuss startup operations, business analysis or venture development roles. Founders and incubator partners: get in touch about application workflows, evaluation and pilot readiness.';

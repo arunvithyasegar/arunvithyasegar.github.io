@@ -45,70 +45,61 @@ export default function FounderResourcesPage() {
           </p>
           <h1 className="page-title">Founder resource library</h1>
           <p className="page-subtitle">
-            {founderTopics.length} strategic topics, {founderNoteCount} linked
-            notes, a Stanford lecture playlist and concrete exercises.
+            Score your incubation application, compare programmes and plan a B2B
+            pilot that a buyer might pay for.
           </p>
           <p>
-            Start with the decision you need to make this week, explore the
-            original material, and produce one piece of evidence you can discuss
-            with your team or incubator.
+            Start with a practical tool. Use the learning library when you need
+            context for your next decision.
           </p>
-          <div className="expertise-actions">
-            <a className="button" href="#strategy-library">
-              Find a strategy topic →
-            </a>
-            <a className="button button-secondary" href="#ai-skill-tree">
-              AI skill tree
-            </a>
-            <Link
-              className="button button-secondary"
-              href="/startup-ecosystem/#tamil-nadu-founders"
-            >
-              Find Tamil Nadu resources
-            </Link>
-          </div>
         </header>
-        <nav className="expertise-jumps" aria-label="Practical founder guides">
-          <Link href="/startup-ecosystem/india-incubator-checklist/">
-            Compare incubators
-          </Link>
-          <Link href="/startup-ecosystem/incubator-application-readiness/">
-            Prepare an application
-          </Link>
-          <Link href="/startup-ecosystem/pilot-to-purchase/">
-            Plan a B2B pilot
-          </Link>
-          <Link href="/writing/a-board-ready-arr-and-kpi-dashboard/">
-            Track startup KPIs
-          </Link>
-          <a href="#hacker-news-insights">Hacker News insights</a>
-        </nav>
-        <ResourceExplorer />
         <section
           className="consulting-section"
-          id="hacker-news-insights"
-          aria-labelledby="hn-insights-title"
+          aria-labelledby="founder-tool-title"
         >
-          <p className="eyebrow">Community intelligence · Hacker News</p>
-          <h2 id="hn-insights-title">Startup and technology signals</h2>
+          <h2 id="founder-tool-title">Choose your next decision</h2>
+          <div className="service-grid">
+            <Link
+              className="service-card"
+              href="/startup-ecosystem/incubator-application-readiness/"
+            >
+              <h3>Score your incubation application</h3>
+              <p>
+                Test the strength of your evidence before a committee review.
+              </p>
+            </Link>
+            <Link
+              className="service-card"
+              href="/startup-ecosystem/india-incubator-checklist/"
+            >
+              <h3>Compare incubators</h3>
+              <p>Assess programme fit, terms and support.</p>
+            </Link>
+            <Link
+              className="service-card"
+              href="/startup-ecosystem/pilot-to-purchase/"
+            >
+              <h3>Plan a B2B pilot</h3>
+              <p>Define success, scope and the buying decision.</p>
+            </Link>
+          </div>
+          <nav
+            className="expertise-jumps"
+            aria-label="Learning and supporting tools"
+          >
+            <Link href="/writing/a-board-ready-arr-and-kpi-dashboard/">
+              Track startup KPIs
+            </Link>
+            <a href="#strategy-library">Strategy notes</a>
+            <a href="#ai-skill-tree">AI skill tree</a>
+            <a href="#hacker-news-insights">Explore technology news</a>
+          </nav>
           <p>
-            Discover public discussions, products and questions from the{' '}
-            <a href="https://news.ycombinator.com/">Hacker News community</a>.
-            Engagement is a reading signal, not evidence of market size or
-            investment performance.
-          </p>
-          <HackerNewsInsights feeds={feeds} />
-          <p>
-            Source:{' '}
-            <a href="https://github.com/HackerNews/API">
-              official Hacker News API
-            </a>
-            . GitHub imports metadata hourly and preserves successful snapshots
-            in version history. The recent archive holds up to 300 stories from
-            14 days. Previews link to original sources rather than reproducing
-            articles.
+            {founderNoteCount} learning notes across {founderTopics.length}{' '}
+            strategy topics support these decisions.
           </p>
         </section>
+        <ResourceExplorer />
         <AiSkillTree />
         <section
           className="consulting-section"
@@ -201,6 +192,32 @@ export default function FounderResourcesPage() {
           <Link href="/startup-ecosystem/">
             Back to the startup ecosystem →
           </Link>
+        </section>
+        <section
+          className="consulting-section"
+          id="hacker-news-insights"
+          aria-labelledby="hn-insights-title"
+        >
+          <p className="eyebrow">Optional discovery · Hacker News</p>
+          <h2 id="hn-insights-title">Explore technology news</h2>
+          <p>
+            Browse broader technology discussions, products and questions from
+            the{' '}
+            <a href="https://news.ycombinator.com/">Hacker News community</a>.
+            Engagement is a reading signal, not evidence of market size or
+            investment performance.
+          </p>
+          <HackerNewsInsights feeds={feeds} />
+          <p>
+            Source:{' '}
+            <a href="https://github.com/HackerNews/API">
+              official Hacker News API
+            </a>
+            . GitHub imports metadata hourly and preserves successful snapshots
+            in version history. The recent archive holds up to 300 stories from
+            14 days. Previews link to original sources rather than reproducing
+            articles.
+          </p>
         </section>
       </div>
     </PageWrapper>

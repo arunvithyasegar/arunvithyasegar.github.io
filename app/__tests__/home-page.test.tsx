@@ -1,17 +1,20 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import CaseStudy from '@/components/Projects/CaseStudy';
 import ResearchProjects from '@/components/Projects/ResearchProjects';
-import { founderNoteCount, founderTopics } from '@/data/founder-resources';
+import { caseStudies } from '@/data/caseStudies';
 import profile from '@/data/profile.json';
 import { FOUNDER_RESOURCES_PATH } from '@/data/routes';
 import HomePage from '../page';
+import FounderResourcesPage from '../startup-ecosystem/founder-resources/page';
 
 describe('portfolio homepage', () => {
   it('offers work, resume and contact actions for employers', () => {
     const { container } = render(<HomePage />);
-    expect(
-      screen.getByRole('link', { name: 'Explore selected work' }),
-    ).toHaveAttribute('href', '#selected-work');
+    expect(screen.getByRole('link', { name: 'See my work' })).toHaveAttribute(
+      'href',
+      '#selected-work',
+    );
     expect(
       screen.getByRole('link', { name: /Download resume/i }),
     ).toHaveAttribute('download');
@@ -42,7 +45,7 @@ describe('portfolio homepage', () => {
     }
     for (const slug of [
       'startup-kpi-dashboard',
-      'mca-startup-intelligence',
+      'agri-supply-operations',
       'programme-impact-reporting',
     ]) {
       expect(
@@ -63,17 +66,10 @@ describe('portfolio homepage', () => {
   it('provides the founder library directly from the hero and footer', () => {
     const { container } = render(<HomePage />);
     const link = screen.getByRole('link', {
-      name: 'Explore founder resources',
+      name: 'Get founder tools',
     });
     expect(link).toHaveAttribute('href', FOUNDER_RESOURCES_PATH);
     expect(container.querySelector('#intro')).toContainElement(link);
-    expect(
-      screen.getByText(
-        new RegExp(
-          `${founderNoteCount} linked notes across ${founderTopics.length} strategy topics`,
-        ),
-      ),
-    ).toBeInTheDocument();
     expect(
       screen
         .getByRole('navigation', { name: 'Site' })
@@ -85,20 +81,13 @@ describe('portfolio homepage', () => {
         .querySelector('a[href="/startup-ecosystem"]'),
     ).toBeInTheDocument();
   });
-  it('shows documented scope instead of a generic workflow diagram', () => {
+  it('features three different work decisions instead of status badges', () => {
     render(<HomePage />);
-    expect(screen.getByText('30-day SLA target')).toBeInTheDocument();
-    expect(screen.getByText('309 sector folders')).toBeInTheDocument();
-    expect(screen.getByText('ETM 2026 & NIRF')).toBeInTheDocument();
     expect(
-      screen.getByText('Developed · ongoing operations'),
+      screen.getByText('Owner and deadline visibility'),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText('Developed · enrichment in development'),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('Report prepared · collection structured'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Supply-chain KPI reporting')).toBeInTheDocument();
+    expect(screen.getByText('Confirmed vs. potential')).toBeInTheDocument();
     expect(screen.queryByText('Workflow overview')).not.toBeInTheDocument();
   });
   it('keeps the full research dashboards available on the work index', () => {
@@ -112,5 +101,54 @@ describe('portfolio homepage', () => {
       expect(dashboard).toHaveAttribute('target', '_blank');
       expect(dashboard).toHaveAttribute('rel', 'noopener noreferrer');
     }
+  });
+});
+
+describe('decision-first evidence and founder tools', () => {
+  it('puts original founder tools ahead of external notes, AI and discovery', () => {
+    const { container } = render(<FounderResourcesPage />);
+    const tools = screen.getByRole('region', {
+      name: 'Choose your next decision',
+    });
+    for (const [label, path] of [
+      [
+        'Score your incubation application',
+        '/startup-ecosystem/incubator-application-readiness/',
+      ],
+      ['Compare incubators', '/startup-ecosystem/india-incubator-checklist/'],
+      ['Plan a B2B pilot', '/startup-ecosystem/pilot-to-purchase/'],
+    ]) {
+      expect(
+        tools.querySelector(
+          `a[href="${path}"], a[href="${path.slice(0, -1)}"]`,
+        ),
+      ).toHaveTextContent(label);
+    }
+    const ids = [...container.querySelectorAll('section[id]')].map(
+      (el) => el.id,
+    );
+    expect(ids.indexOf('strategy-library')).toBeLessThan(
+      ids.indexOf('ai-skill-tree'),
+    );
+    expect(ids.indexOf('ai-skill-tree')).toBeLessThan(
+      ids.indexOf('hacker-news-insights'),
+    );
+    expect(
+      tools.compareDocumentPosition(
+        container.querySelector('#strategy-library')!,
+      ),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  it('labels the application example fictional and distinguishes deadline calculations from outcomes', () => {
+    render(<CaseStudy study={caseStudies[0]} />);
+    expect(
+      screen.getByText(/Fictional records, not actual applications/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Received 25 Nov · due 25 Dec/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/not a measurement of processing speed/),
+    ).toBeInTheDocument();
   });
 });

@@ -9,6 +9,9 @@ export default function Hero() {
   return (
     <section id="intro" className="p-hero" aria-labelledby="home-headline">
       <div className="p-hero-copy">
+        <p className="p-scene-index" aria-hidden="true">
+          01 · Introduction
+        </p>
         <p className="p-overline">Portfolio · {profile.currentCity}</p>
         <div className="p-hero-identity">
           <h1 id="home-headline">{profile.name}</h1>
@@ -44,7 +47,9 @@ export default function Hero() {
         </div>
       </div>
       <aside className="p-profile-card" aria-label="Current role">
-        <ThemePortrait width={1024} height={1024} priority />
+        <div className="p-portrait-stage">
+          <ThemePortrait width={1024} height={1024} priority />
+        </div>
         <div className="p-profile-copy">
           <p className="p-overline">Currently</p>
           <p className="p-profile-role">{profile.role}</p>

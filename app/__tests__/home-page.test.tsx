@@ -60,7 +60,10 @@ describe('portfolio homepage', () => {
     ).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(
-      screen.getByText('Better decisions. Stronger startups.'),
+      screen.getByText('I connect strategy, data and execution.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/I am a business analyst and incubation professional/),
     ).toBeInTheDocument();
   });
   it('provides the founder library directly from the hero and footer', () => {

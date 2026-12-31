@@ -58,9 +58,7 @@ describe('news ingestion', () => {
       stories: [current, newer, older],
     };
     const expected = { ...snapshot, stories: [current, newer] };
-    const cap = Buffer.byteLength(
-      `${JSON.stringify(expected, null, 2)}\n`,
-    );
+    const cap = Buffer.byteLength(`${JSON.stringify(expected, null, 2)}\n`);
     expect(pruneSnapshot(snapshot, cap)).toEqual(expected);
     expect(snapshot.stories).toHaveLength(3);
     expect(MAX_SNAPSHOT_BYTES).toBe(500_000);

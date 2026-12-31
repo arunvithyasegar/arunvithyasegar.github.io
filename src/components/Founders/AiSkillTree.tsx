@@ -128,6 +128,13 @@ export default function AiSkillTree() {
         Start with the brief, then choose a branch. Open a skill to try its
         exercise and mark it complete.
       </p>
+      <p>
+        External learning resource:{' '}
+        <a href="https://aiskilltree.xyz/">AI Skill Tree 2027</a> by
+        @unicodef1wn. Explore its wider AI learning roadmap, with free lessons,
+        projects and a separate progress tracker. It inspired the founder
+        exercises below.
+      </p>
       <div className="ai-status" aria-live="polite">
         <progress
           aria-label="AI skills completed"
@@ -150,9 +157,7 @@ export default function AiSkillTree() {
       <p className="ai-credit">
         {saved
           ? 'Progress stays in this browser.'
-          : 'Storage unavailable. Progress may be lost on reload.'}{' '}
-        Inspired by <a href="https://aiskilltree.xyz/">AI Skill Tree 2027</a> by
-        @unicodef1wn.
+          : 'Storage unavailable. Progress may be lost on reload.'}
       </p>
     </section>
   );

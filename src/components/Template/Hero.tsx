@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { RESUME_PDF_PATH } from '@/data/conversion';
-import { founderNoteCount, founderTopics } from '@/data/founder-resources';
 import profile from '@/data/profile.json';
 import { FOUNDER_RESOURCES_PATH } from '@/data/routes';
 import HeroAtmosphere from './HeroAtmosphere';
@@ -11,9 +10,6 @@ export default function Hero() {
   return (
     <section id="intro" className="p-hero" aria-labelledby="home-headline">
       <div className="p-hero-copy">
-        <p className="p-scene-index" aria-hidden="true">
-          01 · Introduction
-        </p>
         <p className="p-overline">Portfolio · {profile.currentCity}</p>
         <div className="p-hero-identity">
           <h1 id="home-headline">{profile.name}</h1>
@@ -22,29 +18,33 @@ export default function Hero() {
           </p>
         </div>
         <p className="p-intro">
-          I turn sector research, business analytics and startup operations into
-          evidence founders and teams can act on.
+          I build application trackers, evaluation workflows and dashboards for
+          startup incubators, drawing on my experience in agriculture and health
+          technology.
         </p>
         <div className="p-actions">
           <Link className="p-button p-primary" href="#selected-work">
-            Explore selected work
+            See my work
           </Link>
+          <Link className="p-button" href={FOUNDER_RESOURCES_PATH}>
+            Get founder tools
+          </Link>
+        </div>
+        <div className="p-founder-entry">
           <Link
-            className="p-button"
+            className="p-founder-link"
             href={RESUME_PDF_PATH}
             download
             prefetch={false}
           >
             Download resume
           </Link>
-        </div>
-        <div className="p-founder-entry">
-          <Link className="p-founder-link" href={FOUNDER_RESOURCES_PATH}>
-            Explore founder resources <span aria-hidden="true">→</span>
+          <Link className="p-founder-link" href="/contact/">
+            Contact me
           </Link>
           <p>
-            {founderNoteCount} linked notes across {founderTopics.length}{' '}
-            strategy topics, from idea validation to growth and funding.
+            Score an application, compare incubators or plan a buyer-backed
+            pilot.
           </p>
         </div>
       </div>
@@ -57,7 +57,7 @@ export default function Hero() {
           <p className="p-profile-role">{profile.role}</p>
           <p>{profile.employer}</p>
           <Link href="/hire/">
-            Professional profile <span aria-hidden="true">→</span>
+            Recruiter brief <span aria-hidden="true">→</span>
           </Link>
           <LightModeControl />
         </div>

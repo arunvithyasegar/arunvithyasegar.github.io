@@ -5,6 +5,7 @@ import ResearchProjects from '@/components/Projects/ResearchProjects';
 import VentureWork from '@/components/Projects/VentureWork';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
+import { featuredCaseStudies } from '@/data/caseStudies';
 import { datasets } from '@/data/datasets';
 import { archive } from '@/data/projects';
 import { createPageMetadata } from '@/lib/metadata';
@@ -65,6 +66,22 @@ export default function ProjectsPage() {
           <a href="#projects-archive">Earlier explorations</a>
           <a href="#monthly-datasets">Research notes</a>
         </nav>
+        <section className="work-section" aria-labelledby="work-case-heading">
+          <h2 id="work-case-heading">Work examples</h2>
+          <div className="service-grid">
+            {featuredCaseStudies.map((study) => (
+              <Link
+                className="service-card"
+                key={study.slug}
+                href={`/case-studies/${study.slug}/`}
+              >
+                <h3>{study.title}</h3>
+                <p>{study.summary}</p>
+              </Link>
+            ))}
+          </div>
+          <Link href="/case-studies/">See all case studies →</Link>
+        </section>
         <VentureWork />
         <ResearchProjects />
         <section

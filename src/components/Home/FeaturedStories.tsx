@@ -13,14 +13,15 @@ export default function FeaturedStories() {
           Selected work
         </h2>
         <Link className="p-section-action" href="/case-studies/">
-          All case studies <span aria-hidden="true">→</span>
+          More work examples <span aria-hidden="true">→</span>
         </Link>
       </div>
       <p className="p-section-intro">
-        Three examples of turning complex evidence into clearer decisions.
+        Three different decisions: application follow-up, supply-chain
+        visibility and evidence for impact reporting.
       </p>
       <div className="p-story-list">
-        {featuredCaseStudies.map((study, index) => (
+        {featuredCaseStudies.map((study) => (
           <article className="p-story" key={study.slug}>
             <Link
               className="p-story-link"
@@ -29,18 +30,20 @@ export default function FeaturedStories() {
             >
               <div className="p-story-meta">
                 <span className="p-tag">{study.label}</span>
-                <span className="p-story-index" aria-hidden="true">
-                  0{index + 1}
-                </span>
               </div>
               <div className="p-story-copy">
                 <h3 id={`home-story-${study.slug}`}>{study.title}</h3>
                 <p>{study.summary}</p>
               </div>
               <div className="p-story-evidence">
-                <p className="p-evidence-label">Documented scope</p>
-                <p className="p-evidence-value">{study.scope}</p>
-                <p className="p-story-status">{study.status}</p>
+                <p className="p-evidence-label">Output</p>
+                <p className="p-evidence-value">
+                  {study.slug === 'startup-kpi-dashboard'
+                    ? 'Owner and deadline visibility'
+                    : study.slug === 'programme-impact-reporting'
+                      ? 'Confirmed vs. potential'
+                      : study.scope}
+                </p>
               </div>
               <div className="p-story-bottom">
                 <span className="p-story-status">Read case study</span>

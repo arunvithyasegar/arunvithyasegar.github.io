@@ -19,11 +19,11 @@ export interface CaseStudyRecord {
 export const caseStudies: CaseStudyRecord[] = [
   {
     slug: 'startup-kpi-dashboard',
-    title: 'Tracking incubation applications against a 30-day SLA',
+    title: 'See which incubation applications need action',
     label: 'Workflow & dashboard',
     status: 'Developed · ongoing operations',
     summary:
-      'Deadline indicators, application owners and next actions in a monthly reporting workflow.',
+      'A tracker that makes the next owner, deadline and follow-up visible before committee review.',
     scope: '30-day SLA target',
     role: 'Improved Excel trackers and developed monthly dashboards; supported evaluation notes and review preparation.',
     problem:
@@ -46,7 +46,7 @@ export const caseStudies: CaseStudyRecord[] = [
   },
   {
     slug: 'mca-startup-intelligence',
-    title: 'Company intelligence across 309 sector folders',
+    title: 'Prioritising companies for incubation outreach',
     label: 'Research workflow',
     status: 'Developed · enrichment in development',
     summary:
@@ -73,7 +73,7 @@ export const caseStudies: CaseStudyRecord[] = [
   },
   {
     slug: 'programme-impact-reporting',
-    title: 'Turning ETM 2026 feedback into evidence for follow-up',
+    title: 'Separate confirmed event outcomes from follow-up opportunities',
     label: 'Impact report & data collection',
     status: 'Report prepared · collection structured',
     summary:
@@ -99,6 +99,33 @@ export const caseStudies: CaseStudyRecord[] = [
     record: '/resume/#experience',
   },
   {
+    slug: 'agri-supply-operations',
+    title: 'Making agri-supply operations visible',
+    label: 'payAgri · Business analysis',
+    status: 'Historical professional work · 2024',
+    summary:
+      'Power BI KPI reporting and SQL/Python consolidation supported operational visibility and process bottleneck review.',
+    scope: 'Supply-chain KPI reporting',
+    role: 'Built Power BI dashboards, Python reporting tools and SQL/Pandas dataset consolidations; used BPMN to map workflow bottlenecks.',
+    problem:
+      'Operational and trade-related data needed to be consolidated so teams could review value-chain KPIs and process constraints.',
+    approach:
+      'Consolidated datasets, structured KPI reports and mapped cross-functional workflow handoffs.',
+    tools:
+      'Power BI, SQL, Python/Pandas and BPMN. No private company data is published.',
+    result:
+      'KPI reporting and process mapping were delivered. Specific savings, volumes and deployment performance are not published.',
+    next: 'Check metric definitions against source records and agree responsibility for investigating exceptions.',
+    skills: ['Power BI', 'SQL', 'Python', 'BPMN'],
+    workflow: [
+      'Source records',
+      'Data consolidation',
+      'KPI view',
+      'Exception review',
+    ],
+    record: '/resume/#experience',
+  },
+  {
     slug: 'agri-commodity-intelligence',
     title: 'Agri-commodity market intelligence',
     label: 'Research',
@@ -119,4 +146,8 @@ export const caseStudies: CaseStudyRecord[] = [
     record: '/projects/',
   },
 ];
-export const featuredCaseStudies = caseStudies.slice(0, 3);
+export const featuredCaseStudies = [
+  caseStudies[0],
+  caseStudies[3],
+  caseStudies[2],
+];

@@ -12,6 +12,15 @@ function toggleBrief() {
   );
   fireEvent.click(screen.getByRole('checkbox', { name: /safe AI brief/ }));
 }
+it('links to the independent external roadmap without replacing local exercises', () => {
+  render(<AiSkillTree />);
+  expect(
+    screen.getByRole('link', { name: 'AI Skill Tree 2027' }).getAttribute('href'),
+  ).toBe('https://aiskilltree.xyz/');
+  expect(screen.getByText(/External learning resource/)).toBeTruthy();
+  expect(screen.getByText('0 of 10 complete')).toBeTruthy();
+  expect(screen.getAllByRole('checkbox', { hidden: true })).toHaveLength(10);
+});
 it('restores completed skills after remount and allows undo', () => {
   const { unmount } = render(<AiSkillTree />);
   toggleBrief();

@@ -58,56 +58,13 @@ a.service-card:hover {
   color: var(--color-fg-light);
   margin-bottom: 1rem;
 }
-.service-detail {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  gap: 1.5rem;
-  padding-block: 2.75rem;
-  border-top: 1px solid var(--color-border);
-  scroll-margin-top: 7rem;
-}
-.service-number {
-  font-family: var(--font-jetbrains-mono), monospace;
-  color: var(--color-fg-light);
-  padding-top: 0.4rem;
-}
-.service-detail h2,
 .consulting-section h2 {
   font-size: clamp(1.6rem, 3vw, 2.3rem);
   line-height: 1.2;
   color: var(--color-fg-bold);
 }
-.service-detail h3 {
-  margin-top: 1.5rem;
-  font-size: 1rem;
-}
-.service-detail p {
-  margin-block: 0.8rem;
-  max-width: 42rem;
-}
-.service-detail ul,
-.contact-brief ul {
-  padding-left: 1.3rem;
-  margin-block: 1rem 1.5rem;
-  list-style: disc;
-}
-.service-detail li,
-.contact-brief li {
-  padding-block: 0.3rem;
-  line-height: 1.6;
-}
 .engagement-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.consulting-cta {
-  max-width: 48rem;
-}
-.consulting-cta p {
-  margin-block: 1rem;
-  line-height: 1.7;
-}
-.consulting-cta .button {
-  margin-top: 0.8rem;
 }
 .consulting-contact .button {
   margin-block: 1.5rem 0.6rem;
@@ -116,39 +73,14 @@ a.service-card:hover {
   overflow-wrap: anywhere;
   margin-bottom: 2rem;
 }
-.contact-brief {
-  padding-block: 1.5rem;
-  border-block: 1px solid var(--color-border);
-  margin-block: 1.5rem;
-  max-width: 42rem;
-}
-.contact-brief h2 {
-  font-size: 1.4rem;
-}
-.home-writing-copy p {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--color-fg);
-  margin-top: 0.6rem;
-}
 @media (max-width: 640px) {
   .service-grid,
   .engagement-grid {
     grid-template-columns: 1fr;
   }
-  .service-detail {
-    grid-template-columns: 2rem minmax(0, 1fr);
-    gap: 0.75rem;
-  }
   .consulting-section {
     padding-block: 2.5rem;
   }
-}
-
-.hero-summary a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 .advisory-page {

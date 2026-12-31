@@ -27,13 +27,6 @@
 }
 
 /* A count or other annotation opposite the heading. It is data, so it is mono. */
-.section-header-meta {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-fg-light);
-}
 
 @media (max-width: 735px) {
   .section-heading {

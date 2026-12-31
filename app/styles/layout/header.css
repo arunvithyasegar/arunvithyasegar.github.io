@@ -304,29 +304,3 @@
   letter-spacing: var(--tracking-tight);
   color: var(--color-fg-bold);
 }
-
-/* Keep the opaque theme colour until the decorative lens loads. */
-.header-glass {
-  display: none;
-}
-
-@media not all and (forced-colors: active) {
-  .site-header:has(> .header-glass > .ql-lens) {
-    background-color: transparent;
-  }
-
-  .header-glass {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  .header-glass:has(> .ql-lens)::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: color-mix(in srgb, var(--color-bg-alt) 78%, transparent);
-  }
-}

@@ -28,10 +28,6 @@
   padding-bottom: 2rem;
 }
 
-.projects-header {
-  margin-bottom: 2.5rem;
-}
-
 .projects-group + .projects-group {
   margin-top: 4rem;
 }
@@ -39,21 +35,9 @@
 /* A standfirst for its section, so it belongs to the heading above it rather
    than to the rows below: the negative margin takes back half of the gap the
    shared header leaves for a list. */
-.projects-group-note {
-  max-width: 53ch;
-  margin: -0.75rem 0 0.5rem;
-  font-size: var(--text-base);
-  line-height: 1.5;
-  color: var(--color-fg-light);
-}
 
 /* On paper the shared header keeps only 0.5rem beneath it, and the same pull
    would set the note on top of the heading. */
-@media print {
-  .projects-group-note {
-    margin-top: 0;
-  }
-}
 
 /* ========================================
    REGISTER ROWS
@@ -604,7 +588,6 @@ a.project-entry:focus-visible .project-entry-external {
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   line-height: 1.5;
 }
-.work-focus-tags,
 .work-jump-links,
 .work-actions,
 .research-links {
@@ -612,12 +595,6 @@ a.project-entry:focus-visible .project-entry-external {
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
 }
-.work-focus-tags {
-  list-style: none;
-  margin: 1.5rem 0;
-  padding: 0;
-}
-.work-focus-tags li,
 .work-status {
   font-family: var(--font-display);
   font-size: 0.875rem;
@@ -781,10 +758,6 @@ a.project-entry:focus-visible .project-entry-external {
   .work-outcome {
     border-color: CanvasText;
   }
-}
-.selected-work-page .work-link-note {
-  font-size: 0.875rem;
-  color: var(--color-fg-light);
 }
 /* Keep thesis and next step visible; details expand only when needed. */
 .selected-work-page .work-page-header {

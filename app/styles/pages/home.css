@@ -581,9 +581,8 @@
 
 /* Layered sky and living-field light, using the actual portfolio portrait and
    original orbital asset rather than an external product's imagery. */
-.p-hero-tagline span {
+.p-hero-tagline {
   font-style: italic;
-  color: var(--color-accent);
 }
 .p-portrait-stage {
   border-radius: 50%;

@@ -18,7 +18,7 @@ export default function Hero() {
         <div className="p-hero-identity">
           <h1 id="home-headline">{profile.name}</h1>
           <p className="p-hero-tagline">
-            <span>From agriculture</span> to startup ecosystems.
+            From agriculture to startup ecosystems.
           </p>
         </div>
         <p className="p-intro">

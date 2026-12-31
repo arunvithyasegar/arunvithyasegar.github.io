@@ -13,9 +13,7 @@ export default function Hero() {
         <p className="p-overline">Portfolio · {profile.currentCity}</p>
         <div className="p-hero-identity">
           <h1 id="home-headline">{profile.name}</h1>
-          <p className="p-hero-tagline">
-            From agriculture to startup ecosystems.
-          </p>
+          <p className="p-hero-tagline">Better decisions. Stronger startups.</p>
         </div>
         <p className="p-intro">
           I build application trackers, evaluation workflows and dashboards for

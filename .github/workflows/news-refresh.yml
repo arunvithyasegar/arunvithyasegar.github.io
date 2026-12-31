@@ -49,6 +49,7 @@ jobs:
               throw new Error('Invalid snapshot');
             }
             const content = JSON.stringify(data, null, 2) + '\n';
+            if (Buffer.byteLength(content) > 500000) throw new Error('Snapshot exceeds storage cap');
             let head;
             try {
               head = (await github.rest.git.getRef({ ...repo, ref: 'heads/' + branch })).data.object.sha;

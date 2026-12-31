@@ -6,6 +6,23 @@ const RAW =
   'https://raw.githubusercontent.com/arunvithyasegar/arunvithyasegar.github.io/news-data/data/hacker-news.json';
 const FEEDS = ['topstories', 'showstories', 'askstories'];
 const MAX_ARCHIVE = 300;
+// Far below the owner's 100 MB data ceiling and the Actions output limit.
+export const MAX_SNAPSHOT_BYTES = 500_000;
+
+export function pruneSnapshot(snapshot, maxBytes = MAX_SNAPSHOT_BYTES) {
+  const currentIds = new Set(Object.values(snapshot.feeds).flat());
+  const stories = [...snapshot.stories];
+  const result = { ...snapshot, stories };
+  const serializedSize = () =>
+    Buffer.byteLength(`${JSON.stringify(result, null, 2)}\n`);
+  while (serializedSize() > maxBytes) {
+    // Stories are in current-first, newest-to-oldest archive order.
+    const index = stories.findLastIndex((story) => !currentIds.has(story.id));
+    if (index < 0) throw new Error('Current feeds exceed snapshot size limit');
+    stories.splice(index, 1);
+  }
+  return result;
+}
 
 const idOk = (id) => Number.isSafeInteger(id) && id > 0;
 const count = (value) =>
@@ -88,7 +105,10 @@ export async function collectNews(fetcher = fetch, now = new Date()) {
     throw new Error('Empty feed; retaining prior snapshot');
   const cutoff = now.getTime() - 14 * 24 * 3600 * 1000;
   // Current items come first. Keep only public metadata, unique IDs and bounded history.
-  for (const old of previous?.stories ?? []) {
+  const archive = [...(previous?.stories ?? [])].sort(
+    (a, b) => (Date.parse(b?.lastSeen) || 0) - (Date.parse(a?.lastSeen) || 0),
+  );
+  for (const old of archive) {
     if (
       old &&
       idOk(old.id) &&
@@ -109,11 +129,11 @@ export async function collectNews(fetcher = fetch, now = new Date()) {
       });
     }
   }
-  return {
+  return pruneSnapshot({
     fetchedAt: now.toISOString(),
     feeds,
     stories: [...items.values()].slice(0, MAX_ARCHIVE),
-  };
+  });
 }
 
 if (

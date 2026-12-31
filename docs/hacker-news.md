@@ -8,10 +8,14 @@ The scheduled `Refresh Hacker News` workflow runs hourly at minute 17 UTC and
 can be dispatched manually from the default branch. A read-only job imports
 the first 12 IDs in each of Top, Show and Ask HN, deduplicates IDs, excludes
 dead/deleted/non-story records and retains up to 300 records from the previous
-14 days. Each feed shows six available entries in source order. A separate
+14 days, newest first. The oldest non-feed records are pruned first if the
+serialized JSON would exceed 500 KB (well below the 100 MB ceiling). The
+publisher independently rejects oversized snapshots. Each feed shows six
+available entries in source order. A separate
 write-scoped job uses a pinned GitHub action to update only
 `news-data:data/hacker-news.json`; failed imports preserve the previous
-snapshot. Commit history preserves earlier snapshots. The Cloudflare preview
+snapshot. Commit history preserves earlier snapshots; the cap applies to the
+current news JSON, not total Git history. The Cloudflare preview
 build watch path excludes exactly `data/hacker-news.json`, so data-only
 commits do not require rebuilding the portfolio.
 

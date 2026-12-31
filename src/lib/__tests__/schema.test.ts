@@ -107,7 +107,7 @@ describe('schema nodes', () => {
     expect(blogNode().dateModified).toBeUndefined();
   });
 
-  it('splits the name and declares the portrait at its real size', async () => {
+  it('preserves the display name and declares the portrait at its real size', async () => {
     const { width, height } = await sharp(
       join(process.cwd(), 'public', SITE_IMAGE_PATH),
     ).metadata();
@@ -115,13 +115,13 @@ describe('schema nodes', () => {
     expect(SITE_IMAGE_DIMENSIONS).toEqual({ width, height });
     expect(personNode()).toMatchObject({
       givenName: 'Arun',
-      familyName: 'Vithyasegar',
       image: { url: `${SITE_URL}${SITE_IMAGE_PATH}`, ...SITE_IMAGE_DIMENSIONS },
     });
   });
 
   it('disambiguates Arun’s public identity and Indian startup ecosystem context', () => {
     const person = personNode();
+    expect(person).not.toHaveProperty('familyName');
     expect(person.alternateName).toEqual(
       expect.arrayContaining(['Arun V', 'arunvithyasegar']),
     );

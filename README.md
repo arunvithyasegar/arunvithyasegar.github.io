@@ -19,7 +19,7 @@ The site is built as a static Next.js export, designed to be fast, indexable and
 
 ## Explore the website
 
-- [Home](https://arunvithyasegar.in/) — portfolio 2.0 introduction, featured work, research and writing.
+- [Home](https://arunvithyasegar.in/) — portfolio 2.0 introduction, featured work, research, writing and the optional pull-cord appearance panel.
 - [About](https://arunvithyasegar.in/about/) — professional background and experience across sectors.
 - [Work and projects](https://arunvithyasegar.in/projects/) — public notebooks, research methods and analytical outputs.
 - [Case studies](https://arunvithyasegar.in/case-studies/) — incubation operations, company discovery and programme evidence.

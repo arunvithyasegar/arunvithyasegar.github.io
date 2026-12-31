@@ -8,6 +8,11 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  applyLightMode,
+  clearLightMode,
+  readLightMode,
+} from '@/lib/light-modes';
+import {
   RESOLVED_THEME_COLOR_SELECTOR,
   type ResolvedTheme,
   THEME_ATTRIBUTE,
@@ -161,14 +166,30 @@ function serverMarkup() {
 describe('ThemeToggle', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    window.sessionStorage.clear();
   });
 
   afterEach(() => {
     vi.restoreAllMocks();
+    clearLightMode();
     document.documentElement.removeAttribute(THEME_ATTRIBUTE);
     document.documentElement.removeAttribute(THEME_CHOICE_ATTRIBUTE);
     document.head.replaceChildren();
     document.body.replaceChildren();
+  });
+
+  it('syncs the appearance panel with the header and returns to standard themes', () => {
+    openPage('light');
+    render(<ThemeToggle />);
+    act(() => applyLightMode('dusk'));
+    expect(reading().theme).toBe('dark');
+    expect(reading().choice).toBe('dark');
+    expect(readLightMode()).toBe('dusk');
+    expect(document.documentElement.dataset.lightMode).toBe('dusk');
+    fireEvent.click(toggle());
+    expect(reading().theme).toBe('light');
+    expect(readLightMode()).toBeNull();
+    expect(document.documentElement.dataset.lightMode).toBeUndefined();
   });
 
   // The server markup, the real stylesheet, the attribute the bootstrap stamps,

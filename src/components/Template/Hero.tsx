@@ -13,12 +13,12 @@ export default function Hero() {
         <p className="p-overline">Portfolio · {profile.currentCity}</p>
         <div className="p-hero-identity">
           <h1 id="home-headline">{profile.name}</h1>
-          <p className="p-hero-tagline">Better decisions. Stronger startups.</p>
+          <p className="p-hero-tagline">I connect strategy, data and execution.</p>
         </div>
         <p className="p-intro">
-          I build application trackers, evaluation workflows and dashboards for
-          startup incubators, drawing on my experience in agriculture and health
-          technology.
+          I am a business analyst and incubation professional. My work spans
+          startup evaluation, business research, process automation and analytics,
+          with experience in health technology and supply chains.
         </p>
         <div className="p-actions">
           <Link className="p-button p-primary" href="#selected-work">

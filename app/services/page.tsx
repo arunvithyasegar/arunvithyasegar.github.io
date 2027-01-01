@@ -33,12 +33,13 @@ export default function Page() {
           <div>
             <p className="eyebrow">Expertise &amp; approach</p>
             <h1 className="page-title">
-              How I review startups and track progress
+              How I approach startup strategy and growth
             </h1>
             <p className="expertise-lead">
-              A reviewer needs a pitch deck, a deadline and a clear record of
-              what the founder needs. I build the trackers and reports that
-              bring those details together.
+              My focus is helping founders assess market potential, identify target
+              customers, validate product-market fit and plan measurable
+              pilots. I use strategic and management consulting frameworks
+              alongside evidence from incubation and business analysis.
             </p>
             <div className="expertise-actions">
               <Link className="button button-primary" href="/projects/">

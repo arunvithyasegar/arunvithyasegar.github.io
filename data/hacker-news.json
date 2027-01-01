@@ -1,32 +1,335 @@
 {
-  "fetchedAt": "2027-01-01T09:45:15.055Z",
+  "fetchedAt": "2027-01-01T18:12:24.969Z",
   "feeds": {
     "topstories": [
-      51143884,
-      51137492,
-      51143406,
-      51136885,
-      51144190,
-      51139671
+      51148915,
+      51146184,
+      51147917,
+      51147592,
+      51148479,
+      51148557
     ],
     "showstories": [
-      51143447,
-      51144177,
-      51144107,
-      51129845,
-      51141609,
-      51144026
+      51135410,
+      51145206,
+      51149361,
+      51148950,
+      51148901,
+      51148835
     ],
     "askstories": [
+      51146328,
+      51145835,
       51139671,
       51139409,
-      51142125,
-      51140488,
-      51130763,
-      51143507
+      51149801,
+      51148198
     ]
   },
   "stories": [
+    {
+      "id": 51148915,
+      "title": "TRELLIS.3",
+      "score": 105,
+      "comments": 38,
+      "url": "https://microsoft.github.io/TRELLIS.3/",
+      "publishedAt": "2027-01-01T17:06:58.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51146184,
+      "title": "localhost has automatic subdomains",
+      "score": 584,
+      "comments": 127,
+      "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+      "publishedAt": "2027-01-01T12:46:10.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51147917,
+      "title": "What if the bottleneck is software demand, not supply?",
+      "score": 91,
+      "comments": 101,
+      "url": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
+      "publishedAt": "2027-01-01T15:43:02.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51147592,
+      "title": "Public Domain Day 2027 in Literature",
+      "score": 93,
+      "comments": 18,
+      "url": "https://standardebooks.org/blog/public-domain-day-2027",
+      "publishedAt": "2027-01-01T15:09:29.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148479,
+      "title": "Chongqing on Cyberpunk 35mm",
+      "score": 67,
+      "comments": 15,
+      "url": "https://shellzine.net/chongqing-on-cyberpunk-35mm/",
+      "publishedAt": "2027-01-01T16:32:13.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148557,
+      "title": "Newer Claude seems more willing to implement user tracking",
+      "score": 36,
+      "comments": 12,
+      "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "publishedAt": "2027-01-01T16:38:30.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148099,
+      "title": "Functor, Applicative, Monad",
+      "score": 52,
+      "comments": 18,
+      "url": "https://vitez.me/functor-applicative-monad",
+      "publishedAt": "2027-01-01T16:00:09.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51147543,
+      "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+      "score": 296,
+      "comments": 217,
+      "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/",
+      "publishedAt": "2027-01-01T15:04:49.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51137492,
+      "title": "The Last Shelf – A Project to Decentralize Anna's Archive",
+      "score": 942,
+      "comments": 208,
+      "url": "https://thelastshelf.org/",
+      "publishedAt": "2026-12-31T19:19:02.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51111830,
+      "title": "The Bell: A Muon Detecting Christmas Ornament",
+      "score": 16,
+      "comments": 0,
+      "url": "https://github.com/idlehandsdev/the-bell",
+      "publishedAt": "2026-12-29T23:25:45.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51143406,
+      "title": "Dow dumped record amount of likely cancer-causing toxin into Mississippi River",
+      "score": 500,
+      "comments": 165,
+      "url": "https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/",
+      "publishedAt": "2027-01-01T05:54:22.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51135410,
+      "title": "Show HN: Big Wide – A social network built on RSS",
+      "score": 20,
+      "comments": 5,
+      "url": "https://bigwide.net/",
+      "publishedAt": "2026-12-31T16:57:51.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51145206,
+      "title": "Show HN: Plan all 12 months on one screen like a wall calendar, no scrolling",
+      "score": 84,
+      "comments": 27,
+      "url": "https://github.com/ianchitdas/Cadence",
+      "publishedAt": "2027-01-01T10:46:35.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51149361,
+      "title": "Show HN: Build a live job index from company career websites",
+      "score": 2,
+      "comments": 0,
+      "url": "https://recuity.ai/",
+      "publishedAt": "2027-01-01T17:38:01.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148950,
+      "title": "Show HN: Wordle in a Font",
+      "score": 4,
+      "comments": 0,
+      "url": "https://github.com/willmeyers/wordle.ttf",
+      "publishedAt": "2027-01-01T17:09:32.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148901,
+      "title": "Show HN: Hybrid Microsoft 365 / Google Workspace and SaaS Cost Estimator (UK)",
+      "score": 2,
+      "comments": 0,
+      "url": "https://www.opshelp.com/services/software-cost-reduction/",
+      "publishedAt": "2027-01-01T17:05:51.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148835,
+      "title": "Show HN: Hydrogen – a C/C++ tool that repairs compile errors using your compiler",
+      "score": 4,
+      "comments": 4,
+      "url": "https://github.com/Undefinden/Hydrogen",
+      "publishedAt": "2027-01-01T17:00:29.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148773,
+      "title": "Show HN: mi1gba – run Monkey Island 1 on a gba",
+      "score": 3,
+      "comments": 0,
+      "url": "https://github.com/iamjackg/mi1gba",
+      "publishedAt": "2027-01-01T16:56:17.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148680,
+      "title": "Show HN: Conc.social – TFC conc jumping in the browser, in one shared world",
+      "score": 3,
+      "comments": 1,
+      "url": "https://conc.social/",
+      "publishedAt": "2027-01-01T16:48:23.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148628,
+      "title": "Show HN: Ultima 1 and 2 ported to .NET [but still requires the purchased games]",
+      "score": 3,
+      "comments": 0,
+      "url": "https://github.com/PureKrome/WorldDomination.Ultima",
+      "publishedAt": "2027-01-01T16:44:40.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148609,
+      "title": "Show HN: Minecraft PE 0.6.1 (2013) ported to WebAssembly with multiplayer",
+      "score": 4,
+      "comments": 0,
+      "url": "https://mcpe.continualmi.com/",
+      "publishedAt": "2027-01-01T16:43:11.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148539,
+      "title": "Show HN: Agent flows that make AI work more predictable",
+      "score": 2,
+      "comments": 0,
+      "url": "https://github.com/dockazor/agent-presets",
+      "publishedAt": "2027-01-01T16:36:53.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51096951,
+      "title": "Show HN: Uncraq – Put Humpty Dumpty back together with AI in the browser",
+      "score": 33,
+      "comments": 6,
+      "url": "https://omalled.com/projects/apps/uncraq/",
+      "publishedAt": "2026-12-29T00:28:19.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51146328,
+      "title": "Ask HN: What career will you switch to when AI replaces developers?",
+      "score": 75,
+      "comments": 136,
+      "publishedAt": "2027-01-01T13:04:49.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51145835,
+      "title": "Tell HN: You can't ever change your Anthropic email",
+      "score": 357,
+      "comments": 234,
+      "publishedAt": "2027-01-01T12:02:37.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51139671,
+      "title": "Tell HN: Opus 5.5 is aggressively checking licenses",
+      "score": 864,
+      "comments": 609,
+      "publishedAt": "2026-12-31T22:33:02.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51139409,
+      "title": "Ask HN: Good alternatives to Claude?",
+      "score": 512,
+      "comments": 321,
+      "publishedAt": "2026-12-31T22:05:00.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51149801,
+      "title": "Ask HN: Print Magazines Worth Supporting?",
+      "score": 2,
+      "comments": 1,
+      "publishedAt": "2027-01-01T18:06:48.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148198,
+      "title": "Ask HN: Would you buy your own slop?",
+      "score": 17,
+      "comments": 7,
+      "publishedAt": "2027-01-01T16:09:09.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51148351,
+      "title": "Tell HN: What you call \"AI writing\" we used to just call \"business writing\"",
+      "score": 5,
+      "comments": 1,
+      "publishedAt": "2027-01-01T16:21:30.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51142125,
+      "title": "Tell HN: Today I have some hope about programming",
+      "score": 151,
+      "comments": 76,
+      "publishedAt": "2027-01-01T02:45:08.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51130763,
+      "title": "Tell HN: Happy New Year",
+      "score": 747,
+      "comments": 260,
+      "publishedAt": "2026-12-31T10:11:24.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51147403,
+      "title": "Why do startups hate vowels?",
+      "score": 6,
+      "comments": 2,
+      "publishedAt": "2027-01-01T14:48:30.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51144935,
+      "title": "Ask HN: What hidden gems did you ship in 2026?",
+      "score": 14,
+      "comments": 27,
+      "publishedAt": "2027-01-01T10:08:26.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
+    {
+      "id": 51147014,
+      "title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "score": 7,
+      "comments": 7,
+      "publishedAt": "2027-01-01T14:12:19.000Z",
+      "lastSeen": "2027-01-01T18:12:24.969Z"
+    },
     {
       "id": 51143884,
       "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
@@ -34,24 +337,6 @@
       "comments": 58,
       "url": "https://github.com/openai/codex/issues/71902",
       "publishedAt": "2027-01-01T07:21:10.000Z",
-      "lastSeen": "2027-01-01T09:45:15.055Z"
-    },
-    {
-      "id": 51137492,
-      "title": "The Last Shelf – A Project to Decentralize Anna's Archive",
-      "score": 481,
-      "comments": 92,
-      "url": "https://thelastshelf.org/",
-      "publishedAt": "2026-12-31T19:19:02.000Z",
-      "lastSeen": "2027-01-01T09:45:15.055Z"
-    },
-    {
-      "id": 51143406,
-      "title": "Dow dumped record amount of likely cancer-causing toxin into Mississippi River",
-      "score": 146,
-      "comments": 32,
-      "url": "https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/",
-      "publishedAt": "2027-01-01T05:54:22.000Z",
       "lastSeen": "2027-01-01T09:45:15.055Z"
     },
     {
@@ -70,14 +355,6 @@
       "comments": 4,
       "url": "https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home",
       "publishedAt": "2027-01-01T08:13:18.000Z",
-      "lastSeen": "2027-01-01T09:45:15.055Z"
-    },
-    {
-      "id": 51139671,
-      "title": "Tell HN: Opus 5.5 is aggressively checking licenses",
-      "score": 592,
-      "comments": 419,
-      "publishedAt": "2026-12-31T22:33:02.000Z",
       "lastSeen": "2027-01-01T09:45:15.055Z"
     },
     {
@@ -242,35 +519,11 @@
       "lastSeen": "2027-01-01T09:45:15.055Z"
     },
     {
-      "id": 51139409,
-      "title": "Ask HN: Good alternatives to Claude?",
-      "score": 348,
-      "comments": 197,
-      "publishedAt": "2026-12-31T22:05:00.000Z",
-      "lastSeen": "2027-01-01T09:45:15.055Z"
-    },
-    {
-      "id": 51142125,
-      "title": "Tell HN: Today I have some hope about programming",
-      "score": 121,
-      "comments": 55,
-      "publishedAt": "2027-01-01T02:45:08.000Z",
-      "lastSeen": "2027-01-01T09:45:15.055Z"
-    },
-    {
       "id": 51140488,
       "title": "Ask HN: What explains Anthropic's recent string of unpopular decisions?",
       "score": 131,
       "comments": 128,
       "publishedAt": "2026-12-31T23:58:38.000Z",
-      "lastSeen": "2027-01-01T09:45:15.055Z"
-    },
-    {
-      "id": 51130763,
-      "title": "Tell HN: Happy New Year",
-      "score": 745,
-      "comments": 255,
-      "publishedAt": "2026-12-31T10:11:24.000Z",
       "lastSeen": "2027-01-01T09:45:15.055Z"
     },
     {

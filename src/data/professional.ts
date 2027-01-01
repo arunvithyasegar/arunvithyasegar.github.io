@@ -1,6 +1,6 @@
 // Owner-supplied professional profile. Publish role summaries, never internal records.
 export const professionalSummary =
-  'I’m a Senior Associate at Anna Incubator in Chennai. I build application dashboards, review pitch decks and research companies for startup programmes. My earlier work covered agricultural supply chains and investment trends.';
+  'I’m a Senior Associate at Anna Incubator in Chennai, supporting startup evaluation and programme execution. My focus includes product-market fit, go-to-market strategy, retention, initial pilots and competitive positioning. I bring experience in business analysis, market research and operational analytics to strategic and management consulting questions.';
 export const contributions = [
   {
     id: 'dashboard',
@@ -98,7 +98,7 @@ export const professionalSkills = [
   },
 ];
 export const careerInterests =
-  'I’m interested in business intelligence, market research, investment facilitation and startup programme roles.';
+  'I’m interested in venture development, strategic and management consulting, market research, investment facilitation and startup programme roles.';
 export const regionalInterest =
   'In Tamil Nadu, I’d like to help teams identify promising sectors and connect companies with the right programmes.';
 export const contactInvitation =

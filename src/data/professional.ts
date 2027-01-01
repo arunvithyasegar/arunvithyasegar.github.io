@@ -1,6 +1,6 @@
 // Owner-supplied professional profile. Publish role summaries, never internal records.
 export const professionalSummary =
-  'I’m a Senior Associate at Anna Incubator in Chennai, supporting startup evaluation and programme execution. My focus includes product-market fit, go-to-market strategy, retention, initial pilots and competitive positioning. I bring experience in business analysis, market research and operational analytics to strategic and management consulting questions.';
+  'I’m a Senior Associate at Anna Incubator in Chennai, supporting startup evaluation and programme execution. My focus includes market sizing, customer segmentation, product-market fit, go-to-market strategy, retention, initial pilots and competitive positioning. I bring experience in business analysis, market research and operational analytics to strategic and management consulting questions.';
 export const contributions = [
   {
     id: 'dashboard',
@@ -66,6 +66,29 @@ export const professionalWork = [
   },
 ];
 export const professionalSkills = [
+  {
+    title: 'Venture strategy',
+    items: [
+      'Market sizing (TAM, SAM, SOM)',
+      'Customer segmentation and targeting',
+      'Product-market fit',
+      'Go-to-market strategy',
+      'Initial pilot design',
+    ],
+  },
+  {
+    title: 'Growth and consulting frameworks',
+    items: [
+      'Blue Ocean Strategy',
+      'Pricing and offering design',
+      'Customer acquisition and retention',
+      'Growth strategy and unit economics',
+      'Market assessment and due diligence',
+      'Portfolio benchmarking',
+      'Corporate innovation and new-business acceleration',
+      'Strategic and management consulting',
+    ],
+  },
   {
     title: 'Core toolkit',
     items: ['Power BI', 'SQL', 'Python', 'Excel', 'Process mapping'],

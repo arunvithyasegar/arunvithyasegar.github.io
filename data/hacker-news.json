@@ -1,58 +1,307 @@
 {
-  "fetchedAt": "2027-01-01T18:12:24.969Z",
+  "fetchedAt": "2027-01-01T23:36:23.413Z",
   "feeds": {
     "topstories": [
       51148915,
-      51146184,
-      51147917,
-      51147592,
-      51148479,
-      51148557
+      51146566,
+      51147014,
+      51151577,
+      51152038,
+      51153027
     ],
     "showstories": [
+      51146566,
+      51148106,
       51135410,
-      51145206,
-      51149361,
-      51148950,
-      51148901,
-      51148835
+      51148930,
+      51141439,
+      51152027
     ],
     "askstories": [
-      51146328,
-      51145835,
-      51139671,
-      51139409,
+      51147014,
+      51150413,
+      51144935,
       51149801,
-      51148198
+      51146328,
+      51150910
     ]
   },
   "stories": [
     {
       "id": 51148915,
       "title": "TRELLIS.3",
-      "score": 105,
-      "comments": 38,
+      "score": 615,
+      "comments": 205,
       "url": "https://microsoft.github.io/TRELLIS.3/",
       "publishedAt": "2027-01-01T17:06:58.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
+      "lastSeen": "2027-01-01T23:36:23.413Z"
     },
     {
-      "id": 51146184,
-      "title": "localhost has automatic subdomains",
-      "score": 584,
-      "comments": 127,
-      "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
-      "publishedAt": "2027-01-01T12:46:10.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
+      "id": 51146566,
+      "title": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+      "score": 126,
+      "comments": 87,
+      "url": "https://ooopsie.dev/",
+      "publishedAt": "2027-01-01T13:29:19.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51147014,
+      "title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "score": 80,
+      "comments": 108,
+      "publishedAt": "2027-01-01T14:12:19.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51151577,
+      "title": "The 1931 Joy of Cooking’s ePub is ready for your phone or e-reader",
+      "score": 113,
+      "comments": 28,
+      "url": "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/",
+      "publishedAt": "2027-01-01T20:14:16.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51152038,
+      "title": "Detecting speech without AI in just 18 KiB of C",
+      "score": 88,
+      "comments": 20,
+      "url": "https://arxiv.org/abs/2612.49265",
+      "publishedAt": "2027-01-01T20:54:03.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51153027,
+      "title": "Is there anything left in the dream of cold fusion?",
+      "score": 33,
+      "comments": 23,
+      "url": "https://www.quantamagazine.org/is-there-anything-left-in-the-dream-of-cold-fusion-20261102/",
+      "publishedAt": "2027-01-01T22:25:11.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
     },
     {
       "id": 51147917,
       "title": "What if the bottleneck is software demand, not supply?",
-      "score": 91,
-      "comments": 101,
+      "score": 414,
+      "comments": 417,
       "url": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
       "publishedAt": "2027-01-01T15:43:02.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51146184,
+      "title": "localhost has automatic subdomains",
+      "score": 831,
+      "comments": 191,
+      "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+      "publishedAt": "2027-01-01T12:46:10.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51148809,
+      "title": "The Kernel is Optional: Running wi-fi drivers in userspace [video]",
+      "score": 28,
+      "comments": 0,
+      "url": "https://media.ccc.de/v/40c3-2663-the-kernel-is-optional-running-wi-fi-drivers-in-userspace",
+      "publishedAt": "2027-01-01T16:58:18.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51092557,
+      "title": "Vim flaw allows Linux, macOS command execution when opening files",
+      "score": 39,
+      "comments": 6,
+      "url": "https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh",
+      "publishedAt": "2026-12-28T19:09:21.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51150413,
+      "title": "Tell HN: Travis CI shutting down by July 2027",
+      "score": 278,
+      "comments": 78,
+      "publishedAt": "2027-01-01T18:48:35.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51148106,
+      "title": "Show HN: Big Dill – Pickleball in the browser",
+      "score": 21,
+      "comments": 7,
+      "url": "https://playbigdill.com/",
+      "publishedAt": "2027-01-01T16:00:33.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51135410,
+      "title": "Show HN: Big Wide – A social network built on RSS",
+      "score": 115,
+      "comments": 32,
+      "url": "https://bigwide.net/",
+      "publishedAt": "2026-12-31T16:57:51.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51148930,
+      "title": "Show HN: Yonder – Fast, real-time code sync over SSH for remote dev boxes",
+      "score": 11,
+      "comments": 3,
+      "url": "https://github.com/calebj0seph/yonder",
+      "publishedAt": "2027-01-01T17:07:50.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51141439,
+      "title": "Show HN: Creating lean proofs for more minor theories with public agents",
+      "score": 12,
+      "comments": 1,
+      "url": "https://github.com/rubberduckmaths/octonary-cubic",
+      "publishedAt": "2027-01-01T01:32:26.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51152027,
+      "title": "Show HN: Math Skill Trees",
+      "score": 19,
+      "comments": 2,
+      "url": "https://mathy.game/skill-trees",
+      "publishedAt": "2027-01-01T20:53:05.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51147606,
+      "title": "Show HN: I typeset 27,000 books to make a new literature archive",
+      "score": 12,
+      "comments": 15,
+      "url": "https://whimsy.fm/archive",
+      "publishedAt": "2027-01-01T15:11:35.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51148773,
+      "title": "Show HN: mi1gba – Run Monkey Island 1 on a GBA",
+      "score": 20,
+      "comments": 2,
+      "url": "https://github.com/iamjackg/mi1gba",
+      "publishedAt": "2027-01-01T16:56:17.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51151198,
+      "title": "Show HN: Explore New York City in Lego",
+      "score": 7,
+      "comments": 4,
+      "url": "https://brandonbarker.me/brick-nyc/",
+      "publishedAt": "2027-01-01T19:42:50.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51153300,
+      "title": "Show HN: LeetDeck – Coding problems served as cards",
+      "score": 2,
+      "comments": 0,
+      "url": "https://leetdeck.com/",
+      "publishedAt": "2027-01-01T22:47:14.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51145206,
+      "title": "Show HN: Plan all 12 months on one screen like a wall calendar, no scrolling",
+      "score": 107,
+      "comments": 30,
+      "url": "https://github.com/ianchitdas/Cadence",
+      "publishedAt": "2027-01-01T10:46:35.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51151994,
+      "title": "Show HN: Doomscrolling, but for essays",
+      "score": 5,
+      "comments": 0,
+      "url": "https://readforever.sdan.io/",
+      "publishedAt": "2027-01-01T20:50:01.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51144935,
+      "title": "Ask HN: What hidden gems did you ship in 2026?",
+      "score": 34,
+      "comments": 82,
+      "publishedAt": "2027-01-01T10:08:26.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51149801,
+      "title": "Ask HN: Print magazines worth supporting?",
+      "score": 57,
+      "comments": 83,
+      "publishedAt": "2027-01-01T18:06:48.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51146328,
+      "title": "Ask HN: What career will you switch to when AI replaces developers?",
+      "score": 361,
+      "comments": 772,
+      "publishedAt": "2027-01-01T13:04:49.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51150910,
+      "title": "Tell HN: Cloudflare took our platform offline over one customer's phishing",
+      "score": 90,
+      "comments": 61,
+      "publishedAt": "2027-01-01T19:22:16.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51153304,
+      "title": "Claude fraud modules use prompt injection to deter agents from doing writeups",
+      "score": 12,
+      "comments": 1,
+      "publishedAt": "2027-01-01T22:47:43.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51139671,
+      "title": "Tell HN: Opus 5.5 is aggressively checking licenses",
+      "score": 887,
+      "comments": 639,
+      "publishedAt": "2026-12-31T22:33:02.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51145835,
+      "title": "Tell HN: You can't ever change your Anthropic email",
+      "score": 411,
+      "comments": 267,
+      "publishedAt": "2027-01-01T12:02:37.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51153011,
+      "title": "Ask HN: Why don't we make 10x bigger software, if the workforce need is 1/10th?",
+      "score": 3,
+      "comments": 6,
+      "publishedAt": "2027-01-01T22:23:26.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51139409,
+      "title": "Ask HN: Good alternatives to Claude?",
+      "score": 533,
+      "comments": 345,
+      "publishedAt": "2026-12-31T22:05:00.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
+    },
+    {
+      "id": 51151143,
+      "title": "DietPi released a new version v10.10",
+      "score": 3,
+      "comments": 0,
+      "publishedAt": "2027-01-01T19:38:44.000Z",
+      "lastSeen": "2027-01-01T23:36:23.413Z"
     },
     {
       "id": 51147592,
@@ -127,24 +376,6 @@
       "lastSeen": "2027-01-01T18:12:24.969Z"
     },
     {
-      "id": 51135410,
-      "title": "Show HN: Big Wide – A social network built on RSS",
-      "score": 20,
-      "comments": 5,
-      "url": "https://bigwide.net/",
-      "publishedAt": "2026-12-31T16:57:51.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
-    },
-    {
-      "id": 51145206,
-      "title": "Show HN: Plan all 12 months on one screen like a wall calendar, no scrolling",
-      "score": 84,
-      "comments": 27,
-      "url": "https://github.com/ianchitdas/Cadence",
-      "publishedAt": "2027-01-01T10:46:35.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
-    },
-    {
       "id": 51149361,
       "title": "Show HN: Build a live job index from company career websites",
       "score": 2,
@@ -178,15 +409,6 @@
       "comments": 4,
       "url": "https://github.com/Undefinden/Hydrogen",
       "publishedAt": "2027-01-01T17:00:29.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
-    },
-    {
-      "id": 51148773,
-      "title": "Show HN: mi1gba – run Monkey Island 1 on a gba",
-      "score": 3,
-      "comments": 0,
-      "url": "https://github.com/iamjackg/mi1gba",
-      "publishedAt": "2027-01-01T16:56:17.000Z",
       "lastSeen": "2027-01-01T18:12:24.969Z"
     },
     {
@@ -235,46 +457,6 @@
       "lastSeen": "2027-01-01T18:12:24.969Z"
     },
     {
-      "id": 51146328,
-      "title": "Ask HN: What career will you switch to when AI replaces developers?",
-      "score": 75,
-      "comments": 136,
-      "publishedAt": "2027-01-01T13:04:49.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
-    },
-    {
-      "id": 51145835,
-      "title": "Tell HN: You can't ever change your Anthropic email",
-      "score": 357,
-      "comments": 234,
-      "publishedAt": "2027-01-01T12:02:37.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
-    },
-    {
-      "id": 51139671,
-      "title": "Tell HN: Opus 5.5 is aggressively checking licenses",
-      "score": 864,
-      "comments": 609,
-      "publishedAt": "2026-12-31T22:33:02.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
-    },
-    {
-      "id": 51139409,
-      "title": "Ask HN: Good alternatives to Claude?",
-      "score": 512,
-      "comments": 321,
-      "publishedAt": "2026-12-31T22:05:00.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
-    },
-    {
-      "id": 51149801,
-      "title": "Ask HN: Print Magazines Worth Supporting?",
-      "score": 2,
-      "comments": 1,
-      "publishedAt": "2027-01-01T18:06:48.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
-    },
-    {
       "id": 51148198,
       "title": "Ask HN: Would you buy your own slop?",
       "score": 17,
@@ -312,22 +494,6 @@
       "score": 6,
       "comments": 2,
       "publishedAt": "2027-01-01T14:48:30.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
-    },
-    {
-      "id": 51144935,
-      "title": "Ask HN: What hidden gems did you ship in 2026?",
-      "score": 14,
-      "comments": 27,
-      "publishedAt": "2027-01-01T10:08:26.000Z",
-      "lastSeen": "2027-01-01T18:12:24.969Z"
-    },
-    {
-      "id": 51147014,
-      "title": "Ask HN: What tools are you using to avoid AI lock in?",
-      "score": 7,
-      "comments": 7,
-      "publishedAt": "2027-01-01T14:12:19.000Z",
       "lastSeen": "2027-01-01T18:12:24.969Z"
     },
     {
@@ -661,15 +827,6 @@
       "comments": 1,
       "url": "https://bcmullins.github.io/research-from-1926/",
       "publishedAt": "2027-01-01T01:27:11.000Z",
-      "lastSeen": "2027-01-01T01:54:32.652Z"
-    },
-    {
-      "id": 51141439,
-      "title": "Show HN: Creating lean proofs for more minor theories with public agents",
-      "score": 2,
-      "comments": 0,
-      "url": "https://github.com/rubberduckmaths/octonary-cubic",
-      "publishedAt": "2027-01-01T01:32:26.000Z",
       "lastSeen": "2027-01-01T01:54:32.652Z"
     },
     {

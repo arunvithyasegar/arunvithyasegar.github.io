@@ -45,8 +45,8 @@ export default function HomePage() {
         <div>
           <h2 id="home-contact">Let’s talk</h2>
           <p>
-            I’m interested in roles in analytics, market research and startup
-            programmes in Tamil Nadu.
+            I’m interested in venture development, strategy and management
+            consulting, market research and startup programmes.
           </p>
           <div className="home-links">
             <Link href="/hire/">For employers →</Link>

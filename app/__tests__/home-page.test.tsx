@@ -40,6 +40,7 @@ describe('portfolio homepage', () => {
       name: 'Explore the portfolio',
     });
     for (const path of [
+      '#venture-strategy',
       '#selected-work',
       '#public-projects',
       '#latest-writing',
@@ -69,8 +70,12 @@ describe('portfolio homepage', () => {
     expect(intro).toHaveTextContent(/go-to-market \(GTM\)/i);
     expect(intro).toHaveTextContent(/customer retention/i);
     expect(intro).toHaveTextContent(/initial pilots/i);
-    expect(intro).toHaveTextContent(/Blue Ocean Strategy/i);
-    expect(intro).toHaveTextContent(/strategic and management consulting/i);
+    expect(intro).toHaveTextContent(/market sizing/i);
+    expect(intro).toHaveTextContent(/customer segmentation/i);
+    const strategy = screen.getByRole('region', { name: 'Venture strategy' });
+    expect(strategy).toHaveTextContent(/Blue Ocean Strategy/i);
+    expect(strategy).toHaveTextContent(/strategic and management consulting/i);
+    expect(strategy).toHaveTextContent(/portfolio benchmarking/i);
     expect(
       screen.getByRole('region', { name: 'Application pipeline' }),
     ).toHaveTextContent(/Sample data/);

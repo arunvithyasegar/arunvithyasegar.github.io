@@ -1,65 +1,59 @@
 import Link from 'next/link';
 import { RESUME_PDF_PATH } from '@/data/conversion';
 import profile from '@/data/profile.json';
-import ParticleField from './ParticleField';
+import { newsreaderItalic } from '../../../app/fonts';
+import PipelineDemo from '../Home/PipelineDemo';
+import { Icon } from '../Icons';
 
 export default function Hero() {
   return (
-    <section
-      id="intro"
-      className="p-hero p-hero--landscape"
-      aria-labelledby="home-headline"
-    >
-      {/* biome-ignore lint/performance/noImgElement: Static full-bleed WebP avoids an image runtime; the hero is the eager LCP candidate. */}
+    <section id="intro" className="home-intro" aria-labelledby="home-headline">
+      <div className="intro-columns">
+        <div>
+          <p className="intro-location">
+            <Icon>
+              <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.6" />
+            </Icon>
+            {profile.currentCity}
+          </p>
+          <h1 id="home-headline">
+            I build dashboards for{' '}
+            <em className={newsreaderItalic.className}>startup incubators.</em>
+          </h1>
+          <p className="intro-text">
+            I’m Arun, a Senior Associate at Anna Incubator. I help our team
+            track applications, evaluate startups and see which founders need a
+            follow-up.
+          </p>
+          <div className="home-actions">
+            <Link className="button" href="#selected-work">
+              View my work <span aria-hidden="true">↓</span>
+            </Link>
+            <Link
+              className="button button-secondary"
+              href={RESUME_PDF_PATH}
+              download
+              prefetch={false}
+            >
+              Download resume
+              <Icon>
+                <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+              </Icon>
+            </Link>
+          </div>
+        </div>
+        <PipelineDemo />
+      </div>
+      {/* biome-ignore lint/performance/noImgElement: Fixed-size, decorative panorama for the static export. */}
       <img
-        className="p-desert-image"
-        src="/images/hero/desert-dusk.webp"
-        width={1774}
-        height={887}
+        src="/images/hero/chennai.webp"
         alt=""
-        fetchPriority="high"
-        loading="eager"
+        width={2172}
+        height={724}
+        className="chennai"
         decoding="async"
       />
-      <ParticleField />
-      <div className="p-landscape-copy">
-        <p className="p-overline p-entrance">{profile.name} · Chennai, India</p>
-        <h1 id="home-headline" className="p-entrance p-delay-one">
-          Find clarity in startup data.
-        </h1>
-        <p className="p-intro p-entrance p-delay-two">
-          I turn startup pipeline and programme data into clearer decisions
-          through dashboards, evaluation workflows and impact reporting.
-        </p>
-        <div className="p-actions p-entrance p-delay-three">
-          <Link className="p-button p-primary" href="#selected-work">
-            Explore selected work
-          </Link>
-          <Link
-            className="p-button"
-            href={RESUME_PDF_PATH}
-            download
-            prefetch={false}
-          >
-            Download resume
-          </Link>
-        </div>
-        <p className="p-hero-note">
-          {profile.role}
-          <br />
-          {profile.employer}
-        </p>
-        <p className="p-hero-note">
-          <Link href="/hire/">
-            For employers: experience, evidence and contact
-          </Link>
-        </p>
-      </div>
-      <div className="p-landscape-disciplines" aria-label="Focus areas">
-        <span>Incubation operations</span>
-        <span>Startup analytics</span>
-        <span>Digital process design</span>
-      </div>
     </section>
   );
 }

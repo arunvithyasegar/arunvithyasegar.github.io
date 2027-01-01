@@ -9,7 +9,7 @@ const routes: Route[] = [
   { index: true, label: AUTHOR_NAME, path: '/' },
   { label: 'Work', path: '/projects' },
   { label: 'About', path: '/about' },
-  { label: 'Expertise', path: '/services' },
+  { label: 'Expertise', path: '/services', primary: false },
   { label: 'Writing', path: '/writing' },
   { label: 'Resume', path: '/resume' },
   { label: 'Contact', path: '/contact' },

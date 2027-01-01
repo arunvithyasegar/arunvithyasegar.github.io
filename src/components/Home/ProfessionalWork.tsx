@@ -1,30 +1,33 @@
-import { professionalWork } from '@/data/professional';
+import Link from 'next/link';
+import { venturePeriod, ventureWork } from '@/data/ventureWork';
+
 export default function ProfessionalWork() {
   return (
     <section
       id="selected-work"
-      className="p-section"
+      className="work-section"
       aria-labelledby="professional-work"
     >
-      <div className="p-section-head">
-        <div>
-          <p className="p-section-num">Work / Professional experience</p>
-          <h2 id="professional-work">Selected work</h2>
-        </div>
-        <p>
-          Non-confidential role summaries. Internal applications, founder
-          records and committee materials are not published here.
-        </p>
-      </div>
-      <div className="p-help">
-        {professionalWork.map((item) => (
-          <article key={item.title}>
-            <p className="eyebrow">{item.status}</p>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-          </article>
+      <header className="section-header">
+        <h2 id="professional-work" className="section-heading">
+          My role at Anna Incubator
+        </h2>
+        <p className="section-header-meta">{venturePeriod}</p>
+      </header>
+      <ul className="work-stories">
+        {ventureWork.map((item) => (
+          <li key={item.id}>
+            <Link href={`/projects/#${item.id}`}>
+              <span className="work-caption">{item.status}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+              </div>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

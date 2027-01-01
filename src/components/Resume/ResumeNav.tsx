@@ -4,6 +4,7 @@ import useActiveSection from '@/hooks/useActiveSection';
 
 const sections = [
   { name: 'Experience', id: 'experience' },
+  { name: 'Projects', id: 'projects' },
   { name: 'Education', id: 'education' },
   { name: 'Skills', id: 'skills' },
   { name: 'Certifications', id: 'certifications' },

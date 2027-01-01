@@ -175,7 +175,12 @@ function buildWork(): ResumeWork[] {
     url: position.url,
     startDate: position.startDate,
     ...(position.endDate ? { endDate: position.endDate } : {}),
-    ...(position.summary ? { summary: toPlainText(position.summary) } : {}),
+    // A missing end date often means "present" to a reader of JSON Resume.
+    ...(position.currentStatusUnknown
+      ? { summary: 'Only the start date of this contract is documented.' }
+      : position.summary
+        ? { summary: toPlainText(position.summary) }
+        : {}),
     ...(position.highlights
       ? { highlights: position.highlights.map(toPlainText) }
       : {}),

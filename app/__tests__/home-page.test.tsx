@@ -1,18 +1,23 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import profile from '@/data/profile.json';
 import HomePage from '../page';
+
+vi.mock('next/font/local', () => ({
+  default: () => ({ variable: 'font-mock', className: 'font-mock' }),
+}));
 
 describe('portfolio homepage', () => {
   it('offers work, resume and contact actions for employers', () => {
     const { container } = render(<HomePage />);
-    expect(
-      screen.getByRole('link', { name: 'Explore selected work' }),
-    ).toHaveAttribute('href', '#selected-work');
+    expect(screen.getByRole('link', { name: 'View my work' })).toHaveAttribute(
+      'href',
+      '#selected-work',
+    );
     expect(
       screen.getByRole('link', { name: /Download resume/i }),
     ).toHaveAttribute('download');
-    expect(screen.getByRole('link', { name: 'Email Me' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: profile.email })).toHaveAttribute(
       'href',
       `mailto:${profile.email}`,
     );

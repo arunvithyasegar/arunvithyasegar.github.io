@@ -10,9 +10,9 @@ const pages = new Map([
   ['/services/', 'id="capabilities"'],
   ['/case-studies/', 'Public project examples'],
   ['/hire/', 'Download resume (PDF)'],
-  ['/projects/', 'Monthly dataset'],
+  ['/projects/', 'id="selected-work"'],
   ['/writing/', 'Writing'],
-  ['/contact/', 'programme operations or enterprise development'],
+  ['/contact/', 'id="contact-title"'],
 ]);
 const downloads = [
   'arun-vithyasegar-resume.pdf',

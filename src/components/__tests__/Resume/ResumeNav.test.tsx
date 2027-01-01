@@ -22,7 +22,7 @@ describe('ResumeNav', () => {
     );
 
     expect(hrefs.join(' ')).toBe(
-      '#experience #education #skills #certifications',
+      '#experience #projects #education #skills #certifications',
     );
   });
 

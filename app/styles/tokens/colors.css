@@ -5,12 +5,9 @@
    ======================================== */
 
 @theme {
-  /* Permanent photographic hero palette, readable in either page theme. */
-  --color-landscape-ink: #111210;
-  --color-landscape-text: #f7f4ed;
-  --color-landscape-muted: #d1c5b7;
-  --color-landscape-accent: #ffb277;
-  --color-landscape-on-accent: #26180d;
+  /* The three application states use colour, labels and counts. */
+  --color-series-open: var(--color-accent);
+  --color-series-late: #b74532;
 
   /* ===================
      CORE PALETTE

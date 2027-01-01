@@ -1,49 +1,45 @@
+import Link from 'next/link';
 import ContactIcons from '@/components/Contact/ContactIcons';
+import CopyEmail from '@/components/Contact/CopyEmail';
 import PageWrapper from '@/components/Template/PageWrapper';
-import contact from '@/data/contact';
 import { contactInvitation } from '@/data/professional';
 import profile from '@/data/profile.json';
 import { createPageMetadata } from '@/lib/metadata';
+
 export const metadata = createPageMetadata({
   title: 'Contact',
   description:
-    'Connect with Arun V. about opportunities in analytics, research, programme operations and enterprise development.',
+    'Email Arun Vithyasegar in Chennai about analytics roles, company research or startup programmes.',
   path: '/contact/',
 });
+
 export default function Page() {
-  const linkedin = contact.find((item) => item.id === 'linkedin');
   return (
     <PageWrapper>
-      <section className="contact-page consulting-contact portfolio-contact">
-        <h1 className="page-title">Let’s connect</h1>
-        <p className="page-prose contact-lede">{contactInvitation}</p>
-        <div className="p-actions">
-          <a
-            className="button"
-            href={`mailto:${profile.email}?subject=${encodeURIComponent('Portfolio conversation')}`}
-          >
-            Email Me
-          </a>
-          {linkedin && (
-            <a
-              className="button button-secondary"
-              href={linkedin.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Connect on LinkedIn
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
-        </div>
-        <p className="contact-address">
+      <section
+        className="work-story contact-page"
+        aria-labelledby="contact-title"
+      >
+        <header className="work-intro">
+          <p className="work-caption">{profile.currentCity}</p>
+          <h1 className="page-title" id="contact-title">
+            Let’s talk
+          </h1>
+          <p className="page-prose">{contactInvitation}</p>
+        </header>
+        <div className="contact-address">
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        </p>
+          <CopyEmail />
+        </div>
         <p className="page-prose">
-          A useful first message includes the organisation or project, the
-          question you’re working on, and any relevant timing. Please keep
-          confidential founder or company records out of an initial enquiry.
+          A short note about your team, the question you’re working on and your
+          timing is enough. Please leave private founder details out of the
+          first email.
         </p>
+        <div className="work-links">
+          <Link href="/hire/">For employers →</Link>
+          <Link href="/resume/">View resume →</Link>
+        </div>
         <h2 className="contact-profile-heading">Elsewhere on the web</h2>
         <ContactIcons includeEmail={false} labelled />
       </section>

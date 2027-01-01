@@ -1,42 +1,33 @@
 import Link from 'next/link';
 import { featuredCaseStudies } from '@/data/caseStudies';
+
 export default function FeaturedStories() {
   return (
     <section
       id="selected-work"
-      className="p-section"
+      className="home-section"
       aria-labelledby="professional-work"
     >
-      <div className="p-section-head">
-        <div>
-          <p className="p-section-num">Professional work</p>
-          <h2 id="professional-work">Three questions I’ve worked through</h2>
-        </div>
-        <p>Owner-confirmed work summaries. Internal records stay private.</p>
+      <div className="home-heading">
+        <h2 id="professional-work">Selected work</h2>
+        <Link href="/projects/">
+          All work <span aria-hidden="true">→</span>
+        </Link>
       </div>
-      <div className="p-story-grid">
-        {featuredCaseStudies.map((study) => (
-          <article className="p-story" key={study.slug}>
-            <p className="p-tag">{study.label}</p>
-            <h3>
-              <Link href={`/case-studies/${study.slug}/`}>{study.title}</Link>
-            </h3>
+      <div className="home-stories">
+        {featuredCaseStudies.map((study, index) => (
+          <Link key={study.slug} href={`/case-studies/${study.slug}/`}>
+            <div className="story-label">
+              <span aria-hidden="true">0{index + 1}</span> {study.label}
+              <span className="diagonal-arrow" aria-hidden="true">
+                →
+              </span>
+            </div>
+            <h3>{study.title}</h3>
             <p>{study.summary}</p>
-            <p className="p-story-scope">{study.scope}</p>
-            <p className="p-story-status">{study.status}</p>
-            <Link
-              className="p-story-link"
-              href={`/case-studies/${study.slug}/`}
-            >
-              Read the work summary
-            </Link>
-          </article>
+          </Link>
         ))}
       </div>
-      <p className="p-help-more">
-        <Link href="/case-studies/">Explore all case studies</Link> ·{' '}
-        <Link href="/hire/">For employers</Link>
-      </p>
     </section>
   );
 }

@@ -36,8 +36,8 @@ export default function Page() {
               How I approach startup strategy and growth
             </h1>
             <p className="expertise-lead">
-              My focus is helping founders assess market potential, identify target
-              customers, validate product-market fit and plan measurable
+              My focus is helping founders assess market potential, identify
+              target customers, validate product-market fit and plan measurable
               pilots. I use strategic and management consulting frameworks
               alongside evidence from incubation and business analysis.
             </p>

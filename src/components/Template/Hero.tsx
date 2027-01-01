@@ -19,8 +19,8 @@ export default function Hero() {
             {profile.currentCity}
           </p>
           <h1 id="home-headline">
-            I help founders{' '}
-            <em className={newsreaderItalic.className}>find their market.</em>
+            I turn market insight into{' '}
+            <em className={newsreaderItalic.className}>growth strategy.</em>
           </h1>
           <p className="intro-text">
             I’m {profile.name}, a Senior Associate at Anna Incubator. I focus on

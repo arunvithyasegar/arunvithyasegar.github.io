@@ -59,7 +59,7 @@ describe('portfolio homepage', () => {
     }
     expect(
       screen.getByRole('heading', {
-        name: /I help founders find their market/i,
+        name: /I turn market insight into growth strategy/i,
         level: 1,
       }),
     ).toBeInTheDocument();

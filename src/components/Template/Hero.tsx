@@ -19,13 +19,14 @@ export default function Hero() {
             {profile.currentCity}
           </p>
           <h1 id="home-headline">
-            I build dashboards for{' '}
-            <em className={newsreaderItalic.className}>startup incubators.</em>
+            I help founders{' '}
+            <em className={newsreaderItalic.className}>find their market.</em>
           </h1>
           <p className="intro-text">
-            I’m {profile.name}, a Senior Associate at Anna Incubator. I track
-            applications, review pitch decks and flag which founders need a
-            follow-up.
+            I’m {profile.name}, a Senior Associate at Anna Incubator. My focus
+            is product-market fit, go-to-market (GTM), customer retention and
+            initial pilots, informed by Blue Ocean Strategy and strategic and
+            management consulting frameworks.
           </p>
           <div className="home-actions">
             <Link className="button" href="#selected-work">

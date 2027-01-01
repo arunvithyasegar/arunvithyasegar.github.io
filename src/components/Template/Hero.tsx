@@ -23,10 +23,9 @@ export default function Hero() {
             <em className={newsreaderItalic.className}>find their market.</em>
           </h1>
           <p className="intro-text">
-            I’m {profile.name}, a Senior Associate at Anna Incubator. My focus
-            is product-market fit, go-to-market (GTM), customer retention and
-            initial pilots, informed by Blue Ocean Strategy and strategic and
-            management consulting frameworks.
+            I’m {profile.name}, a Senior Associate at Anna Incubator. I focus on
+            market sizing, customer segmentation, product-market fit,
+            go-to-market (GTM), customer retention and initial pilots.
           </p>
           <div className="home-actions">
             <Link className="button" href="#selected-work">

@@ -4,6 +4,7 @@ interface ThemePortraitProps {
   width: number;
   height: number;
   priority?: boolean;
+  alt?: string;
 }
 
 /**
@@ -17,13 +18,14 @@ export default function ThemePortrait({
   width,
   height,
   priority = false,
+  alt = AUTHOR_NAME,
 }: ThemePortraitProps) {
   return (
     <span className="theme-portrait">
       {/* biome-ignore lint/performance/noImgElement: Using native img to avoid next/image runtime overhead for static export */}
       <img
-        src={SITE_IMAGE_PATH}
-        alt={AUTHOR_NAME}
+        src={width <= 48 ? '/images/arun-avatar.webp' : SITE_IMAGE_PATH}
+        alt={alt}
         width={width}
         height={height}
         loading={priority ? 'eager' : 'lazy'}

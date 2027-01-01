@@ -20,27 +20,26 @@ export default function Skills({ skills, categories }: SkillsProps) {
     (group) => group.skills.length > 0,
   );
 
-  // The fainter tone is only worth explaining where something is set in it.
-  const hasFamiliar = skills.some(
-    (skill) => knowledgeTier(skill.competency) === 'familiar',
-  );
+  const tiers = new Set(skills.map((skill) => knowledgeTier(skill.competency)));
 
   return (
     <div className="skills">
       <div className="section-header">
         <h2 className="section-heading">Skills</h2>
       </div>
-      <p className="resume-note skill-tier-legend">
-        Strongest first.
-        {hasFamiliar ? (
-          // Says what a tone means, which is no use to anyone who cannot see
-          // it; each tag already carries its tier as text for a screen reader.
-          <span className="skill-tier-legend-tone" aria-hidden="true">
-            {' '}
-            Fainter tags mark familiarity, not working knowledge.
-          </span>
-        ) : null}
-      </p>
+      {tiers.size > 1 && (
+        <p className="resume-note skill-tier-legend">
+          Strongest first.
+          {tiers.has('familiar') ? (
+            // Says what a tone means, which is no use to anyone who cannot see
+            // it; each tag already carries its tier as text for a screen reader.
+            <span className="skill-tier-legend-tone" aria-hidden="true">
+              {' '}
+              Fainter tags mark familiarity.
+            </span>
+          ) : null}
+        </p>
+      )}
       <div className="skill-groups">
         {groups.map((group) => (
           <div key={group.name} className="skill-group">

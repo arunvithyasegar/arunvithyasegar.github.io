@@ -50,8 +50,7 @@ export default function Footer() {
               {smartQuotes(AUTHOR_NAME)}
             </Link>
             <p className="footer-description">
-              Connecting startup ecosystems, evidence and ideas to make the next
-              decision clearer.
+              Startup analytics and incubation operations in Chennai, India.
             </p>
             {current ? (
               <p className="footer-role">{`${current.position} at ${current.name}`}</p>
@@ -88,7 +87,7 @@ export default function Footer() {
           </nav>
         </div>
         <div className="footer-bottom">
-          <p>Personal portfolio · Open to thoughtful conversations.</p>
+          <p>Chennai, Tamil Nadu · India</p>
           <p>
             &copy; {new Date().getFullYear()} {smartQuotes(AUTHOR_NAME)} ·{' '}
             <a

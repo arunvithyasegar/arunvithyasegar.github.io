@@ -1,24 +1,28 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import CaseStudy from '@/components/Projects/CaseStudy';
 import ResearchProjects from '@/components/Projects/ResearchProjects';
-import { caseStudies } from '@/data/caseStudies';
+import { caseStudies, featuredCaseStudies } from '@/data/caseStudies';
 import profile from '@/data/profile.json';
 import { FOUNDER_RESOURCES_PATH } from '@/data/routes';
 import HomePage from '../page';
 import FounderResourcesPage from '../startup-ecosystem/founder-resources/page';
 
+vi.mock('next/font/local', () => ({
+  default: () => ({ variable: 'font-mock', className: 'font-mock' }),
+}));
+
 describe('portfolio homepage', () => {
   it('offers work, resume and contact actions for employers', () => {
     const { container } = render(<HomePage />);
-    expect(screen.getByRole('link', { name: 'See my work' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'View my work' })).toHaveAttribute(
       'href',
       '#selected-work',
     );
     expect(
       screen.getByRole('link', { name: /Download resume/i }),
     ).toHaveAttribute('download');
-    expect(screen.getByRole('link', { name: 'Email Me' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: profile.email })).toHaveAttribute(
       'href',
       `mailto:${profile.email}`,
     );
@@ -54,17 +58,15 @@ describe('portfolio homepage', () => {
     }
     expect(
       screen.getByRole('heading', {
-        name: profile.name,
+        name: /I build dashboards for startup incubators/i,
         level: 1,
       }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(container.querySelector('#intro')).toHaveTextContent(profile.name);
     expect(
-      screen.getByText('I connect strategy, data and execution.'),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/I am a business analyst and incubation professional/),
-    ).toBeInTheDocument();
+      screen.getByRole('region', { name: 'Application pipeline' }),
+    ).toHaveTextContent(/Sample data/);
   });
   it('provides the founder library directly from the hero and footer', () => {
     const { container } = render(<HomePage />);
@@ -86,11 +88,13 @@ describe('portfolio homepage', () => {
   });
   it('features three different work decisions instead of status badges', () => {
     render(<HomePage />);
-    expect(
-      screen.getByText('Owner and deadline visibility'),
-    ).toBeInTheDocument();
-    expect(screen.getByText('Supply-chain KPI reporting')).toBeInTheDocument();
-    expect(screen.getByText('Confirmed vs. potential')).toBeInTheDocument();
+    expect(featuredCaseStudies).toHaveLength(3);
+    for (const study of featuredCaseStudies) {
+      expect(
+        screen.getByRole('heading', { name: study.title }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(study.summary)).toBeInTheDocument();
+    }
     expect(screen.queryByText('Workflow overview')).not.toBeInTheDocument();
   });
   it('keeps the full research dashboards available on the work index', () => {
@@ -144,14 +148,9 @@ describe('decision-first evidence and founder tools', () => {
   });
   it('labels the application example fictional and distinguishes deadline calculations from outcomes', () => {
     render(<CaseStudy study={caseStudies[0]} />);
-    expect(
-      screen.getByText(/Fictional records, not actual applications/),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Received 25 Nov · due 25 Dec/),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/not a measurement of processing speed/),
-    ).toBeInTheDocument();
+    const demo = screen.getByRole('region', { name: 'Application pipeline' });
+    expect(demo).toHaveTextContent(/Sample data/);
+    expect(demo).toHaveTextContent(/30-day review window/);
+    expect(screen.getByText(caseStudies[0].result)).toBeInTheDocument();
   });
 });

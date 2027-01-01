@@ -3,11 +3,7 @@ import ProfessionalWork from '@/components/Home/ProfessionalWork';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import { founderNoteCount } from '@/data/founder-resources';
-import {
-  aboutParagraphs,
-  careerInterests,
-  regionalInterest,
-} from '@/data/professional';
+import { careerInterests, regionalInterest } from '@/data/professional';
 import profile from '@/data/profile.json';
 import { createPageMetadata } from '@/lib/metadata';
 import { sectionPageNodes, webPageNode } from '@/lib/schema';
@@ -40,8 +36,8 @@ export default function Page() {
             Tamil Nadu startup resources for founders
           </h1>
           <p className="page-subtitle">
-            Build your next startup decision: validate an idea, find incubation
-            support, test a product and build evidence for growth.
+            Check your application, compare incubators and plan a pilot with a
+            potential customer.
           </p>
           <div className="expertise-actions">
             <Link
@@ -120,7 +116,10 @@ export default function Page() {
           Curated by {profile.name} ({profile.displayName}) · {profile.role} at{' '}
           {profile.employer}, Chennai, India.
         </p>
-        <p>{aboutParagraphs[1]}</p>
+        <p>
+          I help review pitch decks, track application deadlines and check the
+          results founders report after a programme.
+        </p>
         <p>
           This is a personal professional portfolio. For incubation applications
           and official announcements, visit{' '}

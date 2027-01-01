@@ -2,66 +2,65 @@ import Link from 'next/link';
 import { RESUME_PDF_PATH } from '@/data/conversion';
 import profile from '@/data/profile.json';
 import { FOUNDER_RESOURCES_PATH } from '@/data/routes';
-import HeroAtmosphere from './HeroAtmosphere';
-import LightModeControl from './LightModeControl';
-import ThemePortrait from './ThemePortrait';
+import { newsreaderItalic } from '../../../app/fonts';
+import PipelineDemo from '../Home/PipelineDemo';
+import { Icon } from '../Icons';
 
 export default function Hero() {
   return (
-    <section id="intro" className="p-hero" aria-labelledby="home-headline">
-      <div className="p-hero-copy">
-        <p className="p-overline">Portfolio · {profile.currentCity}</p>
-        <div className="p-hero-identity">
-          <h1 id="home-headline">{profile.name}</h1>
-          <p className="p-hero-tagline">
-            I connect strategy, data and execution.
+    <section id="intro" className="home-intro" aria-labelledby="home-headline">
+      <div className="intro-columns">
+        <div>
+          <p className="intro-location">
+            <Icon>
+              <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.6" />
+            </Icon>
+            {profile.currentCity}
           </p>
-        </div>
-        <p className="p-intro">
-          I am a business analyst and incubation professional. My work spans
-          startup evaluation, business research, process automation and
-          analytics, with experience in health technology and supply chains.
-        </p>
-        <div className="p-actions">
-          <Link className="p-button p-primary" href="#selected-work">
-            See my work
-          </Link>
-          <Link className="p-button" href={FOUNDER_RESOURCES_PATH}>
-            Get founder tools
-          </Link>
-        </div>
-        <div className="p-founder-entry">
-          <Link
-            className="p-founder-link"
-            href={RESUME_PDF_PATH}
-            download
-            prefetch={false}
-          >
-            Download resume
-          </Link>
-          <Link className="p-founder-link" href="/contact/">
-            Contact me
-          </Link>
-          <p>
-            Score an application, compare incubators or plan a buyer-backed
-            pilot.
+          <h1 id="home-headline">
+            I build dashboards for{' '}
+            <em className={newsreaderItalic.className}>startup incubators.</em>
+          </h1>
+          <p className="intro-text">
+            I’m {profile.name}, a Senior Associate at Anna Incubator. I track
+            applications, review pitch decks and flag which founders need a
+            follow-up.
           </p>
+          <div className="home-actions">
+            <Link className="button" href="#selected-work">
+              View my work <span aria-hidden="true">↓</span>
+            </Link>
+            <Link
+              className="button button-secondary"
+              href={RESUME_PDF_PATH}
+              download
+              prefetch={false}
+            >
+              Download resume
+              <Icon>
+                <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+              </Icon>
+            </Link>
+          </div>
+          <div className="founder-entry">
+            Applying to an incubator?{' '}
+            <Link href={FOUNDER_RESOURCES_PATH}>
+              Get founder tools <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
+        <PipelineDemo />
       </div>
-      <aside className="p-profile-card" aria-label="Current role">
-        <HeroAtmosphere>
-          <ThemePortrait width={1024} height={1024} priority />
-        </HeroAtmosphere>
-        <div className="p-profile-copy">
-          <p className="p-overline">Currently</p>
-          <p className="p-profile-role">{profile.role}</p>
-          <p>{profile.employer}</p>
-          <Link href="/hire/">
-            Recruiter brief <span aria-hidden="true">→</span>
-          </Link>
-          <LightModeControl />
-        </div>
-      </aside>
+      {/* biome-ignore lint/performance/noImgElement: Fixed-size, decorative panorama for the static export. */}
+      <img
+        src="/images/hero/chennai.webp"
+        alt=""
+        width={2172}
+        height={724}
+        className="chennai"
+        decoding="async"
+      />
     </section>
   );
 }

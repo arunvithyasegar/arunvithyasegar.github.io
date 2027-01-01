@@ -38,16 +38,12 @@ export default function Job({ data, tier = 'primary', now }: JobProps) {
             placed against the line it marks, in both layouts and at every
             tier, instead of at an offset measured from the entry. */}
         <span className="job-marker" aria-hidden="true" />
+        {data.currentStatusUnknown && 'Started '}
         <DateSpan
           date={startDate}
           endDate={endDate}
           ongoing={!data.currentStatusUnknown}
         />
-        {data.currentStatusUnknown && (
-          <span className="daterange-duration">
-            Contract engagement · end date not recorded
-          </span>
-        )}
         {!data.currentStatusUnknown && (
           <span className="daterange-duration">
             <span aria-hidden="true">{duration}</span>

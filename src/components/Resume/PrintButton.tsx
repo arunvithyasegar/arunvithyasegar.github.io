@@ -8,7 +8,7 @@ export default function PrintButton() {
       className="button button-secondary button-compact resume-print-button"
       onClick={() => window.print()}
     >
-      Print / PDF
+      Print
     </button>
   );
 }

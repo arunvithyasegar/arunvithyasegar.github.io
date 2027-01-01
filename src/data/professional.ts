@@ -1,79 +1,68 @@
 // Owner-supplied professional profile. Publish role summaries, never internal records.
 export const professionalSummary =
-  'I work across incubation operations and startup analytics, combining structured pipeline management, evaluation support, impact reporting and digital process design.';
-export const aboutParagraphs = [
-  'I am an incubation operations and startup analytics professional with a background in business analysis, agriculture, supply chains and health technology.',
-  'At Anna Incubator, my work spans enquiry and application trackers, monthly dashboards, startup screening, committee coordination, ETM impact reporting and NIRF data collection. I have also developed an MCA company-discovery workflow and designed a phased roadmap for incubation data management. My earlier analyst roles involved dashboards, requirements documentation and data validation.',
-  'With a B.Sc. (Hons.) Agriculture from Tamil Nadu Agricultural University and hands-on experience in Power BI, SQL, Python and Excel, I bring both sector understanding and analytical skills to my work.',
-];
+  'I’m a Senior Associate at Anna Incubator in Chennai. I build application dashboards, review pitch decks and research companies for startup programmes. My earlier work covered agricultural supply chains and investment trends.';
 export const contributions = [
   {
     id: 'dashboard',
     title: 'Business intelligence',
     description:
-      'Build dashboards and reports that turn operational data into useful insights.',
+      'Build dashboards that show which applications need attention and who owns the next step.',
   },
   {
     id: 'research',
     title: 'Sector and market research',
     description:
-      'Research companies, map business ecosystems and identify opportunities for further evaluation.',
+      'Group companies by sector, check programme fit and flag gaps in contact information.',
   },
   {
     id: 'programme',
     title: 'Startup evaluation and programme operations',
     description:
-      'Support application screening, founder engagement, evaluation documentation and programme coordination.',
+      'Review pitch decks, summarise founder needs and organise committee reviews.',
   },
   {
     id: 'monitoring',
     title: 'Project monitoring',
     description:
-      'Structure pipelines, track milestones and follow-ups, and prepare management reports.',
+      'Track deadlines and follow-ups, then report which milestones the team has confirmed.',
   },
   {
     id: 'analysis',
     title: 'Business analysis',
     description:
-      'Translate operational needs into requirements, workflows and acceptance criteria.',
+      'Map how a team works today and agree on the checks a new system should pass.',
   },
 ];
 export const professionalWork = [
   {
-    title: 'Startup pipeline and operational dashboards',
-    status: 'Developed · ongoing operations',
+    title: 'Application tracking and dashboards',
     description:
-      'Improved Excel enquiry and application trackers, monthly dashboards and deadline calculations for 30-day SLA monitoring, with evaluation notes, deck references, owners and follow-ups.',
+      'I updated Excel trackers to show owners, next steps and 30-day review deadlines. I also built monthly dashboards for the team.',
   },
   {
-    title: 'Startup evaluation and committee coordination',
-    status: 'Supported · October–November 2026',
+    title: 'Startup evaluation and committee reviews',
     description:
-      'Prepared venture summaries and assessment notes; supported the 11th Incubation Committee Meeting through pipeline consolidation, scheduling, SharePoint deck organisation and review documentation.',
+      'I summarised ventures, organised pitch decks and scheduled presentations for the 11th Incubation Committee meeting.',
   },
   {
-    title: 'ETM impact and NIRF reporting',
-    status: 'Report prepared · data collection structured',
+    title: 'Impact and university reporting',
     description:
-      'Prepared the ETM 2026 impact report using startup feedback and industry interactions, distinguishing potential opportunities from confirmed outcomes. Structured NIRF information collection, supporting documents and conditional FDI questions.',
+      'I checked which opportunities founders could confirm after ETM 2026 and designed questions for university ranking submissions.',
   },
   {
-    title: 'MCA company discovery and lead preparation',
-    status: 'Workflow developed · enrichment in development',
+    title: 'Company research for outreach',
     description:
-      'Developed a Python/Colab company-discovery workflow with company segmentation, lead prioritisation and CRM-ready fields across 309 sector folders. Prepared sector-level email drafts; campaign delivery and complete contact coverage are not claimed.',
+      'I grouped company records by sector in Python and drafted outreach emails. Some contacts still need verification.',
   },
   {
-    title: 'Incubation data architecture',
-    status: 'Roadmap designed · not deployed',
+    title: 'Planning a database for founder records',
     description:
-      'Designed persistent founder and venture IDs, entity relationships, validation, SLA tracking, audit trails and role-based access requirements, with phased migration and acceptance criteria. The database and portal remain a design roadmap.',
+      'I drew up a migration plan for connecting founder and startup records, checking entries and managing access.',
   },
   {
-    title: 'Founder support and operational continuity',
-    status: 'Supported · assessed and explored',
+    title: 'Founder support and operations',
     description:
-      'Supported incubation-term documentation, resource mapping and funding research. Consolidated event leads and assessed server, VM access, automation and Microsoft 365 archival requirements; implementation is not claimed.',
+      'I researched funding and university resources for founders and assessed how the team could store and archive its files.',
   },
 ];
 export const professionalSkills = [
@@ -109,8 +98,8 @@ export const professionalSkills = [
   },
 ];
 export const careerInterests =
-  'My professional interests span business intelligence, market and sector research, investment facilitation, project monitoring and startup ecosystem development.';
+  'I’m interested in business intelligence, market research, investment facilitation and startup programme roles.';
 export const regionalInterest =
-  'My regional focus connects evidence, industry needs and enterprise growth in Tamil Nadu.';
+  'In Tamil Nadu, I’d like to help teams identify promising sectors and connect companies with the right programmes.';
 export const contactInvitation =
-  'Hiring teams: discuss startup operations, business analysis or venture development roles. Founders and incubator partners: get in touch about application workflows, evaluation and pilot readiness.';
+  'I’d love to hear about analytics roles and research projects. If you’re a founder, you can also reach out about applications, incubators or pilot planning.';

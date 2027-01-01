@@ -1,5 +1,26 @@
 import Link from 'next/link';
-import { ventureWork } from '@/data/ventureWork';
+import { type CaseStudyRecord, featuredCaseStudies } from '@/data/caseStudies';
+import { venturePeriod, ventureWork } from '@/data/ventureWork';
+
+export function CaseStudyList({ studies }: { studies: CaseStudyRecord[] }) {
+  return (
+    <ul className="work-stories">
+      {studies.map((study) => (
+        <li key={study.slug}>
+          <Link href={`/case-studies/${study.slug}/`}>
+            <span className="work-caption">{study.label}</span>
+            <div>
+              <h3>{study.title}</h3>
+              <p>{study.summary}</p>
+            </div>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function VentureWork() {
   return (
     <section
@@ -7,67 +28,47 @@ export default function VentureWork() {
       className="work-section"
       aria-labelledby="professional-work"
     >
-      <header className="work-section-head">
-        <p className="eyebrow">Professional scope</p>
-        <h2 id="professional-work">
-          Selected Work — Startup Ecosystem Operations
+      <header className="section-header" id="work-case-heading">
+        <h2 className="section-heading" id="professional-work">
+          Professional case studies
         </h2>
-        <p>
-          Non-confidential role summaries. Internal applications, founder
-          records, committee materials and confidential organisational
-          information are not published.
-        </p>
+        <Link href="/case-studies/">All case studies →</Link>
       </header>
-      <div className="venture-work-grid">
-        {ventureWork.map((item) => (
-          <article id={item.id} className="venture-work-card" key={item.id}>
-            <header>
-              <span className="work-status">{item.status}</span>
-              <p className="work-period">{item.period}</p>
-              <h3>{item.title}</h3>
-              <p>{item.summary}</p>
-            </header>
-            <div className="work-outcome">
-              <h4>Outcome</h4>
-              <p>{item.outcome}</p>
-            </div>
+      <CaseStudyList studies={featuredCaseStudies} />
 
-            <details className="work-detail">
-              <summary>Context, role &amp; evidence</summary>
-              <figure className="work-flow">
-                <ol>
-                  {item.workflow.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ol>
-                <figcaption>
-                  Explanatory workflow · not an internal artefact
-                </figcaption>
-              </figure>
-              <dl>
-                <dt>Context</dt>
-                <dd>{item.context}</dd>
-                <dt>Role</dt>
-                <dd>{item.role}</dd>
-                <dt>Approach</dt>
-                <dd>{item.approach}</dd>
-                <dt>Evidence</dt>
-                <dd>
-                  <Link href={item.evidence}>{item.evidenceLabel}</Link>. This
-                  is a public role summary; no confidential source files are
-                  attached.
-                </dd>
-                <dt>Tools</dt>
-                <dd>{item.tools.join(' · ')}</dd>
-                <dt>Status</dt>
-                <dd>{item.statusDetail}</dd>
-                <dt>What I would improve next</dt>
-                <dd>{item.next}</dd>
-              </dl>
-            </details>
-          </article>
-        ))}
-      </div>
+      <header className="section-header">
+        <h2 className="section-heading">My work at Anna Incubator</h2>
+        <p className="section-header-meta">{venturePeriod}</p>
+      </header>
+      <p className="projects-group-note">
+        Select a responsibility to see my contribution. Founder and committee
+        records stay private.
+      </p>
+      {ventureWork.map((item) => (
+        <details id={item.id} className="work-detail" key={item.id}>
+          <summary>
+            {item.title}
+            <span className="work-caption">{item.status}</span>
+          </summary>
+          <div>
+            <p>
+              {item.context} {item.role}
+            </p>
+            <p>{item.approach}</p>
+            <p>{item.outcome}</p>
+            <p className="work-caption">{item.tools.join(' · ')}</p>
+            <p>
+              <strong>Next step</strong> · {item.next}
+            </p>
+            <p className="work-caption">
+              Example steps · {item.workflow.join(' → ')}
+            </p>
+            <p>
+              <Link href={item.evidence}>{item.evidenceLabel}</Link>
+            </p>
+          </div>
+        </details>
+      ))}
     </section>
   );
 }

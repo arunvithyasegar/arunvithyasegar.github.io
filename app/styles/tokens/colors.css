@@ -5,7 +5,11 @@
    ======================================== */
 
 @theme {
-  /* Permanent photographic hero palette, readable in either page theme. */
+  /* The three application states use colour, labels and counts. */
+  --color-series-open: var(--color-accent);
+  --color-series-late: #b74532;
+
+  /* Illustration palette for the iris component. */
   --color-landscape-ink: #111210;
   --color-landscape-text: #f7f4ed;
   --color-landscape-muted: #d1c5b7;

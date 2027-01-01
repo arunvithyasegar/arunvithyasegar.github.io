@@ -1,3 +1,6 @@
+import { Fragment } from 'react';
+
+import profile from '@/data/profile.json';
 import type { Position } from '@/data/resume/work';
 import { type DateInput, sortPositions } from '@/lib/career';
 
@@ -59,6 +62,7 @@ export default function Experience({
   now = Date.now(),
 }: ExperienceProps) {
   const positions = sortPositions(data);
+  const firstEarlyRole = positions.findIndex(isEarlyCareer);
 
   return (
     <div className="experience">
@@ -66,13 +70,16 @@ export default function Experience({
         <h2 className="section-heading">Experience</h2>
       </div>
       <div className="experience-spine">
-        {positions.map((job) => (
-          <Job
-            data={job}
-            key={`${job.name}-${job.position}`}
-            now={now}
-            tier={tierFor(job, positions)}
-          />
+        {positions.map((job, index) => (
+          <Fragment key={`${job.name}-${job.position}`}>
+            {index === firstEarlyRole && index > 0 && (
+              <div className="section-header resume-earlier">
+                <h2 className="section-heading">Earlier experience</h2>
+                <span className="section-header-meta">{profile.name}</span>
+              </div>
+            )}
+            <Job data={job} now={now} tier={tierFor(job, positions)} />
+          </Fragment>
         ))}
       </div>
     </div>

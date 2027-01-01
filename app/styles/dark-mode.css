@@ -3,7 +3,7 @@
    Supports both system preference and manual toggle
    ======================================== */
 
-/* Warm charcoal surfaces and copper accents continue the desert landscape after dark. */
+/* Warm charcoal surfaces with copper accents. */
 [data-theme='dark'] {
   /* Core colors */
   --color-bg: #1b1c19;
@@ -31,6 +31,8 @@
 
   /* Amber remains reserved for live or in-progress values. */
   --color-signal: #f0a202;
+  --color-series-open: #8fb7ff;
+  --color-series-late: #ff938a;
   --color-signal-mark: #f0a202;
 
   /* Interactive boundaries meet the same 3:1 floor as the light theme. */

@@ -14,9 +14,13 @@
   margin: 0;
 }
 
-/* Paper falls under this breakpoint too — the print viewport is ~690-710px —
-   so `print.css` re-declares the two-column grid for print. */
-@media (max-width: 735px) {
+/* Certification links only have a title. A numbered course uses both columns. */
+.course-container .course-name:only-child {
+  grid-column: 1 / -1;
+  text-wrap: pretty;
+}
+
+@media screen and (max-width: 735px) {
   .resume-page .courses .course-list {
     grid-template-columns: 1fr;
   }
@@ -59,23 +63,23 @@
   margin-bottom: 2rem;
 }
 
-/* The title and the chips keep the same bottom margin, so the summary sits
-   where it did whether the chips share the title's baseline or wrap under it. */
 .resume-header-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   column-gap: 1rem;
 }
 
 .resume-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 1.25rem;
 }
 
-.resume-print-name {
+.resume-earlier,
+.resume-print-only {
   display: none;
 }
 
@@ -222,15 +226,62 @@
   display: flex;
   flex-direction: column;
   gap: 4rem;
-  padding-top: 2.5rem;
+  padding-top: 1.25rem;
 }
 
 .resume-section {
   scroll-margin-top: calc(var(--header-height) + var(--scroll-offset-resume));
 }
 
-/* Printed resumes need contact details, which live in the footer on screen.
-   Shown only by print.css. */
-.resume-print-contact {
-  display: none;
+.resume-project a {
+  display: block;
+  width: fit-content;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-medium);
+}
+
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1rem;
+  font: var(--text-sm)/1.5 var(--font-display);
+  color: var(--color-fg-light);
+}
+
+@media screen {
+  .resume-project {
+    max-width: var(--measure-read);
+    margin-bottom: 1rem;
+  }
+
+  .resume-contact a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .resume-actions .button {
+    min-height: 2.75rem;
+  }
+
+  .jobs-container--lead {
+    --job-title: clamp(var(--text-lg), 6.3vw, var(--text-xl));
+  }
+
+  .jobs-container--lead .summary {
+    font-size: var(--text-md);
+  }
+
+  .resume-page .courses .course-name {
+    font-size: var(--text-base);
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .resume-page .course-container {
+    border-bottom: var(--rule) solid var(--color-border);
+  }
 }

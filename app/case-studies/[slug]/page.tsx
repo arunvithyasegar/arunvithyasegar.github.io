@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
   const study = caseStudies.find((item) => item.slug === slug);
   if (!study) notFound();
   return (
-    <PageWrapper trail={`/case-studies/${slug}/`}>
+    <PageWrapper trail={`/case-studies/${slug}/`} label={study.label}>
       <SchemaGraph
         nodes={[
           {

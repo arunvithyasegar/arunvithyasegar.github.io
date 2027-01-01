@@ -3,12 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import profile from '@/data/profile.json';
 import routes, { FOUNDER_RESOURCES_PATH } from '@/data/routes';
 import { isActiveRoute } from '@/lib/routes';
 import { smartQuotes } from '@/lib/typography';
 import { AUTHOR_NAME } from '@/lib/utils';
 
 import Hamburger from './Hamburger';
+import ThemePortrait from './ThemePortrait';
 import ThemeToggle from './ThemeToggle';
 
 export default function Navigation() {
@@ -22,8 +24,9 @@ export default function Navigation() {
           className="site-logo"
           aria-label={`${AUTHOR_NAME} — home`}
         >
-          <span className="logo-text">av</span>
+          <ThemePortrait alt="" width={42} height={42} priority />
           <span className="logo-name">{smartQuotes(AUTHOR_NAME)}</span>
+          <span className="logo-name logo-short">{profile.displayName}</span>
         </Link>
       </div>
 
@@ -31,19 +34,21 @@ export default function Navigation() {
         {routes
           .filter((l) => !l.index && l.primary !== false)
           .map((l) => {
-            const active =
-              isActiveRoute(pathname, l.path) ||
-              (l.path === '/projects' &&
-                isActiveRoute(pathname, '/case-studies'));
+            const active = isActiveRoute(pathname, l.path);
 
             return (
               <Link
                 key={l.label}
                 href={l.path}
-                className={`nav-link ${active ? 'active' : ''}`}
+                className={`nav-link ${active ? 'active' : ''} ${l.path === '/contact' ? 'nav-contact' : ''}`}
                 aria-current={active ? 'page' : undefined}
               >
                 {l.label}
+                {l.path === '/contact' && (
+                  <span className="diagonal-arrow" aria-hidden="true">
+                    →
+                  </span>
+                )}
               </Link>
             );
           })}

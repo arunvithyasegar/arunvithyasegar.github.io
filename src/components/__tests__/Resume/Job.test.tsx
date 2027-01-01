@@ -87,6 +87,19 @@ describe('Job', () => {
     expect(screen.getByText('Present')).toBeInTheDocument();
   });
 
+  it('shows only the known start when contract status is unknown', () => {
+    renderJob({
+      startDate: '2025-01-01',
+      endDate: undefined,
+      currentStatusUnknown: true,
+    });
+
+    expect(screen.getByText('Jan 2025').parentElement).toHaveTextContent(
+      /^Started Jan 2025$/,
+    );
+    expect(screen.queryByText(/Duration:|Present/)).toBeNull();
+  });
+
   // Inline-only Markdown parses without a paragraph, which would put the text
   // outside every `.summary` rule.
   it.each([

@@ -33,15 +33,12 @@ export default function Page() {
           <div>
             <p className="eyebrow">Expertise &amp; approach</p>
             <h1 className="page-title">
-              Making evidence useful
-              <br />
-              for the next decision.
+              How I review startups and track progress
             </h1>
             <p className="expertise-lead">
-              I bring together incubation operations, startup analytics and
-              business analysis: from structured application pipelines and
-              evaluation support to dashboards, impact reporting and process
-              design.
+              A reviewer needs a pitch deck, a deadline and a clear record of
+              what the founder needs. I build the trackers and reports that
+              bring those details together.
             </p>
             <div className="expertise-actions">
               <Link className="button button-primary" href="/projects/">
@@ -74,11 +71,7 @@ export default function Page() {
           aria-label="Evidence behind these capabilities"
         >
           <h2>Start with the work</h2>
-          <p>
-            These case studies show the scope of my contribution, outputs and
-            current limitations. The frameworks below explain how I approach
-            related questions.
-          </p>
+          <p>These three decisions come up in my work at Anna Incubator.</p>
           <ul>
             {featuredCaseStudies.map((study) => (
               <li key={study.slug}>

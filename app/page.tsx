@@ -1,92 +1,69 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import CopyEmail from '@/components/Contact/CopyEmail';
 import FeaturedStories from '@/components/Home/FeaturedStories';
 import FeaturedWork from '@/components/Home/FeaturedWork';
 import { SchemaGraph } from '@/components/Schema';
 import Hero from '@/components/Template/Hero';
+import LightModeControl from '@/components/Template/LightModeControl';
 import PageWrapper from '@/components/Template/PageWrapper';
 import RecentWriting from '@/components/Writing/RecentWriting';
 import contact from '@/data/contact';
-import { contactInvitation } from '@/data/professional';
 import profile from '@/data/profile.json';
 import { HOME_URL, profilePageNode } from '@/lib/schema';
 import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/utils';
+
 export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/` },
 };
+
 export default function HomePage() {
   const linkedin = contact.find((item) => item.id === 'linkedin');
   return (
-    <PageWrapper mainClassName="premium-home">
+    <PageWrapper mainClassName="portfolio-home">
       <SchemaGraph
         nodes={[profilePageNode({ url: HOME_URL, name: AUTHOR_NAME })]}
       />
       <Hero />
-      <nav className="p-explore" aria-label="Explore the portfolio">
-        <span>Jump to</span>
-        <a href="#selected-work">
-          Work examples <span aria-hidden="true">↓</span>
-        </a>
-        <a href="#public-projects">
-          Market research <span aria-hidden="true">↓</span>
-        </a>
-        <a href="#latest-writing">
-          Writing <span aria-hidden="true">↓</span>
-        </a>
-      </nav>
+      <div className="home-explore">
+        <nav aria-label="Explore the portfolio">
+          <a href="#selected-work">Case studies</a>
+          <a href="#public-projects">Research</a>
+          <a href="#latest-writing">Writing</a>
+        </nav>
+        <LightModeControl />
+      </div>
       <FeaturedStories />
       <FeaturedWork />
       <RecentWriting />
-      <section className="p-section p-background" aria-labelledby="home-about">
-        <div>
-          <p className="p-overline">A little about me</p>
-          <h2 id="home-about">From field operations to founder support.</h2>
-        </div>
-        <div className="p-background-copy">
-          <p>
-            Based in Chennai, I bring an agriculture education and experience
-            across supply chains, health technology and incubation. I enjoy
-            connecting sector knowledge, analysis and operational practice.
-          </p>
-          <div className="p-background-links">
-            <Link href="/about/">
-              My background <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/services/">
-              How I work <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/resume/">
-              Full resume <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
       <section
+        className="home-section home-conversation"
         id="conversation"
-        className="p-contact"
         aria-labelledby="home-contact"
       >
         <div>
           <h2 id="home-contact">Let’s talk</h2>
-          <p>{contactInvitation}</p>
+          <p>
+            I’m interested in roles in analytics, market research and startup
+            programmes in Tamil Nadu.
+          </p>
+          <div className="home-links">
+            <Link href="/hire/">For employers →</Link>
+            <Link href="/about/">About me →</Link>
+            {linkedin && (
+              <a href={linkedin.link} target="_blank" rel="noopener noreferrer">
+                LinkedIn{' '}
+                <span className="diagonal-arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            )}
+          </div>
         </div>
-        <div className="p-contact-actions">
-          <a className="p-button p-primary" href={`mailto:${profile.email}`}>
-            Email Me
-          </a>
-          {linkedin && (
-            <a
-              className="p-button"
-              href={linkedin.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Connect on LinkedIn
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
-          <p className="p-contact-email">{profile.email}</p>
+        <div className="home-email">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <CopyEmail />
         </div>
       </section>
     </PageWrapper>

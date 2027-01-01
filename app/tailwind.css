@@ -19,6 +19,7 @@
 
 /* Components */
 @import './styles/components/buttons.css';
+@import './styles/components/pipeline.css';
 @import './styles/components/cards.css';
 @import './styles/components/tags.css';
 @import './styles/components/icons.css';
@@ -40,6 +41,7 @@
 @import './styles/pages/stats.css';
 @import './styles/pages/not-found.css';
 @import './styles/pages/consulting.css';
+@import './styles/pages/work-stories.css';
 
 /* Theme Overrides */
 @import './styles/dark-mode.css';

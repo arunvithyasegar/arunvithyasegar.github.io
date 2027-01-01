@@ -1,143 +1,146 @@
 import { professionalWork } from './professional';
 
-/** Owner-confirmed October–November 2026 work. Diagrams are explanatory only. */
+export const venturePeriod = 'October–November 2026';
+
+/** These steps explain the work without disclosing internal records. */
 export const ventureWork = [
   {
     id: 'pipeline-operations',
     source: 0,
     status: 'Ongoing',
-    statusDetail: 'Trackers and dashboards developed; ongoing operations',
+    statusDetail: 'Trackers and dashboards developed for ongoing reviews',
     context:
-      'Startup enquiries, applications and reviews needed consistent records, clear ownership and visible follow-up requirements.',
-    role: 'Improved Excel trackers and developed monthly dashboards, deadline calculations and pending/overdue indicators.',
+      'The team needs to see which applications need attention before each review.',
+    role: 'I improved the Excel trackers and built monthly dashboards.',
     approach:
-      'Standardised venture stages, receipt dates, owners, assessment notes, document references and next follow-ups. Defined a 30-day application tracking SLA.',
+      'I linked each application to a review stage, owner, deck and follow-up. The receipt date sets a 30-day deadline.',
     outcome:
-      'Structured enquiry and application tracking, monthly status reporting and a defined SLA. Conversion uplift, adoption and time savings have not been measured here.',
-    tools: ['Excel', 'Dashboard design', 'SLA monitoring'],
+      'The tracker flags pending and overdue applications. We have no measurements of adoption, time saved or changes in conversion.',
+    tools: ['Excel', 'Dashboard design', 'Deadline tracking'],
     workflow: [
-      'Enquiry & application',
-      'Screening & owner',
-      'Review & follow-up',
+      'Enquiry and application',
+      'Screening and assignment',
+      'Review and follow-up',
     ],
     evidence: '/case-studies/startup-kpi-dashboard/',
-    evidenceLabel: 'Pipeline case study and explanatory workflow',
-    next: 'Check field completeness and controlled values before migrating records.',
+    evidenceLabel: 'Try the application tracker',
+    next: 'Check for incomplete records and inconsistent field values before migration.',
   },
   {
     id: 'evaluation-committee',
     source: 1,
-    status: 'Delivered',
-    statusDetail: 'Evaluation inputs and meeting preparation supported',
+    status: 'Supported',
+    statusDetail:
+      'Prepared evaluation notes and supported the committee meeting',
     context:
-      'Startup reviews needed consistent venture information, deck references and meeting preparation across the presentation pipeline.',
-    role: 'Prepared venture summaries and assessor-style notes; supported preparation for the 11th Incubation Committee Meeting.',
+      'Reviewers needed the right founder, pitch deck and supporting notes for each presentation slot.',
+    role: 'I prepared venture summaries and assessment notes for startup reviews and supported the 11th Incubation Committee meeting.',
     approach:
-      'Consolidated startup information and presentation slots, organised SharePoint deck links, and supported review documentation and follow-up actions.',
+      'I coordinated the presentation schedule, organised deck links in SharePoint and helped document follow-up actions.',
     outcome:
-      'Venture summaries, evaluation inputs, presentation scheduling and committee-preparation documentation. Committee decisions and subsequent venture outcomes are not attributed to this support work.',
-    tools: ['Excel', 'SharePoint', 'Evaluation documentation'],
+      'The committee had a schedule, pitch decks and review notes. Decisions about each venture belonged to the committee.',
+    tools: ['Excel', 'SharePoint', 'Evaluation notes'],
     workflow: [
       'Venture summary',
-      'Deck & review slot',
+      'Deck and review slot',
       'Committee preparation',
     ],
     evidence: '/resume/#experience',
-    evidenceLabel: 'Role record and responsibilities',
-    next: 'Keep founder statements distinct from assessor observations and track post-review actions.',
+    evidenceLabel: 'View my responsibilities',
+    next: 'Separate founder statements from assessor observations and track actions after each review.',
   },
   {
     id: 'incubation-architecture',
     source: 4,
     status: 'Designed',
-    statusDetail: 'Design roadmap · Not deployed',
+    statusDetail: 'Migration roadmap designed, deployment pending',
     context:
-      'A future incubation data system needs longitudinal founder and venture records, consistent validation and traceable application stages.',
-    role: 'Designed a phased data-engineering roadmap, persistent identifiers, entity relationships and migration requirements.',
+      'The same founder may appear at several points in the application process.',
+    role: 'I designed a phased plan for moving the Excel records to a database.',
     approach:
-      'Defined founder, startup, enquiry, application and review identifiers; specified validation, SLA rules, audit trails, access controls and acceptance criteria.',
+      'I mapped the relationships between founder, startup, enquiry, application and review identifiers. I specified validation rules, review deadlines, audit trails, access controls and acceptance criteria.',
     outcome:
-      'A target-state data architecture and phased implementation roadmap. The database and portal have not been deployed.',
+      'I produced a migration roadmap. The database and portal remain at the design stage.',
     tools: ['Data modelling', 'Workflow design', 'Access requirements'],
-    workflow: [
-      'Founder & venture IDs',
-      'Linked lifecycle records',
-      'Validation & migration plan',
-    ],
+    workflow: ['Founder and venture IDs', 'Linked records', 'Migration checks'],
     evidence: '/resume/#experience',
-    evidenceLabel: 'Role record and roadmap scope',
-    next: 'Validate Excel source records, dependencies and migration acceptance criteria before implementation.',
+    evidenceLabel: 'View my responsibilities',
+    next: 'Check the Excel records against the migration criteria.',
   },
   {
     id: 'company-discovery',
     source: 3,
-    status: 'In development',
-    statusDetail: 'Workflow developed · Contact enrichment incomplete',
+    status: 'Contact research ongoing',
+    statusDetail: 'Workflow developed, contact coverage incomplete',
     context:
-      'Company-discovery records needed sector segmentation, prioritisation fields and a consistent structure for outreach planning.',
-    role: 'Developed a Python/Colab MCA intelligence workflow and prepared CRM-ready fields and sector-level email drafts.',
+      'Outreach planning requires a view of potential companies and gaps in their contact details.',
+    role: 'I used Python in Google Colab to organise company records from the Ministry of Corporate Affairs.',
     approach:
-      'Organised CIN, company name, location, incorporation date, lead IDs, priorities, programme fit, assignment and follow-up fields across 309 sector folders.',
+      'I grouped records by sector, company number, location and incorporation date. I added fields for priority, programme fit, owner and follow-up.',
     outcome:
-      'A company-discovery and lead-preparation workflow organised across 309 sector folders. Complete contact coverage, campaign delivery and acquired leads are not claimed.',
+      'The work produced 309 sector folders and draft outreach emails. Some contact details were still missing. Campaign delivery and acquired leads were outside this work.',
     tools: ['Python', 'Google Colab', 'Company research', 'CRM field design'],
-    workflow: ['Company records', 'Sector & priority', 'CRM-ready preparation'],
+    workflow: [
+      'Company records',
+      'Sector and priority',
+      'Outreach preparation',
+    ],
     evidence: '/case-studies/mca-startup-intelligence/',
-    evidenceLabel: 'MCA workflow case study',
-    next: 'Validate contact-source coverage and permitted use before enrichment or outreach.',
+    evidenceLabel: 'See how I assessed programme fit',
+    next: 'Verify contact sources and permission to use them before outreach.',
   },
   {
     id: 'impact-reporting',
     source: 2,
-    status: 'Delivered',
-    statusDetail: 'ETM report prepared · NIRF collection structured',
+    status: 'Report prepared',
+    statusDetail: 'ETM report prepared and NIRF collection structured',
     context:
-      'Event and institutional reporting required consistent categories, supporting references and a distinction between potential opportunities and confirmed outcomes.',
-    role: 'Prepared the ETM 2026 impact report and structured NIRF startup information collection.',
+      'Event discussions and institutional reporting both require evidence for each outcome.',
+    role: 'I prepared the ETM 2026 impact report and structured the NIRF startup data collection.',
     approach:
-      'Consolidated startup feedback and industry interactions; organised incorporation, financial, funding, employment and document fields, including conditional FDI questions.',
+      'I combined feedback from startups with notes on industry interactions. The form covered incorporation, finances, funding, employment and supporting documents, with conditional questions on foreign investment.',
     outcome:
-      'ETM impact report prepared and NIRF collection structured. Potential pilot discussions remain potential; completed pilots, funding and commercial results are not claimed.',
+      'The report kept pilot discussions separate from verified developments. A conversation alone cannot establish a completed pilot, funding or a commercial result.',
     tools: ['Excel', 'Microsoft Forms', 'Impact reporting', 'Form logic'],
     workflow: [
-      'Feedback & evidence',
-      'Report & collection fields',
-      'Validation & follow-up',
+      'Feedback and evidence',
+      'Report and collection fields',
+      'Follow-up checks',
     ],
     evidence: '/case-studies/programme-impact-reporting/',
-    evidenceLabel: 'Impact and institutional reporting case study',
-    next: 'Confirm reporting periods, supporting evidence and follow-up status before updating outcome claims.',
+    evidenceLabel: 'See how I checked pilot opportunities',
+    next: 'Check reporting periods, supporting records and follow-up status before updating an outcome.',
   },
   {
     id: 'founder-continuity',
     source: 5,
-    status: 'Exploratory',
+    status: 'Assessed',
     statusDetail:
-      'Founder support documented · Continuity requirements assessed',
+      'Founder support documented and continuity requirements assessed',
     context:
-      'Founder resource access and organisational continuity depend on clear terms, reference records and understood system requirements.',
-    role: 'Supported incubation-term documentation, resource mapping and funding research; assessed infrastructure and archival requirements.',
+      'Founders need to know what support is available and how to access it.',
+    role: 'I helped document incubation terms, map university resources and research seed funding programmes.',
     approach:
-      'Consolidated event leads, researched support programmes and reviewed server capacity, VM access, automation, Microsoft 365 archives and file-retention considerations.',
+      'I consolidated event contacts and assessed server capacity, virtual machine access, automation, Microsoft 365 archives and file retention.',
     outcome:
-      'Founder-support documentation, structured lead records and an assessment of continuity needs. Server access, backups and monitoring implementations are not claimed.',
+      'I prepared founder resources, contact records and a list of technical requirements. My role covered assessment only for server access, backups and monitoring.',
     tools: [
       'Operational research',
       'Documentation',
       'Microsoft 365 assessment',
     ],
     workflow: [
-      'Terms & resources',
+      'Terms and resources',
       'Operational requirements',
       'Continuity assessment',
     ],
     evidence: '/resume/#experience',
-    evidenceLabel: 'Role record and assessment scope',
-    next: 'Prioritise requirements and verify implementation separately from assessment.',
+    evidenceLabel: 'View my responsibilities',
+    next: 'Prioritise requirements and check the implementation of each one.',
   },
 ].map(({ source, ...item }) => ({
   ...item,
   title: professionalWork[source].title,
   summary: professionalWork[source].description,
-  period: 'October–November 2026 work record',
+  period: venturePeriod,
 }));

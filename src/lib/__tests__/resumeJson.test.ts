@@ -71,6 +71,15 @@ describe('json resume document', () => {
     expect(resume.work[0]).not.toHaveProperty('endDate');
   });
 
+  it('distinguishes an unknown contract end date from the current role', () => {
+    const role = work.find((position) => position.currentStatusUnknown);
+    const contract = resume.work.find(
+      (position) => position.name === role?.name,
+    );
+    expect(contract?.summary).toMatch(/only the start date/i);
+    expect(contract).not.toHaveProperty('endDate');
+  });
+
   it('preserves the current role summary from shared experience', () => {
     const current = work.find((position) => position.name === profile.employer);
     expect(current?.summary).toBeTruthy();

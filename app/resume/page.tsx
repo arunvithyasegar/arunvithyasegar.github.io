@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+
 import Certifications from '@/components/Resume/Certifications';
 import Education from '@/components/Resume/Education';
 import Experience from '@/components/Resume/Experience';
@@ -8,6 +10,8 @@ import Skills from '@/components/Resume/Skills';
 import { PageTrail } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import contact, { type ContactId } from '@/data/contact';
+import { RESUME_PDF_PATH } from '@/data/conversion';
+import { datasets } from '@/data/datasets';
 import profile from '@/data/profile.json';
 import certifications from '@/data/resume/certifications';
 import degrees from '@/data/resume/degrees';
@@ -57,26 +61,35 @@ function contactLink(id: ContactId): string {
 }
 
 export default function ResumePage() {
-  // One read, shared by the headline span and every tenure; baked at build time.
+  // Give every ongoing tenure the same build-time reference date.
   const now = Date.now();
   const github = contactLink('github');
   const linkedin = contactLink('linkedin');
 
   return (
-    <PageWrapper trail={`/resume/`}>
+    <PageWrapper trail="/resume/">
       <PageTrail path="/resume/" />
       <section className="resume-page">
         <header className="resume-header">
           <div className="resume-header-row">
-            {/* Paper hides the header and footer that carry the name, so
-                there the title is the name. */}
+            {/* Paper hides the site header that carries the name. */}
             <h1 className="resume-title">
-              <span className="resume-screen-title">Resume</span>{' '}
-              <span className="resume-print-name">
+              <span className="resume-screen-only">Resume</span>{' '}
+              <span className="resume-print-only">
                 {smartQuotes(profile.name)}
               </span>
             </h1>
+            <a className="resume-print-only" href={`${SITE_URL}/`}>
+              {displayUrl(SITE_URL)}
+            </a>
             <div className="resume-actions">
+              <a
+                href={`..${RESUME_PDF_PATH}`}
+                className="button button-compact"
+                download
+              >
+                Download PDF
+              </a>
               <PrintButton />
               {/* Document-relative on purpose: /resume/ may live below a
                   repository base path, while a root-relative href would escape
@@ -92,21 +105,21 @@ export default function ResumePage() {
             </div>
           </div>
           <p className="resume-summary">
-            Incubation operations and startup analytics professional with a
-            background in business analysis. Senior Associate – Incubation at
-            AIC–Anna University Incubation Foundation, Chennai. My work spans
-            startup pipelines, operational dashboards, evaluation support,
-            committee coordination, impact reporting and digital process design.
+            I build dashboards for startup incubators. At Anna Incubator, I help
+            the team track applications and follow up with founders. I’ve also
+            analysed investment trends and agricultural supply chains.
           </p>
-          {/* Print-only, but real markup rather than CSS `content`, so it is
-              selectable and linkable. Destinations come from shared contact
-              data, while the location comes from the shared profile. */}
-          <address className="resume-print-contact">
+          <address className="resume-contact">
             <span>{profile.currentCity}</span>
-            <a href={`${SITE_URL}/`}>{displayUrl(SITE_URL)}</a>
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <a href={github}>{displayUrl(github)}</a>
-            <a href={linkedin}>{displayUrl(linkedin)}</a>
+            <a href={linkedin}>
+              <span className="resume-screen-only">LinkedIn</span>
+              <span className="resume-print-only">{displayUrl(linkedin)}</span>
+            </a>
+            <a href={github}>
+              <span className="resume-screen-only">GitHub</span>
+              <span className="resume-print-only">{displayUrl(github)}</span>
+            </a>
           </address>
         </header>
 
@@ -115,6 +128,20 @@ export default function ResumePage() {
         <div className="resume-content">
           <section id="experience" className="resume-section">
             <Experience data={work} now={now} />
+          </section>
+
+          <section id="projects" className="resume-section">
+            <div className="section-header">
+              <h2 className="section-heading">Public data projects</h2>
+            </div>
+            {datasets.map((project) => (
+              <p key={project.slug} className="resume-project">
+                <Link href={`/projects/${project.slug}/`}>
+                  {smartQuotes(project.title)}
+                </Link>
+                {smartQuotes(project.method)}
+              </p>
+            ))}
           </section>
 
           <section id="education" className="resume-section">

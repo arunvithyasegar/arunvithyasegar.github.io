@@ -24,7 +24,7 @@ export const evidenceGuide = [
     title: 'Case studies',
     href: '/case-studies/',
     detail:
-      'Owner-confirmed scope, explanatory workflows, outputs and limitations. Internal employer records are not public evidence.',
+      'Arun describes his role, approach and deliverables. The interactive application tracker uses fictional records. Internal records stay private.',
   },
   {
     title: 'Public analytical projects',

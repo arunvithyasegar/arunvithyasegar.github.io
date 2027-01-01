@@ -3,6 +3,7 @@ import Link from 'next/link';
 import CopyEmail from '@/components/Contact/CopyEmail';
 import FeaturedStories from '@/components/Home/FeaturedStories';
 import FeaturedWork from '@/components/Home/FeaturedWork';
+import VentureStrategy from '@/components/Home/VentureStrategy';
 import { SchemaGraph } from '@/components/Schema';
 import Hero from '@/components/Template/Hero';
 import LightModeControl from '@/components/Template/LightModeControl';
@@ -28,12 +29,14 @@ export default function HomePage() {
       <Hero />
       <div className="home-explore">
         <nav aria-label="Explore the portfolio">
+          <a href="#venture-strategy">Venture strategy</a>
           <a href="#selected-work">Case studies</a>
           <a href="#public-projects">Research</a>
           <a href="#latest-writing">Writing</a>
         </nav>
         <LightModeControl />
       </div>
+      <VentureStrategy />
       <FeaturedStories />
       <FeaturedWork />
       <RecentWriting />

@@ -40,6 +40,7 @@ describe('portfolio homepage', () => {
       name: 'Explore the portfolio',
     });
     for (const path of [
+      '#venture-strategy',
       '#selected-work',
       '#public-projects',
       '#latest-writing',
@@ -58,12 +59,23 @@ describe('portfolio homepage', () => {
     }
     expect(
       screen.getByRole('heading', {
-        name: /I build dashboards for startup incubators/i,
+        name: /I help founders find their market/i,
         level: 1,
       }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(container.querySelector('#intro')).toHaveTextContent(profile.name);
+    const intro = container.querySelector('#intro');
+    expect(intro).toHaveTextContent(profile.name);
+    expect(intro).toHaveTextContent(/product-market fit/i);
+    expect(intro).toHaveTextContent(/go-to-market \(GTM\)/i);
+    expect(intro).toHaveTextContent(/customer retention/i);
+    expect(intro).toHaveTextContent(/initial pilots/i);
+    expect(intro).toHaveTextContent(/market sizing/i);
+    expect(intro).toHaveTextContent(/customer segmentation/i);
+    const strategy = screen.getByRole('region', { name: 'Venture strategy' });
+    expect(strategy).toHaveTextContent(/Blue Ocean Strategy/i);
+    expect(strategy).toHaveTextContent(/strategic and management consulting/i);
+    expect(strategy).toHaveTextContent(/portfolio benchmarking/i);
     expect(
       screen.getByRole('region', { name: 'Application pipeline' }),
     ).toHaveTextContent(/Sample data/);

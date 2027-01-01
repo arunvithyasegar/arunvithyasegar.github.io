@@ -3,6 +3,7 @@ import { advisoryAreas } from '@/data/advisory';
 import { caseStudies } from '@/data/caseStudies';
 import contact, { DISCORD_HANDLE } from '@/data/contact';
 import { datasets } from '@/data/datasets';
+import { founderNoteCount, founderTopics } from '@/data/founder-resources';
 import { professionalSummary } from '@/data/professional';
 import profile from '@/data/profile.json';
 import work from '@/data/resume/work';
@@ -36,6 +37,35 @@ export const evidenceGuide = [
     href: '/services/',
     detail:
       'Approaches to growth, board reporting, investment evidence and analysis. These are not a record of completed client mandates.',
+  },
+  {
+    title: 'Founder learning guide',
+    href: '/startup-ecosystem/#founder-learning',
+    detail:
+      'An original suggested pathway with practical exercises and an attributed Stanford Launchpad reference based on owner-supplied excerpts. Not a Stanford curriculum summary, affiliation or credential.',
+  },
+  {
+    title: 'Founder resource library',
+    href: '/startup-ecosystem/founder-resources/',
+    detail: `${founderNoteCount} linked YC Startup School notes across ${founderTopics.length} strategy topics, an attributed Stanford lecture playlist and original practical exercises. Independent collection, not an official curriculum or credential.`,
+  },
+  {
+    title: 'India incubator checklist',
+    href: '/startup-ecosystem/india-incubator-checklist/',
+    detail:
+      'A practical comparison checklist for Indian founders, including programme terms, resources, eligibility and milestones. Verify details with the original operator.',
+  },
+  {
+    title: 'Incubator application evaluation rubric',
+    href: '/startup-ecosystem/incubator-application-readiness/',
+    detail:
+      'An independent founder readiness worksheet, evidence scoring example and cohort tracker fields. Not official selection criteria or a record of real applicants.',
+  },
+  {
+    title: 'Reading list',
+    href: '/writing/#reading-list',
+    detail:
+      'A personal book shortlist attributed to an owner-supplied Intellectual Edge excerpt, with original notes. Inclusion does not mean completed reading or institutional endorsement.',
   },
   {
     title: 'Writing',

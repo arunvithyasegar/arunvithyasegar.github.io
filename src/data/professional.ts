@@ -102,4 +102,4 @@ export const careerInterests =
 export const regionalInterest =
   'In Tamil Nadu, I’d like to help teams identify promising sectors and connect companies with the right programmes.';
 export const contactInvitation =
-  'I’d love to hear from you about a role, a research question or a startup programme in Tamil Nadu.';
+  'I’d love to hear about analytics roles and research projects. If you’re a founder, you can also reach out about applications, incubators or pilot planning.';

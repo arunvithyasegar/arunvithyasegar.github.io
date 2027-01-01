@@ -1,13 +1,16 @@
 import Link from 'next/link';
 import CopyEmail from '@/components/Contact/CopyEmail';
 import { CaseStudyList } from '@/components/Projects/VentureWork';
+import { PageTrail } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import { featuredCaseStudies } from '@/data/caseStudies';
 import { RESUME_PDF_PATH } from '@/data/conversion';
 import {
   careerInterests,
+  contributions,
   professionalSkills,
   professionalSummary,
+  regionalInterest,
 } from '@/data/professional';
 import profile from '@/data/profile.json';
 import { createPageMetadata } from '@/lib/metadata';
@@ -21,10 +24,13 @@ export const metadata = createPageMetadata({
 
 export default function Page() {
   return (
-    <PageWrapper>
+    <PageWrapper trail="/hire/">
+      <PageTrail path="/hire/" />
       <div className="projects-page">
         <header className="work-intro">
-          <p className="work-caption">For employers · {profile.currentCity}</p>
+          <p className="work-caption">
+            Recruiter brief · {profile.currentCity}
+          </p>
           <h1 className="page-title">{profile.name}</h1>
           <p className="page-prose">{professionalSummary}</p>
           <p className="work-caption">
@@ -57,15 +63,33 @@ export default function Page() {
             <Link href="/projects/">All work →</Link>
           </header>
           <CaseStudyList studies={featuredCaseStudies} />
+          <details className="work-detail">
+            <summary>What I bring</summary>
+            <div>
+              {contributions.map((item) => (
+                <p key={item.id}>
+                  <strong>{item.title}</strong> · {item.description}
+                </p>
+              ))}
+            </div>
+          </details>
+          <details className="work-detail">
+            <summary>Skills and tools</summary>
+            <div>
+              {professionalSkills.map((group) => (
+                <p key={group.title}>
+                  <strong>{group.title}</strong> · {group.items.join(' · ')}
+                </p>
+              ))}
+            </div>
+          </details>
         </section>
         <section className="work-section">
           <header className="section-header">
             <h2 className="section-heading">What I’m looking for</h2>
           </header>
           <p className="page-prose">
-            {careerInterests} I’m particularly interested in organisations such
-            as Guidance Tamil Nadu that help companies invest and grow in the
-            state.
+            {careerInterests} {regionalInterest}
           </p>
           <div className="work-links">
             <Link href="/contact/">Get in touch →</Link>

@@ -5,6 +5,7 @@ import FeaturedStories from '@/components/Home/FeaturedStories';
 import FeaturedWork from '@/components/Home/FeaturedWork';
 import { SchemaGraph } from '@/components/Schema';
 import Hero from '@/components/Template/Hero';
+import LightModeControl from '@/components/Template/LightModeControl';
 import PageWrapper from '@/components/Template/PageWrapper';
 import RecentWriting from '@/components/Writing/RecentWriting';
 import contact from '@/data/contact';
@@ -25,6 +26,14 @@ export default function HomePage() {
         nodes={[profilePageNode({ url: HOME_URL, name: AUTHOR_NAME })]}
       />
       <Hero />
+      <div className="home-explore">
+        <nav aria-label="Explore the portfolio">
+          <a href="#selected-work">Case studies</a>
+          <a href="#public-projects">Research</a>
+          <a href="#latest-writing">Writing</a>
+        </nav>
+        <LightModeControl />
+      </div>
       <FeaturedStories />
       <FeaturedWork />
       <RecentWriting />

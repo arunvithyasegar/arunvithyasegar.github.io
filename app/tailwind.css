@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
 
 /* ========================================
    DESIGN SYSTEM ENTRY POINT
@@ -45,9 +45,19 @@
 
 /* Theme Overrides */
 @import './styles/dark-mode.css';
+@import './styles/components/light-modes.css';
 
 /* Forced colors — overrides whichever theme is active; print still wins */
 @import './styles/forced-colors.css';
 
 /* Print — must come last so it can override both themes */
 @import './styles/print.css';
+
+/* Generate utilities from actual site sources rather than incidental
+   documentation, tooling, or test fixtures. */
+@source './';
+@source '../src';
+@source '../content';
+@source '../public';
+@source not './**/__tests__';
+@source not '../src/**/__tests__';

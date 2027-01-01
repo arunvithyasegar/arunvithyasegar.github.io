@@ -1,19 +1,27 @@
 import Link from 'next/link';
-import { datasets } from '@/data/datasets';
-import ProjectPreview from './ProjectPreview';
 
-const projects = {
-  'news-sentiment': {
-    title: 'Reading the tone of news coverage',
-    observation:
-      'TextBlob labelled 14 of 20 headlines neutral. I’d read the six outliers first to check what the model picked up.',
+const research = [
+  {
+    slug: 'un-trade',
+    label: 'Market prioritisation · UN Comtrade',
+    title: 'Where should exporters explore demand?',
+    decision:
+      'India’s electrical machinery exports rose sharply after 2020. I compared that trend with exports from Armenia and Bosnia and Herzegovina.',
+    evidence: 'HS 85 exports, 2016–2024.',
+    limit: 'Trade history alone cannot predict demand.',
+    action: 'Explore trade intelligence',
   },
-  'un-trade': {
-    title: 'Comparing electrical machinery exports',
-    observation:
-      'India’s exports rose sharply after 2020. I used UN trade data to compare that trend with Armenia and Bosnia and Herzegovina.',
+  {
+    slug: 'news-sentiment',
+    label: 'Market signals · Media analysis',
+    title: 'Which coverage deserves a closer look?',
+    decision:
+      'TextBlob labelled 14 of 20 headlines neutral. I’d read the other six first to check what the model picked up before making a communications decision.',
+    evidence: 'News API sample.',
+    limit: 'This small sample cannot establish customer intent.',
+    action: 'Explore media intelligence',
   },
-};
+];
 
 export default function FeaturedWork() {
   return (
@@ -23,49 +31,27 @@ export default function FeaturedWork() {
       aria-labelledby="public-work"
     >
       <div className="home-heading">
-        <h2 id="public-work">Public data projects</h2>
+        <h2 id="public-work">Market intelligence &amp; research</h2>
+        <Link href="/projects/#projects-selected">
+          All research <span aria-hidden="true">→</span>
+        </Link>
       </div>
       <div className="home-projects">
-        {datasets.map(({ slug, title, dashboard, code }) => {
-          if (slug !== 'news-sentiment' && slug !== 'un-trade') return null;
-          const story = projects[slug];
-          return (
-            <article key={slug}>
-              <ProjectPreview trade={slug === 'un-trade'} />
-              <h3>
-                <Link href={`/projects/${slug}/`}>{story.title}</Link>
-              </h3>
-              <p>{story.observation}</p>
-              <div className="home-links">
-                <Link href={`/projects/${slug}/`}>
-                  Analysis <span aria-hidden="true">→</span>
-                </Link>
-                <a
-                  href={dashboard}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${title} dashboard (opens in a new tab)`}
-                >
-                  Dashboard{' '}
-                  <span className="diagonal-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </a>
-                <a
-                  href={code}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${title} code (opens in a new tab)`}
-                >
-                  Code{' '}
-                  <span className="diagonal-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </a>
-              </div>
-            </article>
-          );
-        })}
+        {research.map((item) => (
+          <article key={item.slug}>
+            <span className="story-label">{item.label}</span>
+            <h3>{item.title}</h3>
+            <p>{item.decision}</p>
+            <p>
+              <strong>{item.evidence}</strong> {item.limit}
+            </p>
+            <div className="home-links">
+              <Link href={`/projects/${item.slug}/`}>
+                {item.action} <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

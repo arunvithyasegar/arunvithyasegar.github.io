@@ -29,7 +29,7 @@ export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const BLOG_ID = `${SITE_URL}/writing/#blog`;
 
-const SITE_LANGUAGE = 'en-US';
+const SITE_LANGUAGE = 'en-IN';
 const SITE_IMAGE = `${SITE_URL}${SITE_IMAGE_PATH}`;
 export const HOME_URL = `${SITE_URL}/`;
 
@@ -80,25 +80,41 @@ export function personNode(): SchemaNode {
 
   const currentJob = currentPosition(work);
 
-  const [givenName, ...familyParts] = AUTHOR_NAME.split(' ');
-  const familyName = familyParts.join(' ');
-
   return {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: AUTHOR_NAME,
-    alternateName: AUTHOR_HANDLE,
-    givenName,
-    familyName,
+    alternateName: [AUTHOR_HANDLE, 'Arun V', 'Arun V.'],
+    // The display name does not establish a family name.
+    givenName: 'Arun',
     url: HOME_URL,
     image: portraitImage('person-image'),
     description: SITE_DESCRIPTION,
     ...(currentJob && { jobTitle: currentJob.position }),
     ...(email && { email }),
-    sameAs: socialLinks,
+    sameAs: [...socialLinks, 'https://www.kaggle.com/arunvithyasegar'],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Chennai',
+      addressRegion: 'Tamil Nadu',
+      addressCountry: 'IN',
+    },
+    homeLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Chennai',
+        addressRegion: 'Tamil Nadu',
+        addressCountry: 'IN',
+      },
+    },
     knowsAbout: [
       'Startup pipeline analytics',
       'Incubation operations',
+      'Startup incubation',
+      'Indian startup ecosystem',
+      'Innovation ecosystem development',
+      'Startup accelerator programmes',
       'Impact reporting',
       'Digital process design',
       'Business analysis',
@@ -135,7 +151,7 @@ export function websiteNode(): SchemaNode {
     '@id': WEBSITE_ID,
     url: HOME_URL,
     name: AUTHOR_NAME,
-    alternateName: [AUTHOR_HANDLE, `${AUTHOR_HANDLE}.in`],
+    alternateName: [AUTHOR_HANDLE, `${AUTHOR_HANDLE}.in`, 'Arun V'],
     description: SITE_DESCRIPTION,
     inLanguage: SITE_LANGUAGE,
     publisher: PERSON_REF,
@@ -271,7 +287,12 @@ export function blogPostingNode(
     inLanguage: SITE_LANGUAGE,
     datePublished: post.date,
     dateModified: post.date,
-    author: PERSON_REF,
+    author: {
+      '@type': 'Person',
+      ...PERSON_REF,
+      name: AUTHOR_NAME,
+      url: `${SITE_URL}/about/`,
+    },
     publisher: PERSON_REF,
     image: {
       '@type': 'ImageObject',

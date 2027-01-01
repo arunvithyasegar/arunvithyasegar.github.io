@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import CaseStudy from '@/components/Projects/CaseStudy';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
+import { Related } from '@/components/Writing/TopicLinks';
 import { caseStudies } from '@/data/caseStudies';
 import { createPageMetadata } from '@/lib/metadata';
 import { breadcrumbNode, webPageNode } from '@/lib/schema';
@@ -27,9 +28,18 @@ export default async function Page({ params }: Props) {
   const study = caseStudies.find((item) => item.slug === slug);
   if (!study) notFound();
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/case-studies/${slug}/`} label={study.label}>
       <SchemaGraph
         nodes={[
+          {
+            '@type': 'Article',
+            headline: study.title,
+            description: study.summary,
+            about: study.label,
+            keywords: study.skills,
+            author: { '@id': SITE_URL + '/#person' },
+            mainEntityOfPage: SITE_URL + '/case-studies/' + slug + '/',
+          },
           webPageNode({
             url: `${SITE_URL}/case-studies/${slug}/`,
             name: study.title,
@@ -44,6 +54,7 @@ export default async function Page({ params }: Props) {
         ]}
       />
       <CaseStudy study={study} />
+      <Related slug={slug} kind="case-studies" />
     </PageWrapper>
   );
 }

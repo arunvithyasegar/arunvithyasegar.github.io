@@ -11,7 +11,7 @@ import { collectionPageNode, sectionPageNodes } from '@/lib/schema';
 import { AUTHOR_NAME } from '@/lib/utils';
 
 const description =
-  'Explore startup application tracking, company research and impact reporting at Anna Incubator, plus public notebooks on news sentiment and trade.';
+  'Explore my startup application tracker, agricultural supply-chain analysis and programme reports, plus public notebooks on news sentiment and trade.';
 const baseMetadata = createPageMetadata({
   title: 'Selected Work',
   description,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 export default function ProjectsPage() {
   return (
-    <PageWrapper>
+    <PageWrapper trail="/projects/">
       <SchemaGraph
         nodes={sectionPageNodes(
           collectionPageNode,
@@ -41,8 +41,9 @@ export default function ProjectsPage() {
         <header className="work-intro">
           <h1 className="page-title">Selected work</h1>
           <p className="page-prose">
-            At Anna Incubator in Chennai, I help the team track applications,
-            review startups and document what happens after a programme.
+            I track applications and report on startup programmes at Anna
+            Incubator in Chennai. Earlier, I analysed agricultural supply chains
+            at payAgri.
           </p>
           <nav className="work-links" aria-label="Selected work sections">
             <a href="#selected-work">Case studies</a>
@@ -93,7 +94,11 @@ export default function ProjectsPage() {
             .
           </p>
         </section>
-        <nav className="work-links" aria-label="Experience and contact">
+        <nav
+          className="work-links"
+          aria-label="Experience and contact"
+          id="work-contact-title"
+        >
           <Link href="/resume/">View resume</Link>
           <Link href="/services/">Explore my methods</Link>
           <Link href="/contact/">Get in touch</Link>

@@ -28,9 +28,9 @@ export default function VentureWork() {
       className="work-section"
       aria-labelledby="professional-work"
     >
-      <header className="section-header">
+      <header className="section-header" id="work-case-heading">
         <h2 className="section-heading" id="professional-work">
-          Incubation case studies
+          Professional case studies
         </h2>
         <Link href="/case-studies/">All case studies →</Link>
       </header>
@@ -56,6 +56,7 @@ export default function VentureWork() {
             </p>
             <p>{item.approach}</p>
             <p>{item.outcome}</p>
+            <p className="work-caption">{item.tools.join(' · ')}</p>
             <p>
               <strong>Next step</strong> · {item.next}
             </p>

@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import ContactIcons from '@/components/Contact/ContactIcons';
 import CopyEmail from '@/components/Contact/CopyEmail';
+import { PageTrail } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
+import contact from '@/data/contact';
 import { contactInvitation } from '@/data/professional';
 import profile from '@/data/profile.json';
 import { createPageMetadata } from '@/lib/metadata';
@@ -14,10 +16,12 @@ export const metadata = createPageMetadata({
 });
 
 export default function Page() {
+  const linkedin = contact.find((item) => item.id === 'linkedin');
   return (
-    <PageWrapper>
+    <PageWrapper trail="/contact/">
+      <PageTrail path="/contact/" />
       <section
-        className="work-story contact-page"
+        className="work-story contact-page portfolio-contact"
         aria-labelledby="contact-title"
       >
         <header className="work-intro">
@@ -28,8 +32,21 @@ export default function Page() {
           <p className="page-prose">{contactInvitation}</p>
         </header>
         <div className="contact-address">
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={`mailto:${profile.email}?subject=Portfolio%20conversation`}>
+            {profile.email}
+          </a>
           <CopyEmail />
+          {linkedin && (
+            <a
+              className="button button-secondary"
+              href={linkedin.link}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Connect on LinkedIn
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
         </div>
         <p className="page-prose">
           A short note about your team, the question you’re working on and your
@@ -41,7 +58,11 @@ export default function Page() {
           <Link href="/resume/">View resume →</Link>
         </div>
         <h2 className="contact-profile-heading">Elsewhere on the web</h2>
-        <ContactIcons includeEmail={false} labelled />
+        <ContactIcons
+          includeEmail={false}
+          ids={['github', 'wellfound', 'x', 'bluesky', 'instagram']}
+          labelled
+        />
       </section>
     </PageWrapper>
   );

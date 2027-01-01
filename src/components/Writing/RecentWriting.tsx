@@ -21,18 +21,38 @@ export default function RecentWriting() {
         </Link>
       </div>
       <div className="home-notes">
-        {items.map(({ url, title, date, isExternal }) => (
-          <Link href={url} key={url}>
-            <time dateTime={date}>{formatMonthYear(date)}</time>
-            {smartQuotes(title)}
-            <span
-              className={isExternal ? 'diagonal-arrow' : undefined}
-              aria-hidden="true"
-            >
-              →
-            </span>
-          </Link>
-        ))}
+        {items.map(({ url, title, date, isExternal }) => {
+          const label = (
+            <>
+              <time dateTime={date}>{formatMonthYear(date)}</time>
+              {smartQuotes(title)}
+              <span
+                className={isExternal ? 'diagonal-arrow' : undefined}
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </>
+          );
+          if (isExternal)
+            return (
+              <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+                {label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            );
+          if (url.startsWith('/perspectives/'))
+            return (
+              <a key={url} href={url}>
+                {label}
+              </a>
+            );
+          return (
+            <Link href={url} key={url}>
+              {label}
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

@@ -7,6 +7,7 @@ import Experience from '@/components/Resume/Experience';
 import PrintButton from '@/components/Resume/PrintButton';
 import ResumeNav from '@/components/Resume/ResumeNav';
 import Skills from '@/components/Resume/Skills';
+import { PageTrail } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import contact, { type ContactId } from '@/data/contact';
 import { RESUME_PDF_PATH } from '@/data/conversion';
@@ -66,7 +67,8 @@ export default function ResumePage() {
   const linkedin = contactLink('linkedin');
 
   return (
-    <PageWrapper>
+    <PageWrapper trail="/resume/">
+      <PageTrail path="/resume/" />
       <section className="resume-page">
         <header className="resume-header">
           <div className="resume-header-row">

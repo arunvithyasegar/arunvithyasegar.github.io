@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { RESUME_PDF_PATH } from '@/data/conversion';
 import profile from '@/data/profile.json';
+import { FOUNDER_RESOURCES_PATH } from '@/data/routes';
 import { newsreaderItalic } from '../../../app/fonts';
 import PipelineDemo from '../Home/PipelineDemo';
 import { Icon } from '../Icons';
@@ -22,8 +23,8 @@ export default function Hero() {
             <em className={newsreaderItalic.className}>startup incubators.</em>
           </h1>
           <p className="intro-text">
-            I’m Arun, a Senior Associate at Anna Incubator. I help our team
-            track applications, evaluate startups and see which founders need a
+            I’m {profile.name}, a Senior Associate at Anna Incubator. I track
+            applications, review pitch decks and flag which founders need a
             follow-up.
           </p>
           <div className="home-actions">
@@ -40,6 +41,12 @@ export default function Hero() {
               <Icon>
                 <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
               </Icon>
+            </Link>
+          </div>
+          <div className="founder-entry">
+            Applying to an incubator?{' '}
+            <Link href={FOUNDER_RESOURCES_PATH}>
+              Get founder tools <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
 /**
- * Scrolls to top on route changes.
+ * Scrolls to top on route changes without a destination fragment.
  *
  * Next leaves the scroll position alone when the incoming page's `<main>` is
  * already in view, and under a fixed header that is the case whenever the page
@@ -26,6 +26,10 @@ export default function ScrollToTop() {
       isFirstRender.current = false;
       return;
     }
+
+    // Next handles fragment navigation (including cross-page deep links).
+    // Resetting here would overwrite its anchor jump and leave the target offscreen.
+    if (window.location.hash) return;
 
     // Instant scroll to top on route change
     window.scrollTo({ top: 0, behavior: 'instant' });

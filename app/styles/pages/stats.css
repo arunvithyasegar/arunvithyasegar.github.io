@@ -91,28 +91,12 @@
 
 /* The age starts as a dated server snapshot and upgrades in place. Reserve the
    eleven-decimal width so that precision change cannot resize its table cell. */
-.stat-readout-value {
-  display: inline-block;
-  min-width: var(--readout-width, auto);
-}
 
 /* Amber means the value is actively ticking. Static and reduced-motion
    snapshots remain ordinary ink. */
-.stat-readout-value[data-live='true'] {
-  color: var(--color-signal);
-}
 
 /* The note always occupies one line: a snapshot date or an explicit Live
    status. Keeping it mounted avoids a vertical shift during hydration. */
-.stat-readout-note {
-  display: block;
-  margin-top: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: var(--font-weight-normal);
-  white-space: nowrap;
-  color: var(--color-fg-light);
-}
 
 /* A printed table stays whole rather than leaving rows overleaf. */
 @media print {
@@ -134,12 +118,6 @@
   font-size: var(--text-md);
   color: var(--color-fg-light);
   margin: 0;
-}
-
-.stats-content {
-  display: flex;
-  flex-direction: column;
-  gap: 3.5rem;
 }
 
 @media (max-width: 640px) {

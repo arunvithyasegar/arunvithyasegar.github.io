@@ -85,12 +85,52 @@ export const caseStudies: CaseStudyRecord[] = [
     skills: ['Excel', 'Microsoft Forms', 'Impact reporting'],
     examples: [
       {
+        observation: 'An event report documents a meeting',
+        action: 'Record a confirmed interaction with the date and source.',
+      },
+      {
         observation: 'An industry partner asks about a trial',
         action: 'Record a potential pilot and follow up with the founder.',
       },
       {
         observation: 'A founder reports a completed trial',
         action: 'Verify the dates and supporting records before counting it.',
+      },
+    ],
+    record: '/resume/#experience',
+  },
+  {
+    slug: 'agri-supply-operations',
+    title: 'Where do supply orders get stuck?',
+    label: 'Supply-chain analysis',
+    status: 'payAgri · 2024',
+    summary:
+      'At payAgri, I built Power BI dashboards and mapped handoffs to help the team spot supply-chain bottlenecks.',
+    scope: 'Supply-chain KPI reporting',
+    problem:
+      'With operational and trade records in different datasets, the team needed a common view of supply-chain performance and the handoffs that could slow an order down.',
+    role: 'At payAgri, I built Power BI dashboards and Python reporting tools. I also mapped the business processes that connected the teams handling each order.',
+    approach:
+      'I combined datasets with SQL and Pandas, organised the key performance indicators and used Business Process Model and Notation (BPMN) to trace handoffs across teams.',
+    result:
+      'I delivered the reports and process maps. This summary excludes private company data and makes no estimate of savings, order volumes or system performance.',
+    next: 'I would check metric definitions against the source records and agree who should investigate each exception.',
+    skills: ['Power BI', 'SQL', 'Python', 'BPMN'],
+    examples: [
+      {
+        observation: 'Orders pending',
+        action:
+          'Count distinct order IDs still open and check how long each has been waiting.',
+      },
+      {
+        observation: 'Received vs planned',
+        action:
+          'Compare the quantity received with the planned procurement quantity.',
+      },
+      {
+        observation: 'Data exceptions',
+        action:
+          'Flag missing identifiers or quantities for validation before reporting.',
       },
     ],
     record: '/resume/#experience',
@@ -115,4 +155,8 @@ export const caseStudies: CaseStudyRecord[] = [
   },
 ];
 
-export const featuredCaseStudies = caseStudies.slice(0, 3);
+export const featuredCaseStudies = [
+  caseStudies[0],
+  caseStudies[3],
+  caseStudies[2],
+];

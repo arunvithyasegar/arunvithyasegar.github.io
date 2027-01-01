@@ -1,0 +1,77 @@
+name: Refresh Hacker News
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+concurrency:
+  group: hacker-news-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      snapshot: ${{ steps.collect.outputs.snapshot }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+      - id: collect
+        run: node scripts/refresh-hacker-news.mjs
+
+  publish-news:
+    if: github.ref == 'refs/heads/main'
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          NEWS_SNAPSHOT: ${{ needs.collect.outputs.snapshot }}
+        with:
+          script: |
+            const branch = 'news-data';
+            const repo = context.repo;
+            const encoded = process.env.NEWS_SNAPSHOT || '';
+            if (!encoded || encoded.length > 750000) throw new Error('Missing or oversized snapshot');
+            const data = JSON.parse(Buffer.from(encoded, 'base64').toString('utf8'));
+            if (!Array.isArray(data.stories) || data.stories.length > 300 || !Number.isFinite(Date.parse(data.fetchedAt))) {
+              throw new Error('Invalid snapshot');
+            }
+            const content = JSON.stringify(data, null, 2) + '\n';
+            if (Buffer.byteLength(content) > 500000) throw new Error('Snapshot exceeds storage cap');
+            let head;
+            try {
+              head = (await github.rest.git.getRef({ ...repo, ref: 'heads/' + branch })).data.object.sha;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            const baseTree = (await github.rest.git.getCommit({ ...repo, commit_sha: head || context.sha })).data.tree.sha;
+            const tree = await github.rest.git.createTree({
+              ...repo,
+              base_tree: baseTree,
+              tree: [{ path: 'data/hacker-news.json', mode: '100644', type: 'blob', content }],
+            });
+            const commit = await github.rest.git.createCommit({
+              ...repo,
+              message: 'data: refresh Hacker News ' + data.fetchedAt,
+              tree: tree.data.sha,
+              parents: head ? [head] : [context.sha],
+            });
+            if (head) {
+              await github.rest.git.updateRef({ ...repo, ref: 'heads/' + branch, sha: commit.data.sha, force: false });
+            } else {
+              await github.rest.git.createRef({ ...repo, ref: 'refs/heads/' + branch, sha: commit.data.sha });
+            }
+            core.info('Saved ' + data.stories.length + ' public story records to ' + branch);
+

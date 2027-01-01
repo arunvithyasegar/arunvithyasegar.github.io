@@ -19,7 +19,7 @@ export const metadata = createPageMetadata({
 
 export default function Page() {
   return (
-    <PageWrapper>
+    <PageWrapper trail={`/services/`}>
       <SchemaGraph
         nodes={sectionPageNodes(
           collectionPageNode,
@@ -188,6 +188,14 @@ export default function Page() {
             rather than a record of completed mandates.
           </p>
           <AdvisoryLinks />
+          <p>
+            For an early-stage venture, start with my{' '}
+            <Link href="/startup-ecosystem/#founder-learning">
+              founder learning guide
+            </Link>
+            : practical questions, working outputs and an attributed external
+            reference to Stanford Launchpad.
+          </p>
           <details className="expertise-methods">
             <summary>Explore related methods</summary>
             <div className="expertise-method-grid">
@@ -210,8 +218,8 @@ export default function Page() {
             <p className="eyebrow">A useful conversation</p>
             <h2 id="connect-title">Working on a similar question?</h2>
             <p>
-              I’m happy to exchange ideas or discuss roles in analytics,
-              research, programme operations and enterprise development.
+              I’m happy to exchange ideas about analytics, research, programme
+              operations and enterprise development.
             </p>
           </div>
           <div className="expertise-actions">
@@ -219,7 +227,7 @@ export default function Page() {
               Get in touch
             </Link>
             <Link className="button button-secondary" href="/hire/">
-              For employers
+              Professional profile
             </Link>
           </div>
         </section>

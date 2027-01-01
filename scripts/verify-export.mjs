@@ -63,7 +63,17 @@ const {
   ...readSiteConfig(ROOT, 'verify-export'),
 });
 
-const pages = walkFiles(OUT).filter((path) => path.endsWith('.html'));
+// Ownership proof is a plain root-level file, not a public content page.
+// Exempt only a genuine Google verification artifact with matching name/body.
+const pages = walkFiles(OUT).filter((path) => {
+  if (!path.endsWith('.html')) return false;
+  const filename = toUrlPath(relative(OUT, path));
+  return !(
+    /^google[0-9a-f]{16}\.html$/.test(filename) &&
+    readFileSync(path, 'utf8').trim() ===
+      `google-site-verification: ${filename}`
+  );
+});
 
 if (pages.length === 0) {
   console.error('verify-export: no HTML found in out/. Did the build run?');

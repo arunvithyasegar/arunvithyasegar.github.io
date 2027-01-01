@@ -41,8 +41,8 @@
     "and a per-post failure trains people to raise the number without reading it.",
     "The largest-file and heaviest-route gates still catch individual outliers."
   ],
-  "javascriptBytes": 1161216,
-  "cssBytes": 103424,
+  "javascriptBytes": 1308672,
+  "cssBytes": 124928,
   "fontBytes": 271360,
   "maxFileBytes": 273408,
   "maxRouteBootstrapBytes": 1092608,

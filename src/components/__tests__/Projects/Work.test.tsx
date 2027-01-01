@@ -44,19 +44,38 @@ describe('work and case studies', () => {
     }
   });
 
+  it('keeps the agricultural scorecard linked and its definitions separate from measured results', () => {
+    const study = featuredCaseStudies.find(
+      (item) => item.slug === 'agri-supply-operations',
+    );
+    if (!study) throw new Error('Missing payAgri study');
+    render(<CaseStudy study={study} />);
+    const scorecard = screen.getByRole('table', {
+      name: /illustrative operations scorecard/i,
+    });
+    expect(scorecard).toContainElement(document.getElementById('sample-kpi'));
+    expect(within(scorecard).getAllByRole('rowheader')).toHaveLength(3);
+    const next = within(
+      screen.getByRole('navigation', { name: 'Continue exploring' }),
+    ).getByRole('link');
+    expect(next.getAttribute('href')).toMatch(
+      /\/case-studies\/startup-kpi-dashboard\/?$/,
+    );
+  });
+
   it('pairs each published notebook with the right source and dashboard', () => {
     render(<ResearchProjects />);
     for (const dataset of datasets) {
       const actions = within(
         screen.getByRole('navigation', { name: dataset.title }),
       );
-      expect(actions.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      expect(actions.getByRole('link', { name: /^GitHub/ })).toHaveAttribute(
         'href',
         dataset.code,
       );
       if (dataset.dashboard) {
         expect(
-          actions.getByRole('link', { name: 'Dashboard' }),
+          actions.getByRole('link', { name: /^Dashboard demo/ }),
         ).toHaveAttribute('href', dataset.dashboard);
       }
     }

@@ -1,14 +1,19 @@
 import Link from 'next/link';
 import PipelineDemo from '@/components/Home/PipelineDemo';
-import type { CaseStudyRecord } from '@/data/caseStudies';
+import { type CaseStudyRecord, caseStudies } from '@/data/caseStudies';
 
 export default function CaseStudy({ study }: { study: CaseStudyRecord }) {
+  const published = caseStudies.filter(
+    (item) => item.status !== 'In development',
+  );
+  const currentIndex = published.findIndex((item) => item.slug === study.slug);
+  const nextStudy = published[(currentIndex + 1) % published.length];
+  const scorecard = study.slug === 'agri-supply-operations';
+  const impact = study.slug === 'programme-impact-reporting';
+
   return (
     <article className="work-story">
       <header className="work-intro">
-        <p className="work-caption">
-          <Link href="/case-studies/">All case studies</Link> / {study.label}
-        </p>
         <h1 className="page-title">{study.title}</h1>
         <p className="page-prose">{study.summary}</p>
         <p className="work-caption">
@@ -17,21 +22,38 @@ export default function CaseStudy({ study }: { study: CaseStudyRecord }) {
       </header>
 
       {study.slug === 'startup-kpi-dashboard' && (
-        <div className="work-demo">
+        <div className="work-demo" id="sample-tracker">
           <PipelineDemo />
           <p className="work-caption">
-            Try the fictional records. Select Overdue, then View queue to see
-            who needs to act first.
+            Select Overdue, then View queue to see who needs to act first. These
+            fictional records use a target of 30 days from receipt. Actual
+            processing times were not measured.
           </p>
         </div>
       )}
 
       {study.examples && (
         <table className="work-examples">
-          <caption>Illustrative examples</caption>
+          <caption
+            id={
+              scorecard
+                ? 'sample-kpi'
+                : impact
+                  ? 'sample-impact'
+                  : 'workflow-title'
+            }
+          >
+            {scorecard
+              ? 'Illustrative operations scorecard · example definitions only'
+              : impact
+                ? 'Illustrative examples of evidence classification'
+                : 'Illustrative examples'}
+          </caption>
           <thead>
             <tr>
-              <th scope="col">What the record says</th>
+              <th scope="col">
+                {scorecard ? 'Indicator' : 'What the record says'}
+              </th>
               <th scope="col">What I would do</th>
             </tr>
           </thead>
@@ -71,7 +93,16 @@ export default function CaseStudy({ study }: { study: CaseStudyRecord }) {
           {study.record === '/projects/' ? 'All work' : 'View experience'}
         </Link>
         <Link href="/contact/">Get in touch</Link>
+        <Link href="/case-studies/">All case studies</Link>
       </nav>
+      {nextStudy && nextStudy.slug !== study.slug && (
+        <nav className="work-more" aria-label="Continue exploring">
+          <p className="work-caption">Next case study</p>
+          <Link href={`/case-studies/${nextStudy.slug}/`}>
+            {nextStudy.title} <span aria-hidden="true">→</span>
+          </Link>
+        </nav>
+      )}
     </article>
   );
 }

@@ -20,6 +20,7 @@ import {
   websiteNode,
 } from '@/lib/schema';
 import {
+  AUTHOR_NAME,
   SHARE_IMAGE_DIMENSIONS,
   SHARE_IMAGE_PATH,
   SITE_IMAGE_DIMENSIONS,
@@ -80,7 +81,12 @@ describe('schema nodes', () => {
       blogPostingNode(mockPost),
       {
         ...ref(`${POST_URL}#blogposting`),
-        author: ref(PERSON_ID),
+        author: {
+          '@type': 'Person',
+          ...ref(PERSON_ID),
+          name: AUTHOR_NAME,
+          url: ABOUT_URL,
+        },
         publisher: ref(PERSON_ID),
         isPartOf: ref(BLOG_ID),
         mainEntityOfPage: ref(`${POST_URL}#webpage`),
@@ -101,7 +107,7 @@ describe('schema nodes', () => {
     expect(blogNode().dateModified).toBeUndefined();
   });
 
-  it('splits the name and declares the portrait at its real size', async () => {
+  it('preserves the display name and declares the portrait at its real size', async () => {
     const { width, height } = await sharp(
       join(process.cwd(), 'public', SITE_IMAGE_PATH),
     ).metadata();
@@ -109,9 +115,21 @@ describe('schema nodes', () => {
     expect(SITE_IMAGE_DIMENSIONS).toEqual({ width, height });
     expect(personNode()).toMatchObject({
       givenName: 'Arun',
-      familyName: 'Vithyasegar',
       image: { url: `${SITE_URL}${SITE_IMAGE_PATH}`, ...SITE_IMAGE_DIMENSIONS },
     });
+  });
+
+  it('disambiguates Arun’s public identity and Indian startup ecosystem context', () => {
+    const person = personNode();
+    expect(person).not.toHaveProperty('familyName');
+    expect(person.alternateName).toEqual(
+      expect.arrayContaining(['Arun V', 'arunvithyasegar']),
+    );
+    expect(person.homeLocation).toMatchObject({
+      address: { addressLocality: 'Chennai', addressCountry: 'IN' },
+    });
+    expect(person.sameAs).toContain('https://www.kaggle.com/arunvithyasegar');
+    expect(person.knowsAbout).toContain('Indian startup ecosystem');
   });
 
   it('mirrors the share image on a post unless given an article image', () => {

@@ -48,6 +48,9 @@ describe('public agent resources', () => {
     expect(agentIndexMarkdown()).toContain(
       'https://arunvithyasegar.in/portfolio.json',
     );
+    expect(agentIndexMarkdown()).toContain(
+      'https://arunvithyasegar.in/startup-ecosystem/incubator-application-readiness/',
+    );
     const full = fullPortfolioMarkdown();
     for (const item of caseStudies) {
       expect(full).toContain(item.result);

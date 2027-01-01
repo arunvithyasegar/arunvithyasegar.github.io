@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { snippets } from '@/data/search';
 
 import {
   AUTHOR_NAME,
@@ -30,7 +31,7 @@ const SHARE_IMAGE_ALT = `${AUTHOR_NAME} — Incubation operations, startup analy
  * Callers that build their own metadata (blog posts) should spread these.
  */
 export const sharedOpenGraph: Metadata['openGraph'] = {
-  locale: 'en_US',
+  locale: 'en_IN',
   siteName: AUTHOR_NAME,
   images: [
     {
@@ -50,10 +51,14 @@ export const sharedTwitter: Metadata['twitter'] = {
 };
 
 export function createPageMetadata({
-  title,
-  description,
+  title: fallbackTitle,
+  description: fallbackDescription,
   path,
 }: PageMetadataOptions): Metadata {
+  const { title, description } = (path && snippets[path]) || {
+    title: fallbackTitle,
+    description: fallbackDescription,
+  };
   const absoluteUrl = path ? new URL(path, SITE_URL).toString() : undefined;
   const pageTitle = `${title} | ${AUTHOR_NAME}`;
 

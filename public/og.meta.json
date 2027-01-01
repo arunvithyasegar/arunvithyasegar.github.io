@@ -32,8 +32,8 @@
   "renderer": [
     {
       "name": "next",
-      "version": "16.4.5",
-      "integrity": "sha512-rmdfsWosjTUO+6R0S3KokoIk6Kj0sWDRTe86tZHdqaWH/oXq/udX3/4xb+YQi7aWbyEFoglDU54kaifLCdXbBw=="
+      "version": "16.4.6",
+      "integrity": "sha512-QZJiYhaZLJMo2KpkQGQIwvmd79WVsAWeYIU554a8d7zArS3si/IRy3lBNV/rtYhE70oLwdLYhPAXLPx8HwcwtA=="
     },
     {
       "name": "react",
@@ -60,7 +60,7 @@
     "accent": "#175bc1",
     "hairline": "rgba(36, 35, 31, 0.14)"
   },
-  "generatorDigest": "20d34d902a750cda514d269ae621bdcbe8c0e8280faffd696d8de5fc7e920f71",
+  "generatorDigest": "74dcee3764a71fb0357436f54ad20f73a37c0aef30c6937f965db413e99abae0",
   "imageDigest": "5fd23683014d557a9f7f80bbd64aade5039fa8cccda2bb50a3f77053046810ad",
   "posts": [
     {
@@ -154,6 +154,29 @@
         }
       ],
       "imageDigest": "47e09485bfe6f05c6a3f4baa05852c0ded2d8a3891d3986ab27282a187173fc4"
+    },
+    {
+      "slug": "yc-startup-school-notes",
+      "path": "/og/writing/yc-startup-school-notes.png",
+      "title": "YC Startup School notes",
+      "description": "Watch 17 YC Startup School lectures, the application guide and the closing session. Explore the notes and 12 readings below.",
+      "date": "2022-05-30",
+      "dateLabel": "May 30, 2022",
+      "readout": [
+        {
+          "label": "Words",
+          "value": "423"
+        },
+        {
+          "label": "Unique external links",
+          "value": "33"
+        },
+        {
+          "label": "Reading time",
+          "value": "2 min"
+        }
+      ],
+      "imageDigest": "615819349c55d2b5e456936081594189bb65f27be1be430cfc81b6bf682b0e7c"
     }
   ]
 }

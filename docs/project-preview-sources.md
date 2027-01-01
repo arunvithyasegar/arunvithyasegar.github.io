@@ -1,4 +1,4 @@
-# Homepage project previews
+# Public project evidence
 
 These are real saved figures from the owner’s public project notebooks. The
 hosted Streamlit apps were inaccessible from the execution network, so these
@@ -32,6 +32,7 @@ Only canvas size (1200 × 650) and margins were changed for legibility; the save
 values, labels, colours, titles, and axes were preserved. Screenshots were
 optimised to WebP. Public source-notebook links are pinned to the commits above.
 
-The homepage labels each figure “Saved notebook output”, offers a full-size
-image link, and retains the actual dashboard and code links. These are historical
+The work index labels each figure as a saved historical notebook output and
+retains the actual dashboard and code links. The homepage links to the research
+pages without displaying chart screenshots. These are historical
 project artefacts, not new findings, current news analysis, or client outcomes.

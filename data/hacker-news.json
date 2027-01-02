@@ -1,57 +1,334 @@
 {
-  "fetchedAt": "2027-01-02T06:09:23.131Z",
+  "fetchedAt": "2027-01-02T13:41:23.503Z",
   "feeds": {
     "topstories": [
       51155532,
-      51156201,
-      51147014,
-      51156718,
-      51154827,
-      51148915
+      51159838,
+      51156787,
+      51159201,
+      51157653,
+      51159712
     ],
     "showstories": [
+      51120015,
       51146566,
+      51159120,
       51135410,
       51148106,
-      51156490,
-      51148930,
       51148773
     ],
     "askstories": [
       51147014,
-      51146328,
       51144935,
-      51150413,
       51149801,
-      51153304
+      51150413,
+      51146328,
+      51139671
     ]
   },
   "stories": [
     {
       "id": 51155532,
       "title": "Stewart Brand has died",
-      "score": 300,
-      "comments": 49,
+      "score": 649,
+      "comments": 118,
       "url": "https://www.nytimes.com/2027/01/01/us/stewart-brand-dead.html",
       "publishedAt": "2027-01-02T02:42:33.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
+      "lastSeen": "2027-01-02T13:41:23.503Z"
     },
     {
-      "id": 51156201,
-      "title": "StarCraft Ghost Full Game Restored (Mostly)",
-      "score": 63,
-      "comments": 16,
-      "url": "https://ghost.hack.build/",
-      "publishedAt": "2027-01-02T04:13:42.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
+      "id": 51159838,
+      "title": "CoMaps release 2026.12.27 – Indoor maps",
+      "score": 7,
+      "comments": 0,
+      "url": "https://www.comaps.app/news/2026-12-27/Release-2026.12.27-release-notes/",
+      "publishedAt": "2027-01-02T13:29:44.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51156787,
+      "title": "Blood language: More sweat and tears than proper benchmarking",
+      "score": 443,
+      "comments": 164,
+      "url": "https://gist.github.com/fschutt/f5004ca49686f72116dcb2ee999c2fb1",
+      "publishedAt": "2027-01-02T05:49:21.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51159201,
+      "title": "3D cutaway of the USS Enterprise (NCC-1701-D)",
+      "score": 33,
+      "comments": 12,
+      "url": "https://42-decks.vercel.app/",
+      "publishedAt": "2027-01-02T12:08:03.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51157653,
+      "title": "Maple Mono 8: open-source rounded monospace font with variable weight",
+      "score": 141,
+      "comments": 42,
+      "url": "https://font.subf.dev/?v=8",
+      "publishedAt": "2027-01-02T08:15:53.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51159712,
+      "title": "Semaglutide linked to 5 kg weight loss but no increase in daily steps",
+      "score": 7,
+      "comments": 2,
+      "url": "https://doi.org/10.1001/jamanetworkopen.2026.50838",
+      "publishedAt": "2027-01-02T13:12:43.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
     },
     {
       "id": 51147014,
       "title": "Ask HN: What tools are you using to avoid AI lock in?",
-      "score": 441,
-      "comments": 406,
+      "score": 626,
+      "comments": 545,
       "publishedAt": "2027-01-01T14:12:19.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51159124,
+      "title": "Ajax is a fine-tuned Qwen 3.5 9B from pewdiepie",
+      "score": 105,
+      "comments": 81,
+      "url": "https://data.pewdiepie.com/",
+      "publishedAt": "2027-01-02T11:58:16.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51159069,
+      "title": "Teaching Novice Computing and Programming in the Agentic AI Era",
+      "score": 32,
+      "comments": 23,
+      "url": "https://cacm.acm.org/opinion/teaching-novice-computing-and-programming-in-the-agentic-ai-era/",
+      "publishedAt": "2027-01-02T11:48:35.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51156201,
+      "title": "StarCraft Ghost Full Game Restored (Mostly)",
+      "score": 230,
+      "comments": 79,
+      "url": "https://ghost.hack.build/",
+      "publishedAt": "2027-01-02T04:13:42.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51122560,
+      "title": "3D printing: How we print our own server parts",
+      "score": 194,
+      "comments": 88,
+      "url": "https://www.hetzner.com/blog/3-d-printing-how-we-print-our-own-server-parts/",
+      "publishedAt": "2026-12-30T18:55:50.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51154827,
+      "title": "2026 in LLMs: The year of tools in a loop",
+      "score": 330,
+      "comments": 164,
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "publishedAt": "2027-01-02T01:14:47.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51120015,
+      "title": "Show HN: Japanese Bug Fights but it's just a signed distance field",
+      "score": 11,
+      "comments": 2,
+      "url": "https://hellojomp.com/sdf/",
+      "publishedAt": "2026-12-30T15:30:57.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51146566,
+      "title": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+      "score": 262,
+      "comments": 110,
+      "url": "https://ooopsie.dev/",
+      "publishedAt": "2027-01-01T13:29:19.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51159120,
+      "title": "Show HN: A MIDI synth written from scratch in C99, running in the browser",
+      "score": 2,
+      "comments": 0,
+      "url": "https://raphaelguyader.fr/blog/dls-synth/",
+      "publishedAt": "2027-01-02T11:57:01.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51135410,
+      "title": "Show HN: Big Wide – A social network built on RSS",
+      "score": 145,
+      "comments": 47,
+      "url": "https://bigwide.net/",
+      "publishedAt": "2026-12-31T16:57:51.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51148106,
+      "title": "Show HN: Big Dill – Pickleball in the browser",
+      "score": 53,
+      "comments": 18,
+      "url": "https://playbigdill.com/",
+      "publishedAt": "2027-01-01T16:00:33.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51148773,
+      "title": "Show HN: mi1gba – Run Monkey Island 1 on a GBA",
+      "score": 27,
+      "comments": 2,
+      "url": "https://github.com/iamjackg/mi1gba",
+      "publishedAt": "2027-01-01T16:56:17.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51148930,
+      "title": "Show HN: Yonder – Fast, real-time code sync over SSH for remote dev boxes",
+      "score": 29,
+      "comments": 5,
+      "url": "https://github.com/calebj0seph/yonder",
+      "publishedAt": "2027-01-01T17:07:50.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51158317,
+      "title": "Show HN: DeFFcode – OpenCV syntax for FFmpeg: real-time filtergraphs, CUDA, RTSP",
+      "score": 2,
+      "comments": 1,
+      "url": "https://github.com/abhiTronix/deffcode",
+      "publishedAt": "2027-01-02T09:56:50.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51145206,
+      "title": "Show HN: Plan all 12 months on one screen like a wall calendar, no scrolling",
+      "score": 117,
+      "comments": 36,
+      "url": "https://github.com/ianchitdas/Cadence",
+      "publishedAt": "2027-01-01T10:46:35.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51152027,
+      "title": "Show HN: Math Skill Trees",
+      "score": 41,
+      "comments": 5,
+      "url": "https://mathy.game/skill-trees",
+      "publishedAt": "2027-01-01T20:53:05.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51141439,
+      "title": "Show HN: Creating lean proofs for more minor theories with public agents",
+      "score": 18,
+      "comments": 1,
+      "url": "https://github.com/rubberduckmaths/octonary-cubic",
+      "publishedAt": "2027-01-01T01:32:26.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51156305,
+      "title": "Show HN: Checkvalve – Local-first Rust security proxy and MCP sandbox",
+      "score": 4,
+      "comments": 0,
+      "url": "https://github.com/GautamSharma-coder/checkvalve",
+      "publishedAt": "2027-01-02T04:29:27.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51144935,
+      "title": "Ask HN: What hidden gems did you ship in 2026?",
+      "score": 212,
+      "comments": 472,
+      "publishedAt": "2027-01-01T10:08:26.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51149801,
+      "title": "Ask HN: Print magazines worth supporting?",
+      "score": 152,
+      "comments": 212,
+      "publishedAt": "2027-01-01T18:06:48.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51150413,
+      "title": "Tell HN: Travis CI shutting down by July 2027",
+      "score": 411,
+      "comments": 110,
+      "publishedAt": "2027-01-01T18:48:35.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51146328,
+      "title": "Ask HN: What career will you switch to when AI replaces developers?",
+      "score": 580,
+      "comments": 1125,
+      "publishedAt": "2027-01-01T13:04:49.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51139671,
+      "title": "Tell HN: Opus 5.5 is aggressively checking licenses",
+      "score": 898,
+      "comments": 654,
+      "publishedAt": "2026-12-31T22:33:02.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51150910,
+      "title": "Tell HN: Cloudflare took our platform offline over one customer's phishing",
+      "score": 106,
+      "comments": 76,
+      "publishedAt": "2027-01-01T19:22:16.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51145835,
+      "title": "Tell HN: You can't ever change your Anthropic email",
+      "score": 426,
+      "comments": 292,
+      "publishedAt": "2027-01-01T12:02:37.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51153304,
+      "title": "Claude fraud modules use prompt injection to deter agents from doing writeups",
+      "score": 43,
+      "comments": 7,
+      "publishedAt": "2027-01-01T22:47:43.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51139409,
+      "title": "Ask HN: Good alternatives to Claude?",
+      "score": 544,
+      "comments": 356,
+      "publishedAt": "2026-12-31T22:05:00.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51130763,
+      "title": "Tell HN: Happy New Year",
+      "score": 754,
+      "comments": 262,
+      "publishedAt": "2026-12-31T10:11:24.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
+    },
+    {
+      "id": 51109767,
+      "title": "Ask HN: Best short but information dense books?",
+      "score": 863,
+      "comments": 553,
+      "publishedAt": "2026-12-29T20:50:58.000Z",
+      "lastSeen": "2027-01-02T13:41:23.503Z"
     },
     {
       "id": 51156718,
@@ -60,15 +337,6 @@
       "comments": 1,
       "url": "http://oldvcr.blogspot.com/2027/01/stewart-brand-has-died.html",
       "publishedAt": "2027-01-02T05:40:22.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51154827,
-      "title": "2026 in LLMs: The year of tools in a loop",
-      "score": 149,
-      "comments": 72,
-      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
-      "publishedAt": "2027-01-02T01:14:47.000Z",
       "lastSeen": "2027-01-02T06:09:23.131Z"
     },
     {
@@ -90,30 +358,12 @@
       "lastSeen": "2027-01-02T06:09:23.131Z"
     },
     {
-      "id": 51122560,
-      "title": "3D printing: How we print our own server parts",
-      "score": 23,
-      "comments": 6,
-      "url": "https://www.hetzner.com/blog/3-d-printing-how-we-print-our-own-server-parts/",
-      "publishedAt": "2026-12-30T18:55:50.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
       "id": 51092557,
       "title": "Vim flaw allows Linux, macOS command execution when opening files",
       "score": 199,
       "comments": 52,
       "url": "https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh",
       "publishedAt": "2026-12-28T19:09:21.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51146566,
-      "title": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
-      "score": 206,
-      "comments": 100,
-      "url": "https://ooopsie.dev/",
-      "publishedAt": "2027-01-01T13:29:19.000Z",
       "lastSeen": "2027-01-02T06:09:23.131Z"
     },
     {
@@ -135,66 +385,12 @@
       "lastSeen": "2027-01-02T06:09:23.131Z"
     },
     {
-      "id": 51135410,
-      "title": "Show HN: Big Wide – A social network built on RSS",
-      "score": 131,
-      "comments": 40,
-      "url": "https://bigwide.net/",
-      "publishedAt": "2026-12-31T16:57:51.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51148106,
-      "title": "Show HN: Big Dill – Pickleball in the browser",
-      "score": 44,
-      "comments": 16,
-      "url": "https://playbigdill.com/",
-      "publishedAt": "2027-01-01T16:00:33.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
       "id": 51156490,
       "title": "Show HN: Nytimes.dog – The NYT homepage with every picture replaced by a dog",
       "score": 4,
       "comments": 0,
       "url": "https://nytimes.dog/",
       "publishedAt": "2027-01-02T05:03:09.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51148930,
-      "title": "Show HN: Yonder – Fast, real-time code sync over SSH for remote dev boxes",
-      "score": 23,
-      "comments": 3,
-      "url": "https://github.com/calebj0seph/yonder",
-      "publishedAt": "2027-01-01T17:07:50.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51148773,
-      "title": "Show HN: mi1gba – Run Monkey Island 1 on a GBA",
-      "score": 24,
-      "comments": 2,
-      "url": "https://github.com/iamjackg/mi1gba",
-      "publishedAt": "2027-01-01T16:56:17.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51156305,
-      "title": "Show HN: Checkvalve – Local-first Rust security proxy and MCP sandbox",
-      "score": 2,
-      "comments": 0,
-      "url": "https://github.com/GautamSharma-coder/checkvalve",
-      "publishedAt": "2027-01-02T04:29:27.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51152027,
-      "title": "Show HN: Math Skill Trees",
-      "score": 33,
-      "comments": 4,
-      "url": "https://mathy.game/skill-trees",
-      "publishedAt": "2027-01-01T20:53:05.000Z",
       "lastSeen": "2027-01-02T06:09:23.131Z"
     },
     {
@@ -213,112 +409,6 @@
       "comments": 20,
       "url": "https://whimsy.fm/archive",
       "publishedAt": "2027-01-01T15:11:35.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51141439,
-      "title": "Show HN: Creating lean proofs for more minor theories with public agents",
-      "score": 16,
-      "comments": 1,
-      "url": "https://github.com/rubberduckmaths/octonary-cubic",
-      "publishedAt": "2027-01-01T01:32:26.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51145206,
-      "title": "Show HN: Plan all 12 months on one screen like a wall calendar, no scrolling",
-      "score": 111,
-      "comments": 33,
-      "url": "https://github.com/ianchitdas/Cadence",
-      "publishedAt": "2027-01-01T10:46:35.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51146328,
-      "title": "Ask HN: What career will you switch to when AI replaces developers?",
-      "score": 485,
-      "comments": 983,
-      "publishedAt": "2027-01-01T13:04:49.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51144935,
-      "title": "Ask HN: What hidden gems did you ship in 2026?",
-      "score": 134,
-      "comments": 312,
-      "publishedAt": "2027-01-01T10:08:26.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51150413,
-      "title": "Tell HN: Travis CI shutting down by July 2027",
-      "score": 368,
-      "comments": 95,
-      "publishedAt": "2027-01-01T18:48:35.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51149801,
-      "title": "Ask HN: Print magazines worth supporting?",
-      "score": 105,
-      "comments": 158,
-      "publishedAt": "2027-01-01T18:06:48.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51153304,
-      "title": "Claude fraud modules use prompt injection to deter agents from doing writeups",
-      "score": 35,
-      "comments": 5,
-      "publishedAt": "2027-01-01T22:47:43.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51139671,
-      "title": "Tell HN: Opus 5.5 is aggressively checking licenses",
-      "score": 893,
-      "comments": 650,
-      "publishedAt": "2026-12-31T22:33:02.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51150910,
-      "title": "Tell HN: Cloudflare took our platform offline over one customer's phishing",
-      "score": 101,
-      "comments": 74,
-      "publishedAt": "2027-01-01T19:22:16.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51145835,
-      "title": "Tell HN: You can't ever change your Anthropic email",
-      "score": 423,
-      "comments": 284,
-      "publishedAt": "2027-01-01T12:02:37.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51139409,
-      "title": "Ask HN: Good alternatives to Claude?",
-      "score": 539,
-      "comments": 350,
-      "publishedAt": "2026-12-31T22:05:00.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51130763,
-      "title": "Tell HN: Happy New Year",
-      "score": 751,
-      "comments": 262,
-      "publishedAt": "2026-12-31T10:11:24.000Z",
-      "lastSeen": "2027-01-02T06:09:23.131Z"
-    },
-    {
-      "id": 51109767,
-      "title": "Ask HN: Best short but information dense books?",
-      "score": 863,
-      "comments": 552,
-      "publishedAt": "2026-12-29T20:50:58.000Z",
       "lastSeen": "2027-01-02T06:09:23.131Z"
     },
     {
